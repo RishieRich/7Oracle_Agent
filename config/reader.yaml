@@ -1,0 +1,10 @@
+# Who the brief is for. The ranker and the writer read this.
+role: Staff+ AI/Data Architect who builds enterprise AI agents on Claude
+interests:
+  - agents
+  - Claude
+  - evals
+  - enterprise governance
+  - frontier models
+  - AI in life sciences
+skip: []   # topics to leave out, e.g. [funding rounds, consumer gadgets]

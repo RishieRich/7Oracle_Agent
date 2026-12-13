@@ -1,0 +1,28 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# private working notes, never pushed
+gitignore_dnt_push_to_Git/
+
+# python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# local run output (data/, docs/ and state/memory.sqlite are published by the daily run)
+build/
+state/checkpoints.sqlite*
+state/rejected.json
+evals/cache/
+
+# editors and tools
+.claude/settings.local.json
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

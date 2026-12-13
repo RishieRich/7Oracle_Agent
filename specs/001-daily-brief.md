@@ -1,0 +1,86 @@
+# Spec 001: the daily brief
+
+Why it exists: [problem_statement.md](../problem_statement.md). Rules: [constitution.md](../constitution.md).
+
+## Graph
+
+A fixed order. No supervisor model decides the route.
+
+```mermaid
+flowchart TD
+  collect --> rank
+  rank -- "one Send per must-read" --> load
+  subgraph review
+    load --> write --> check
+    check -- "failed, up to 2 rewrites" --> write
+    check --> finish
+  end
+  finish --> edit --> gate
+  gate -- pass --> publish
+  gate -- fail --> keep_previous
+```
+
+## Steps
+
+| Step | Kind | Model role | Reads | Writes | Checked by |
+| --- | --- | --- | --- | --- | --- |
+| collect | code | | sources.json | candidates, health | unit tests |
+| rank | agent | fast | one line per post, reader | up to 5 must IDs with a reason, radar IDs, learn IDs | schema, `sanitize` |
+| load | code | | one post | page text, or a "thin" note | |
+| write | agent | writer | one post's text, reader | blurb, why | check |
+| check | code + agent | checker | the same text, the blurb | problems | numbers in code, sentences by model |
+| finish | code | | draft, problems | final entry or honest fallback | gate |
+| edit | agent | writer | the finished entries | summary, one action, one thought | schema, gate |
+| gate | code | | everything | draft, failures | E1 |
+| publish | code | | draft | page, data, run log, memory | tests |
+
+## Gate rules
+
+1. One to five must-reads, each with title, link, source, lab, date, blurb and why.
+2. Every link is one a feed supplied, is https, and is not a source's index page.
+3. Every date is `YYYY-MM-DD`.
+4. No must-read repeats a pick from the last 7 days.
+5. Every must-read passed the check or is marked thin.
+6. Lab keys and health states are known values.
+7. The action points at one of the must-reads.
+8. The summary has no number that the must-reads lack.
+
+## Memory
+
+| Layer | Store | Holds |
+| --- | --- | --- |
+| Run state | `state.py`, in memory | what the graph is working on |
+| Checkpoints | `state/checkpoints.sqlite` (not committed) | state after each step, for `--resume` |
+| Long term | `state/memory.sqlite` (committed by the daily run) | recent picks |
+| Profile | `config/reader.yaml` | role, interests, topics to skip |
+
+## Context budgets
+
+Set in `config/pipeline.yaml`, sized for Groq's free limit of 8K tokens a minute: the ranker sees at most
+62 one-line posts, and a writer and checker share the same page slice of about 2K tokens.
+
+## Observability
+
+One trace per run, one span per step, model calls named by role. Langfuse when its keys are set,
+LangSmith through its own environment variables. The page's run log shows tokens, rewrites and failures.
+
+## Evals
+
+| Set | What it tests | Target | State |
+| --- | --- | --- | --- |
+| E1 gates | 12 drafts with one planted defect each | 12/12 | passing |
+| E2 grounding | faithful and perturbed blurbs | 90% caught, 10% or fewer false alarms | 12 synthetic cases; extend with real posts |
+| E3 ranking | precision@5 against the reader's picks | 0.6 and above newest-first | needs labels |
+| E4 why-quality | judge agrees with reader ratings | report only | not built |
+
+## Milestones
+
+| | Milestone | State |
+| --- | --- | --- |
+| M1 | scaffold, collect, page, offline run | done |
+| M2 | rank, write, edit with structured output and traces | built; needs a real run with keys |
+| M3 | check, retry loop, gates | done offline |
+| M4 | memory, checkpoints, no repeats | done |
+| M5 | E2 and E3 | runner done; needs labels |
+| M6 | workflows, Pages, docs | written; needs secrets and Pages enabled |
+| M7 | search lane (`scout` agent) | dropped, see DECISIONS.md |

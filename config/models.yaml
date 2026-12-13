@@ -1,0 +1,17 @@
+# One model per role. Python never names a model; change it here.
+# provider is a LangChain provider name, any other key is passed to the model.
+# The checker must come from a different model family than the writer.
+# Free-tier IDs checked against the Google and Groq docs on 13 Dec 2026.
+fast:     # ranker
+  provider: groq
+  model: openai/gpt-oss-20b
+  temperature: 0.2
+  reasoning_effort: low
+writer:   # writer and editor. If you hit free limits, try gemini-3.5-flash-lite
+  provider: google_genai
+  model: gemini-3.8-flash
+checker:
+  provider: groq
+  model: openai/gpt-oss-120b
+  temperature: 0
+  reasoning_effort: low

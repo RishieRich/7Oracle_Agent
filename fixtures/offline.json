@@ -1,0 +1,61 @@
+{
+"sources": [
+  {"id": "sample-anthropic", "name": "Sample Anthropic", "group": "anthropic", "site": "https://example.com/sample-anthropic", "feeds": ["fixture://sample-anthropic/1", "fixture://sample-anthropic/2"], "stale_days": 30},
+  {"id": "sample-claude", "name": "Sample Claude", "group": "claude", "site": "https://example.com/sample-claude", "feeds": ["fixture://sample-claude/1"], "stale_days": 30},
+  {"id": "sample-openai", "name": "Sample OpenAI", "group": "openai", "site": "https://example.com/sample-openai", "feeds": ["fixture://sample-openai/1"], "stale_days": 30},
+  {"id": "sample-google", "name": "Sample Google", "group": "google", "site": "https://example.com/sample-google", "feeds": ["fixture://sample-google/1"], "stale_days": 30},
+  {"id": "sample-nvidia", "name": "Sample NVIDIA", "group": "nvidia", "site": "https://example.com/sample-nvidia", "feeds": ["fixture://sample-nvidia/1"], "stale_days": 5},
+  {"id": "sample-field", "name": "Sample Field Lab", "group": "others", "site": "https://example.com/sample-field", "feeds": ["fixture://sample-field/1"], "stale_days": 30},
+  {"id": "sample-author", "name": "Sample Author", "group": "people", "site": "https://example.com/sample-author", "feeds": ["fixture://sample-author/1"], "stale_days": 30},
+  {"id": "sample-broken", "name": "Sample Broken Feed", "group": "others", "site": "https://example.com/sample-broken", "feeds": ["fixture://sample-broken/1"], "stale_days": 30}
+],
+"feeds": {
+ "fixture://sample-anthropic/1": [
+  {"title": "Sample: Agents get a memory tool", "link": "https://example.com/sample-anthropic/post-1", "hours_ago": 3, "summary": "A memory tool lets an agent keep notes between sessions, with 3 controls for the user."},
+  {"title": "Sample: How we test tool calls", "link": "https://example.com/sample-anthropic/post-2", "hours_ago": 9, "summary": "A method that scores tool calls separately from final answers, shown on 120 cases."},
+  {"title": "Sample: Audit logs for agent actions", "link": "https://example.com/sample-anthropic/post-3", "hours_ago": 20, "summary": "Every agent action is now recorded with the person who approved it."}
+ ],
+ "fixture://sample-claude/1": [
+  {"title": "Sample: Skills for long tasks", "link": "https://example.com/sample-claude/post-1", "hours_ago": 5, "summary": "Reusable instructions that an agent loads only when a task needs them."},
+  {"title": "Sample: A changelog entry about permissions", "link": "https://example.com/sample-claude/post-2", "hours_ago": 26, "summary": "Administrators can now limit which tools each team may use."}
+ ],
+ "fixture://sample-openai/1": [
+  {"title": "Sample: A smaller model for routing", "link": "https://example.com/sample-openai/post-1", "hours_ago": 7, "summary": "A small model that sorts requests before a larger one answers them."},
+  {"title": "Sample: Structured output in practice", "link": "https://example.com/sample-openai/post-2", "hours_ago": 15, "summary": "Schemas reduced parsing failures in the authors' own test."},
+  {"title": "Sample: A funding announcement", "link": "https://example.com/sample-openai/post-3", "hours_ago": 30, "summary": "The company raised money to build more capacity."}
+ ],
+ "fixture://sample-google/1": [
+  {"title": "Sample: Grounding answers in documents", "link": "https://example.com/sample-google/post-1", "hours_ago": 11, "summary": "A way to link each sentence of an answer to the passage behind it."},
+  {"title": "Sample: A new batch interface", "link": "https://example.com/sample-google/post-2", "hours_ago": 33, "summary": "Jobs that can wait are processed later at a lower price."}
+ ],
+ "fixture://sample-nvidia/1": [
+  {"title": "Sample: An older post about kernels", "link": "https://example.com/sample-nvidia/post-1", "hours_ago": 400, "summary": "Kernel tuning notes."}
+ ],
+ "fixture://sample-field/1": [
+  {"title": "Sample: Open evaluation sets for life sciences", "link": "https://example.com/sample-field/post-1", "hours_ago": 13, "summary": "A public set of 500 questions for testing biology assistants."},
+  {"title": "Sample: Tracing multi-step agents", "link": "https://example.com/sample-field/post-2", "hours_ago": 40, "summary": "Why one trace per run makes failures easier to find."}
+ ],
+ "fixture://sample-author/1": [
+  {"title": "Sample: What I learned running evals weekly", "link": "https://example.com/sample-author/post-1", "hours_ago": 18, "summary": "Small fixed test sets caught more regressions than large random ones."},
+  {"title": "Sample: A patient guide to context budgets", "link": "https://example.com/sample-author/post-2", "hours_ago": 200, "summary": "Give each step only what it needs, and measure what it uses."},
+  {"title": "Sample: Retries are not a strategy", "link": "https://example.com/sample-author/post-3", "hours_ago": 240, "summary": "Feed the reason for a failure back into the next attempt."}
+ ]
+},
+"pages": {
+ "https://example.com/sample-anthropic/post-1": "A memory tool lets an agent keep notes between sessions, with 3 controls for the user.\nThis page is a fixture for offline runs. It describes agents get a memory tool.",
+ "https://example.com/sample-anthropic/post-2": "A method that scores tool calls separately from final answers, shown on 120 cases.\nThis page is a fixture for offline runs. It describes how we test tool calls.",
+ "https://example.com/sample-anthropic/post-3": "Every agent action is now recorded with the person who approved it.\nThis page is a fixture for offline runs. It describes audit logs for agent actions.",
+ "https://example.com/sample-claude/post-2": "Administrators can now limit which tools each team may use.\nThis page is a fixture for offline runs. It describes a changelog entry about permissions.",
+ "https://example.com/sample-openai/post-1": "A small model that sorts requests before a larger one answers them.\nThis page is a fixture for offline runs. It describes a smaller model for routing.",
+ "https://example.com/sample-openai/post-2": "Schemas reduced parsing failures in the authors' own test.\nThis page is a fixture for offline runs. It describes structured output in practice.",
+ "https://example.com/sample-openai/post-3": "The company raised money to build more capacity.\nThis page is a fixture for offline runs. It describes a funding announcement.",
+ "https://example.com/sample-google/post-1": "A way to link each sentence of an answer to the passage behind it.\nThis page is a fixture for offline runs. It describes grounding answers in documents.",
+ "https://example.com/sample-google/post-2": "Jobs that can wait are processed later at a lower price.\nThis page is a fixture for offline runs. It describes a new batch interface.",
+ "https://example.com/sample-nvidia/post-1": "Kernel tuning notes.\nThis page is a fixture for offline runs. It describes an older post about kernels.",
+ "https://example.com/sample-field/post-1": "A public set of 500 questions for testing biology assistants.\nThis page is a fixture for offline runs. It describes open evaluation sets for life sciences.",
+ "https://example.com/sample-field/post-2": "Why one trace per run makes failures easier to find.\nThis page is a fixture for offline runs. It describes tracing multi-step agents.",
+ "https://example.com/sample-author/post-1": "Small fixed test sets caught more regressions than large random ones.\nThis page is a fixture for offline runs. It describes what i learned running evals weekly.",
+ "https://example.com/sample-author/post-2": "Give each step only what it needs, and measure what it uses.\nThis page is a fixture for offline runs. It describes a patient guide to context budgets.",
+ "https://example.com/sample-author/post-3": "Feed the reason for a failure back into the next attempt.\nThis page is a fixture for offline runs. It describes retries are not a strategy."
+}
+}

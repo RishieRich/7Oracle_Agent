@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Frontier AI brief</title>
+<meta name="description" content="A daily AI brief: five ranked must-reads, one thing to try, and a lab radar.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Literata:opsz,wght@7..72,400..700&display=swap">
+<style>
+:root{
+  --bg:#F6F4FB; --tint:#EDE9F7; --ink:#1D1A3A; --muted:#5C5878; --rule:#DCD6EC;
+  --sun:#F7A440; --num:#D9821A; --sun-ink:#8A4B00; --link:#3B3AA8; --visited:#6D4B9C; --done:#2E8B6A;
+  --sky-a:#1C1847; --sky-b:#3A2A7A; --sky-c:#8E4F9E; --sky-d:#F09A6A;
+  --lab-anthropic:#D9861F; --lab-claude:#D94E7A; --lab-openai:#1E9A8F; --lab-google:#3F6FE0;
+  --lab-nvidia:#5E9E2F; --lab-others:#7E5CE0; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#110F25; --tint:#1A1735; --ink:#ECEAF7; --muted:#A7A3C4; --rule:#2B2850;
+  --sun:#FFB45C; --num:#FFB45C; --sun-ink:#FFCB8A; --link:#A9A8FF; --visited:#CDB2F5; --done:#5FD3A6;
+  --lab-anthropic:#F2A64A; --lab-claude:#FF7FA3; --lab-openai:#49C9BD; --lab-google:#7FA2FF;
+  --lab-nvidia:#93D35F; --lab-others:#AE95FF; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#110F25; --tint:#1A1735; --ink:#ECEAF7; --muted:#A7A3C4; --rule:#2B2850;
+  --sun:#FFB45C; --num:#FFB45C; --sun-ink:#FFCB8A; --link:#A9A8FF; --visited:#CDB2F5; --done:#5FD3A6;
+  --lab-anthropic:#F2A64A; --lab-claude:#FF7FA3; --lab-openai:#49C9BD; --lab-google:#7FA2FF;
+  --lab-nvidia:#93D35F; --lab-others:#AE95FF; color-scheme:dark}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Literata",Georgia,"Times New Roman",serif;font-size:1.0625rem;line-height:1.62;-webkit-text-size-adjust:100%}
+h1,h2,h3,.sans{font-family:"Bricolage Grotesque","Avenir Next","Segoe UI",system-ui,sans-serif}
+a{color:var(--link);text-decoration-thickness:1px;text-underline-offset:3px}
+a:visited{color:var(--visited)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--sun);outline-offset:3px;border-radius:4px}
+.wrap{max-width:46rem;margin:0 auto;padding:0 1.25rem}
+
+/* ---------- Hero: the one bold moment ---------- */
+.hero{position:relative;overflow:hidden;color:#fff;
+  background:linear-gradient(180deg,var(--sky-a) 0%,var(--sky-b) 42%,var(--sky-c) 74%,var(--sky-d) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-top:1.4rem;padding-bottom:6.5rem}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:2.2rem}
+.brand{font-weight:650;font-stretch:90%;font-size:1rem;letter-spacing:.01em;opacity:.92}
+[hidden]{display:none!important}
+.refresh{display:inline-block;text-decoration:none;appearance:none;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;
+  font:600 .92rem/1 "Bricolage Grotesque",system-ui,sans-serif;padding:.6rem 1rem;border-radius:999px;cursor:pointer;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .2s,transform .2s}
+.refresh:hover{background:rgba(255,255,255,.22)}
+.refresh:active{transform:scale(.97)}
+.refresh[disabled]{opacity:.7;cursor:default}
+.hero h1{margin:0;font-weight:800;font-stretch:75%;font-size:clamp(3rem,12vw,5.6rem);line-height:.9;letter-spacing:-.015em;
+  animation:fadeUp .9s .15s both cubic-bezier(.2,.8,.2,1)}
+.hero h1 span{display:block;font-weight:500;font-stretch:90%;font-size:.42em;letter-spacing:0;opacity:.85;margin-top:.35rem}
+.thought{max-width:30rem;margin:1.2rem 0 1.6rem;font-size:1.18rem;line-height:1.45;opacity:.95;
+  animation:fadeUp .9s .35s both cubic-bezier(.2,.8,.2,1)}
+.stats{display:flex;flex-wrap:wrap;align-items:center;gap:.9rem 1.4rem;animation:fadeUp .9s .5s both cubic-bezier(.2,.8,.2,1)}
+.ring{display:flex;align-items:center;gap:.7rem;font:600 .95rem/1.2 "Bricolage Grotesque",system-ui,sans-serif}
+.ring svg{width:46px;height:46px;transform:rotate(-90deg)}
+.ring .track{stroke:rgba(255,255,255,.25)}
+.ring .bar{stroke:#FFD08A;transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1)}
+.streak{font:600 .95rem/1.2 "Bricolage Grotesque",system-ui,sans-serif;padding:.45rem .8rem;border-radius:999px;background:rgba(255,255,255,.14)}
+.sun{position:absolute;z-index:1;right:8%;bottom:-38px;width:clamp(160px,30vw,260px);height:auto;
+  animation:rise 1.8s .1s both cubic-bezier(.16,.84,.24,1)}
+.sun .rays{transform-origin:50% 50%;animation:glow 2.4s .9s both ease-out}
+.horizon{position:absolute;z-index:1;left:0;right:0;bottom:-1px;width:100%;height:70px;display:block}
+.horizon path{fill:var(--bg)}
+.hero.celebrate .sun{animation:pulse 1.2s ease-out}
+@keyframes rise{from{transform:translateY(110px);opacity:0}to{transform:translateY(0);opacity:1}}
+@keyframes glow{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:scale(1)}}
+
+/* ---------- Body ---------- */
+main.wrap{padding-bottom:4rem}
+.lede{font-size:1.15rem;line-height:1.55;margin:.4rem 0 0;color:var(--ink)}
+.covers{font:500 .9rem/1.4 "Bricolage Grotesque",system-ui,sans-serif;color:var(--muted);margin:.6rem 0 0}
+.done-note{margin:1rem 0 0;font:600 1rem/1.4 "Bricolage Grotesque",system-ui,sans-serif;color:var(--done)}
+h2{font-weight:750;font-stretch:85%;font-size:1.55rem;line-height:1.15;margin:3.2rem 0 1.2rem}
+h2 small{display:block;font-weight:500;font-size:.62em;color:var(--muted);margin-top:.25rem;font-stretch:95%}
+
+ol.five{list-style:none;margin:0;padding:0;counter-reset:n}
+ol.five>li{counter-increment:n;display:grid;grid-template-columns:3.2rem 1fr;gap:0 .9rem;padding:1.3rem 0;border-top:1px solid var(--rule)}
+ol.five>li:first-child{border-top:0;padding-top:.4rem}
+ol.five>li::before{content:counter(n);font:800 2.9rem/1 "Bricolage Grotesque",system-ui,sans-serif;font-stretch:75%;color:var(--num);transition:color .3s}
+ol.five>li.is-read::before{color:var(--done)}
+.meta{font:500 .86rem/1.4 "Bricolage Grotesque",system-ui,sans-serif;color:var(--muted);margin:0 0 .25rem;display:flex;flex-wrap:wrap;gap:.2rem .6rem;align-items:center}
+.lab{display:inline-flex;align-items:center;gap:.4rem;font-weight:650;color:var(--ink)}
+.lab::before{content:"";width:.6rem;height:.6rem;border-radius:50%;background:var(--lab,var(--muted))}
+.five h3{margin:0 0 .5rem;font-weight:700;font-stretch:88%;font-size:1.32rem;line-height:1.2}
+.five h3 a{color:var(--ink);text-decoration-color:var(--sun);text-decoration-thickness:2px;text-underline-offset:4px}
+.five h3 a:visited{color:var(--muted)}
+.blurb{margin:0 0 .6rem}
+.why{margin:0 0 .75rem;padding:.15rem 0 .15rem .9rem;border-left:3px solid var(--sun)}
+.why b{font:650 .95rem/1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--sun-ink)}
+.checked{font-size:.8rem;color:var(--done);margin:0 0 .5rem}
+.thin{font-size:.84rem;color:var(--muted);font-style:italic;margin:0 0 .5rem}
+.readbtn{appearance:none;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;
+  font:600 .86rem/1 "Bricolage Grotesque",system-ui,sans-serif;padding:.5rem .85rem;border-radius:999px;display:inline-flex;align-items:center;gap:.45rem;transition:all .25s}
+.readbtn:hover{border-color:var(--sun)}
+.readbtn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.35;transition:opacity .25s,transform .25s}
+.readbtn[aria-pressed="true"]{background:var(--done);border-color:var(--done);color:#fff}
+.readbtn[aria-pressed="true"] svg{opacity:1;transform:scale(1.15)}
+
+.try{margin:3rem 0 0;padding:1.4rem 1.4rem 1.3rem;border-radius:18px;
+  background:color-mix(in srgb,var(--sun) 15%,var(--bg));border:1px solid color-mix(in srgb,var(--sun) 40%,var(--bg))}
+.try h2{margin:0 0 .5rem;font-size:1.3rem}
+.try p{margin:0 0 .7rem}
+.try a{font:600 .95rem/1 "Bricolage Grotesque",system-ui,sans-serif}
+
+.radar{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1.8rem 2rem}
+.labcol{border-top:3px solid var(--lab,var(--rule));padding-top:.8rem}
+.labcol h3{margin:0 0 .6rem;font-weight:700;font-stretch:88%;font-size:1.08rem;display:flex;justify-content:space-between;align-items:baseline}
+.labcol h3 span{font-weight:500;font-size:.85rem;color:var(--muted)}
+.labcol ul{list-style:none;margin:0;padding:0}
+.labcol li{margin:0 0 .7rem;line-height:1.4}
+.labcol li a{font-size:.98rem}
+.labcol li small{display:block;font:500 .8rem/1.3 "Bricolage Grotesque",system-ui,sans-serif;color:var(--muted);margin-top:.15rem}
+
+.learn{list-style:none;margin:0;padding:0}
+.learn li{display:grid;grid-template-columns:2.6rem 1fr;gap:0 .9rem;margin:0 0 1.4rem}
+.avatar{width:2.6rem;height:2.6rem;border-radius:50%;display:grid;place-items:center;
+  font:700 .85rem/1 "Bricolage Grotesque",system-ui,sans-serif;color:#fff;
+  background:linear-gradient(135deg,var(--sky-b),var(--sky-c))}
+.learn .who{font:650 .9rem/1.3 "Bricolage Grotesque",system-ui,sans-serif;margin:0}
+.learn .who span{font-weight:500;color:var(--muted)}
+.learn h3{margin:.1rem 0 .3rem;font-weight:700;font-stretch:90%;font-size:1.12rem;line-height:1.25}
+.learn p{margin:0}
+
+details.sources{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule)}
+details.sources summary{cursor:pointer;font:700 1.05rem/1.3 "Bricolage Grotesque",system-ui,sans-serif}
+.lane h3{margin:0 0 .4rem;font:650 .95rem/1.3 "Bricolage Grotesque",system-ui,sans-serif}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chips span{font:500 .8rem/1 "Bricolage Grotesque",system-ui,sans-serif;padding:.4rem .6rem;border-radius:999px;background:var(--tint);color:var(--ink)}
+.notes{margin:1rem 0 0;padding:0;list-style:none}
+.notes li{font-size:.92rem;color:var(--muted);margin:0 0 .4rem}
+
+footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--rule);font:500 .86rem/1.5 "Bricolage Grotesque",system-ui,sans-serif;color:var(--muted)}
+footer strong{color:var(--ink)}
+
+/* ---------- Tabs ---------- */
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:1.6rem 0 0;padding:.3rem;border-radius:999px;background:var(--tint);width:max-content;max-width:100%}
+.tabs button{appearance:none;border:0;background:transparent;color:var(--muted);cursor:pointer;font:650 .95rem/1 "Bricolage Grotesque",system-ui,sans-serif;padding:.65rem 1rem;border-radius:999px;transition:background .25s,color .25s}
+.tabs button[aria-selected="true"]{background:var(--bg);color:var(--ink);box-shadow:0 1px 0 var(--rule)}
+.tabs .count{display:inline-block;margin-left:.35rem;font-weight:700;color:var(--num)}
+.view{animation:viewIn .35s ease-out}
+@keyframes viewIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.healthpill{font:600 .95rem/1.2 "Bricolage Grotesque",system-ui,sans-serif;padding:.45rem .8rem;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;text-decoration:none}
+.healthpill:visited{color:#fff}
+/* ---------- Health ---------- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule);border-radius:16px;overflow:hidden}
+.kpi{background:var(--bg);padding:1rem 1.1rem}
+.kpi .v{font:800 2.1rem/1 "Bricolage Grotesque",system-ui,sans-serif;font-stretch:80%;color:var(--ink)}
+.kpi .v small{font-size:.5em;font-weight:600;color:var(--muted);margin-left:.15rem}
+.kpi .k{font:650 .88rem/1.3 "Bricolage Grotesque",system-ui,sans-serif;margin-top:.35rem}
+.kpi .s{font:500 .8rem/1.3 "Bricolage Grotesque",system-ui,sans-serif;color:var(--muted);margin-top:.15rem}
+.hbar{display:flex;height:14px;border-radius:999px;overflow:hidden;margin:1.4rem 0 .7rem;background:var(--tint)}
+.hbar span{display:block;height:100%;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font:500 .82rem/1.3 "Bricolage Grotesque",system-ui,sans-serif;color:var(--muted)}
+.legend i{display:inline-block;width:.65rem;height:.65rem;border-radius:50%;margin-right:.35rem;vertical-align:-.05rem}
+.filters{display:flex;flex-wrap:wrap;gap:.45rem;margin:1.6rem 0 .4rem}
+.filters button{appearance:none;cursor:pointer;border:1px solid var(--rule);background:transparent;color:var(--ink);font:600 .85rem/1 "Bricolage Grotesque",system-ui,sans-serif;padding:.5rem .85rem;border-radius:999px}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sgroup{margin:1.6rem 0 0}
+.sgroup h3{margin:0 0 .3rem;font:700 1rem/1.3 "Bricolage Grotesque",system-ui,sans-serif;display:flex;align-items:center;gap:.5rem}
+.sgroup h3::before{content:"";width:.7rem;height:.7rem;border-radius:3px;background:var(--lab,var(--muted))}
+.srow{display:grid;grid-template-columns:1rem 1fr auto;gap:.2rem .8rem;align-items:start;padding:.8rem 0;border-top:1px solid var(--rule)}
+.srow .dot{width:.7rem;height:.7rem;border-radius:50%;margin-top:.45rem;background:var(--st)}
+.srow .dot.live{box-shadow:0 0 0 0 var(--st);animation:ping 2.4s ease-out 1}
+@keyframes ping{0%{box-shadow:0 0 0 0 var(--st)}100%{box-shadow:0 0 0 9px transparent}}
+.sname{font:650 1rem/1.35 "Bricolage Grotesque",system-ui,sans-serif}
+.sname a{color:var(--ink);text-decoration-color:var(--rule)}
+.lane{display:inline-block;margin-left:.45rem;font:600 .72rem/1 "Bricolage Grotesque",system-ui,sans-serif;padding:.28rem .5rem;border-radius:999px;background:var(--tint);color:var(--muted);vertical-align:.12rem}
+.sdetail{font:500 .84rem/1.45 "Bricolage Grotesque",system-ui,sans-serif;color:var(--muted);margin-top:.2rem}
+.sbadge{font:650 .78rem/1 "Bricolage Grotesque",system-ui,sans-serif;padding:.38rem .6rem;border-radius:999px;color:var(--st);background:color-mix(in srgb,var(--st) 14%,transparent);white-space:nowrap}
+.meter{display:inline-block;width:3.2rem;height:5px;border-radius:9px;background:var(--tint);vertical-align:middle;margin:0 .3rem 0 .15rem;overflow:hidden}
+.meter b{display:block;height:100%;background:var(--st)}
+/* ---------- Add source ---------- */
+.addsrc{margin:2.6rem 0 0;padding:1.4rem;border-radius:18px;border:1px dashed color-mix(in srgb,var(--sun) 60%,var(--rule));background:color-mix(in srgb,var(--sun) 7%,var(--bg))}
+.addsrc h3{margin:0 0 .3rem;font:750 1.2rem/1.2 "Bricolage Grotesque",system-ui,sans-serif}
+.addsrc p{margin:0 0 1rem;color:var(--muted);font-size:.95rem}
+.form{display:grid;grid-template-columns:1fr 1.4fr auto;gap:.6rem}
+.form input,.form select{width:100%;font:500 .95rem/1.2 "Bricolage Grotesque",system-ui,sans-serif;padding:.7rem .8rem;border-radius:12px;border:1px solid var(--rule);background:var(--bg);color:var(--ink)}
+.form button{appearance:none;cursor:pointer;border:0;border-radius:12px;padding:.7rem 1rem;font:700 .95rem/1 "Bricolage Grotesque",system-ui,sans-serif;background:var(--ink);color:var(--bg)}
+.form .full{grid-column:1/-1}
+.formnote{margin:.7rem 0 0;font:500 .85rem/1.4 "Bricolage Grotesque",system-ui,sans-serif;color:var(--muted)}
+.formnote code{font:inherit;font-weight:700;color:var(--ink)}
+@media (max-width:620px){.form{grid-template-columns:1fr}}
+/* ---------- Runs ---------- */
+.chart{display:flex;align-items:flex-end;gap:.5rem;height:160px;padding:1rem 0 0;border-bottom:1px solid var(--rule)}
+.chart .col{flex:1;max-width:3.2rem;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:.35rem}
+.chart .bar{width:100%;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--sun),color-mix(in srgb,var(--sun) 55%,var(--sky-c)));height:0;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.chart .pct{font:700 .75rem/1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--muted)}
+.chart .lbl{font:500 .7rem/1.2 "Bricolage Grotesque",system-ui,sans-serif;color:var(--muted);text-align:center;margin-top:.3rem}
+.runs{list-style:none;margin:1.4rem 0 0;padding:0}
+.runs li{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;padding:.8rem 0;border-top:1px solid var(--rule)}
+.runs .when{font:650 .95rem/1.3 "Bricolage Grotesque",system-ui,sans-serif}
+.runs .what{font:500 .85rem/1.4 "Bricolage Grotesque",system-ui,sans-serif;color:var(--muted)}
+.runs .score{font:800 1.3rem/1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--done);align-self:center}
+
+@media (max-width:560px){
+  ol.five>li{grid-template-columns:2.4rem 1fr}
+  ol.five>li::before{font-size:2.3rem}
+  .sun{right:-6%}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand sans">Frontier AI brief</div>
+      <a class="refresh" id="refresh" target="_blank" rel="noopener" hidden>Run a refresh</a>
+    </div>
+    <h1 id="date">Today<span>Frontier AI brief</span></h1>
+    <p class="thought" id="thought"></p>
+    <div class="stats">
+      <div class="ring" aria-live="polite">
+        <svg viewBox="0 0 46 46" aria-hidden="true"><circle class="track" cx="23" cy="23" r="19" fill="none" stroke-width="5"/><circle class="bar" id="ringbar" cx="23" cy="23" r="19" fill="none" stroke-width="5" stroke-linecap="round" stroke-dasharray="119.38" stroke-dashoffset="119.38"/></svg>
+        <span id="ringtext">0 of 5 read</span>
+      </div>
+      <div class="streak" id="streak">Read one to start your streak</div>
+      <a class="healthpill" id="healthpill" href="#sources" hidden></a>
+    </div>
+  </div>
+  <svg class="sun" viewBox="0 0 200 200" aria-hidden="true">
+    <defs>
+      <radialGradient id="sg" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFE7B0"/><stop offset="60%" stop-color="#FFC069"/><stop offset="100%" stop-color="#F7A440"/></radialGradient>
+      <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="40%" stop-color="#FFD08A" stop-opacity=".45"/><stop offset="100%" stop-color="#FFD08A" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g class="rays"><circle cx="100" cy="100" r="98" fill="url(#halo)"/></g>
+    <circle cx="100" cy="100" r="56" fill="url(#sg)"/>
+  </svg>
+  <svg class="horizon" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path d="M0,40 C240,10 480,62 720,38 C960,14 1200,58 1440,30 L1440,70 L0,70 Z"/></svg>
+</header>
+
+<main class="wrap">
+  <nav class="tabs" role="tablist" aria-label="Brief sections">
+    <button role="tab" id="tab-today" aria-controls="view-today" data-view="today">Today</button>
+    <button role="tab" id="tab-sources" aria-controls="view-sources" data-view="sources">Sources &amp; health<span class="count" id="tabcount"></span></button>
+    <button role="tab" id="tab-runs" aria-controls="view-runs" data-view="runs">Run log</button>
+  </nav>
+
+  <div class="view" id="view-today" role="tabpanel" aria-labelledby="tab-today">
+
+  <p class="lede" id="summary"></p>
+  <p class="covers" id="covers"></p>
+  <p class="done-note" id="donenote" hidden>All five read. You’re sharper than yesterday.</p>
+
+  <section id="must-section">
+    <h2>Today’s five<small>Ranked for someone who builds enterprise AI agents</small></h2>
+    <ol class="five" id="must"></ol>
+  </section>
+
+  <section class="try" id="try" hidden>
+    <h2>🛠️ Try this today</h2>
+    <p id="trytext"></p>
+    <a id="trylink" rel="noopener">Open the post</a>
+  </section>
+
+  <section id="radar-section">
+    <h2>Lab radar<small>Everything else the labs published this week</small></h2>
+    <div class="radar" id="radar"></div>
+  </section>
+
+  <section id="learn-section">
+    <h2>Level up<small>Deeper reads from people worth learning from</small></h2>
+    <ul class="learn" id="learn"></ul>
+  </section>
+
+    </div>
+
+  <div class="view" id="view-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
+    <h2>Sources &amp; health<small id="healthsub"></small></h2>
+    <div class="kpis" id="kpis"></div>
+    <div class="hbar" id="hbar" aria-hidden="true"></div>
+    <div class="legend" id="legend"></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter sources"></div>
+    <div id="srclist"></div>
+    <section class="addsrc" aria-labelledby="addh">
+      <h3 id="addh">➕ Track something new</h3>
+      <p>Give a name and a feed link. This opens a GitHub issue you can act on with <code>python -m brief add-source</code>.</p>
+      <div class="form">
+        <input id="addname" type="text" placeholder="Name, e.g. Lilian Weng" autocomplete="off" maxlength="80">
+        <input id="addurl" type="url" placeholder="Link, e.g. https://example.com/blog" autocomplete="off" maxlength="300">
+        <button id="addbtn" type="button">Suggest it</button>
+      </div>
+      <p class="formnote" id="addnote"></p>
+    </section>
+  </div>
+
+  <div class="view" id="view-runs" role="tabpanel" aria-labelledby="tab-runs" hidden>
+    <h2>Run log<small>Each run records source health, what was published, and what it cost in tokens.</small></h2>
+    <div class="chart" id="chart" aria-label="Feed success rate per run"></div>
+    <ul class="runs" id="runs"></ul>
+  </div>
+
+  <footer id="footer"></footer>
+</main>
+
+<script type="application/json" id="brief-config">__BRIEF_CONFIG__</script>
+
+<script type="application/json" id="brief-data">__BRIEF_DATA__</script>
+
+<script>
+(function () {
+  var data;
+  try { data = JSON.parse(document.getElementById("brief-data").textContent); }
+  catch (e) { document.getElementById("thought").textContent = "This brief’s data couldn’t be read. Run the pipeline again."; return; }
+
+  var THOUGHTS = [
+    "Fifteen minutes a day adds up to about ninety hours a year at the frontier.",
+    "Skim widely, read one thing deeply, try one thing. That’s the whole method.",
+    "You don’t need to know everything that shipped. You need to understand what changes your work.",
+    "The frontier moves every day. So can you.",
+    "Understanding compounds faster than news does.",
+    "Read like a builder: what would I do differently tomorrow?",
+    "Small daily reps beat the occasional deep dive.",
+    "One idea tried today beats ten ideas saved for later.",
+    "Open the post, not just the headline. Clarity comes from contact.",
+    "Notice what surprised you. That’s where the learning is.",
+    "Being early is mostly being consistent.",
+    "Curiosity is the only subscription that pays you back.",
+    "Today’s question is better than yesterday’s answer.",
+    "Every expert you follow started by reading one post a day."
+  ];
+
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function link(url, text) {
+    if (typeof url === "string" && url.indexOf("https://") === 0) { var a = el("a", null, text); a.href = url; a.rel = "noopener"; a.target = "_blank"; return a; }
+    return el("span", null, text);
+  }
+  function labVar(lab) { return "var(--lab-" + (/^[a-z]+$/.test(lab || "") ? lab : "others") + ")"; }
+  function store(get, key, val) {
+    try { if (get) { var v = localStorage.getItem(key); return v ? JSON.parse(v) : null; } localStorage.setItem(key, JSON.stringify(val)); }
+    catch (e) { return null; }
+  }
+  function nice(iso) {
+    var d = new Date(iso + "T12:00:00");
+    return isNaN(d) ? "" : d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  }
+  function isoLocal(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+
+  // Date + thought
+  var p = String(data.date || "").split("-").map(Number), day = null;
+  if (p.length === 3 && p[0]) {
+    day = new Date(p[0], p[1] - 1, p[2]);
+    var h1 = document.getElementById("date"); h1.textContent = "";
+    h1.appendChild(document.createTextNode(day.toLocaleDateString("en-GB", { weekday: "long" })));
+    h1.appendChild(el("span", null, day.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })));
+    document.title = "Frontier AI brief: " + day.toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+    var doy = Math.floor((day - new Date(day.getFullYear(), 0, 0)) / 864e5);
+    document.getElementById("thought").textContent = data.thought || THOUGHTS[doy % THOUGHTS.length];
+  }
+  if (data.summary) document.getElementById("summary").textContent = data.summary;
+  if (data.covers || data.updated) document.getElementById("covers").textContent =
+    [data.covers ? "Covers " + data.covers : "", data.updated ? "Updated " + data.updated : ""].filter(Boolean).join(". ") + ".";
+
+  // Must-reads with read tracking
+  var must = Array.isArray(data.must) ? data.must : [];
+  var readKey = "fab-read-" + (data.date || "x");
+  var read = store(true, readKey) || [];
+  var list = document.getElementById("must");
+  if (!must.length) document.getElementById("must-section").hidden = true;
+  var CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>';
+  must.forEach(function (it, i) {
+    var li = el("li"); var body = el("div");
+    var meta = el("p", "meta"); var lab = el("span", "lab", it.source || ""); lab.style.setProperty("--lab", labVar(it.lab));
+    meta.appendChild(lab); if (it.date) meta.appendChild(el("span", null, nice(it.date))); body.appendChild(meta);
+    var h3 = el("h3"); h3.appendChild(link(it.url, it.title)); body.appendChild(h3);
+    if (it.thin) body.appendChild(el("p", "thin", it.note || "Based on limited text."));
+    if (it.blurb) body.appendChild(el("p", "blurb", it.blurb));
+    if (it.checked) body.appendChild(el("p", "checked", "✓ Checked by a second model"));
+    if (it.why) { var w = el("p", "why"); w.appendChild(el("b", null, "Why it matters to you. ")); w.appendChild(document.createTextNode(it.why)); body.appendChild(w); }
+    var btn = el("button", "readbtn"); btn.type = "button"; btn.innerHTML = CHECK; var lbl = el("span", null, ""); btn.appendChild(lbl);
+    function paint() { var on = read.indexOf(i) > -1; btn.setAttribute("aria-pressed", on ? "true" : "false"); lbl.textContent = on ? "Read" : "Mark as read"; li.classList.toggle("is-read", on); }
+    btn.addEventListener("click", function () {
+      var at = read.indexOf(i); if (at > -1) read.splice(at, 1); else read.push(i);
+      store(false, readKey, read); paint(); progress(true);
+    });
+    paint(); body.appendChild(btn); li.appendChild(body); list.appendChild(li);
+  });
+
+  var hero = document.getElementById("hero");
+  function progress(fromClick) {
+    var n = read.length, total = must.length || 1, C = 119.38;
+    document.getElementById("ringbar").setAttribute("stroke-dashoffset", String(C * (1 - Math.min(n, total) / total)));
+    document.getElementById("ringtext").textContent = n + " of " + must.length + " read";
+    var all = must.length > 0 && n >= must.length;
+    document.getElementById("donenote").hidden = !all;
+    if (all && fromClick) { hero.classList.remove("celebrate"); void hero.offsetWidth; hero.classList.add("celebrate"); }
+    // streak: counts days on which at least one must-read was marked read
+    var s = store(true, "fab-streak") || { last: null, count: 0 };
+    if (n > 0 && fromClick) {
+      var today = isoLocal(new Date()), y = new Date(); y.setDate(y.getDate() - 1);
+      if (s.last !== today) { s.count = (s.last === isoLocal(y)) ? s.count + 1 : 1; s.last = today; store(false, "fab-streak", s); }
+    }
+    var yd = new Date(); yd.setDate(yd.getDate() - 1);
+    var alive = s.last === isoLocal(new Date()) || s.last === isoLocal(yd);
+    document.getElementById("streak").textContent = alive && s.count > 0
+      ? "🔥 " + s.count + (s.count === 1 ? "-day streak" : "-day streak") + (s.last === isoLocal(new Date()) ? "" : ". Keep it going today")
+      : "Read one to start your streak";
+  }
+  progress(false);
+
+  // Try this today
+  if (data.action && data.action.text) {
+    document.getElementById("try").hidden = false;
+    document.querySelector("#try h2").textContent = "🛠️ Try this today: " + (data.action.title || "");
+    document.getElementById("trytext").textContent = data.action.text;
+    var tl = document.getElementById("trylink");
+    if (data.action.url && data.action.url.indexOf("https://") === 0) { tl.href = data.action.url; tl.target = "_blank"; } else tl.hidden = true;
+  }
+
+  // Radar
+  var radar = Array.isArray(data.radar) ? data.radar : [];
+  var rbox = document.getElementById("radar");
+  if (!radar.length) document.getElementById("radar-section").hidden = true;
+  radar.forEach(function (g) {
+    var items = Array.isArray(g.items) ? g.items : []; if (!items.length) return;
+    var col = el("div", "labcol"); col.style.setProperty("--lab", labVar(g.lab));
+    var h = el("h3", null, g.name || ""); h.appendChild(el("span", null, String(items.length))); col.appendChild(h);
+    var ul = el("ul");
+    items.forEach(function (it) { var li = el("li"); li.appendChild(link(it.url, it.title)); if (it.date) li.appendChild(el("small", null, nice(it.date))); ul.appendChild(li); });
+    col.appendChild(ul); rbox.appendChild(col);
+  });
+
+  // Learn
+  var learn = Array.isArray(data.learn) ? data.learn : [];
+  var lbox = document.getElementById("learn");
+  if (!learn.length) document.getElementById("learn-section").hidden = true;
+  learn.forEach(function (it) {
+    var li = el("li"); li.appendChild(el("div", "avatar", (it.initials || "").slice(0, 2)));
+    var b = el("div"); var who = el("p", "who", it.who || ""); if (it.date) who.appendChild(el("span", null, ", " + nice(it.date))); b.appendChild(who);
+    var h = el("h3"); h.appendChild(link(it.url, it.title)); b.appendChild(h);
+    if (it.blurb) b.appendChild(el("p", null, it.blurb));
+    li.appendChild(b); lbox.appendChild(li);
+  });
+
+  // ---------- Registry + health ----------
+  var cfg = { sources: [] };
+  try { cfg = JSON.parse(document.getElementById("brief-config").textContent); } catch (e) {}
+  var health = (data.health && Array.isArray(data.health.sources)) ? data.health.sources : [];
+  var byId = {}; health.forEach(function (h) { byId[h.id] = h; });
+  var ST = {
+    ok: ["Healthy", "#2E9E6B"], partial: ["Partly reachable", "#D9861F"], quiet: ["Quiet", "#6C7AA8"],
+    failed: ["Failed", "#D64545"], not_checked: ["Not checked", "#9A97AE"]
+  };
+  var PROBLEM = { failed: 1, partial: 1, not_checked: 1 };
+  var GROUPNAME = { anthropic: "Anthropic", claude: "Claude", openai: "OpenAI", google: "Google", nvidia: "NVIDIA", others: "Across the field", people: "People worth learning from" };
+  var srcs = (cfg.sources || []).filter(function (s) { return s.enabled !== false; });
+  var rows = srcs.map(function (s) { var h = byId[s.id] || { status: "not_checked", detail: "never checked yet" }; return { s: s, h: h, st: ST[h.status] ? h.status : "not_checked" }; });
+  var feedRows = rows;
+  function count(list, keys) { return list.filter(function (r) { return keys.indexOf(r.st) > -1; }).length; }
+
+  var answered = count(feedRows, ["ok", "partial", "quiet"]);
+  var problems = rows.filter(function (r) { return PROBLEM[r.st]; }).length;
+  var newPosts = feedRows.reduce(function (a, r) { return a + (r.h.new || 0); }, 0);
+  var entries = 0, complete = 0;
+  feedRows.forEach(function (r) { if (r.h.entries) { entries += r.h.entries; complete += r.h.entries * (r.h.complete_pct || 0) / 100; } });
+  var quality = entries ? Math.round(100 * complete / entries) : 0;
+
+  var pill = document.getElementById("healthpill");
+  if (rows.length) { pill.hidden = false; pill.textContent = "🩺 " + answered + "/" + feedRows.length + " feeds answered" + (problems ? ", " + problems + " to look at" : ""); }
+  document.getElementById("tabcount").textContent = problems ? String(problems) : "";
+  document.getElementById("healthsub").textContent = data.health && data.health.run_at
+    ? "Last run " + data.health.run_at + ". New posts counted from the last " + (data.health.window_days || 2) + " days."
+    : "No run recorded yet.";
+
+  var kp = document.getElementById("kpis");
+  [[answered + "", "/" + feedRows.length, "Feeds answered", count(feedRows, ["ok", "partial"]) + " fresh, " + count(feedRows, ["quiet"]) + " quiet"],
+   [newPosts + "", "", "New posts found", "from the feeds this run"],
+   [quality + "", "%", "Content quality", "posts with a title, link and date"]
+  ].forEach(function (k) {
+    var d = el("div", "kpi"); var v = el("div", "v", k[0]); if (k[1]) v.appendChild(el("small", null, k[1]));
+    d.appendChild(v); d.appendChild(el("div", "k", k[2])); d.appendChild(el("div", "s", k[3])); kp.appendChild(d);
+  });
+
+  var order = ["ok", "partial", "quiet", "failed", "not_checked"];
+  var hbar = document.getElementById("hbar"), legend = document.getElementById("legend"), segs = [];
+  order.forEach(function (k) {
+    var n = count(rows, [k]); if (!n) return;
+    var seg = el("span"); seg.style.background = ST[k][1]; seg.title = ST[k][0] + ": " + n; hbar.appendChild(seg); segs.push([seg, n]);
+    var lg = el("span"); var i = el("i"); i.style.background = ST[k][1]; lg.appendChild(i); lg.appendChild(document.createTextNode(ST[k][0] + " " + n)); legend.appendChild(lg);
+  });
+
+  var listBox = document.getElementById("srclist"), filter = "all";
+  function renderList() {
+    listBox.textContent = "";
+    var groups = ["anthropic", "claude", "openai", "google", "nvidia", "others", "people"];
+    groups.forEach(function (g) {
+      var inG = rows.filter(function (r) {
+        if (r.s.group !== g) return false;
+        if (filter === "problems") return !!PROBLEM[r.st];
+        return true;
+      });
+      if (!inG.length) return;
+      var box = el("div", "sgroup"); box.style.setProperty("--lab", labVar(g === "people" ? "others" : g));
+      box.appendChild(el("h3", null, GROUPNAME[g] || g));
+      inG.forEach(function (r) {
+        var st = ST[r.st], h = r.h, row = el("div", "srow"); row.style.setProperty("--st", st[1]);
+        row.appendChild(el("span", "dot live"));
+        var mid = el("div"); var nm = el("div", "sname");
+        nm.appendChild(r.s.site ? link(r.s.site, r.s.name) : el("span", null, r.s.name));
+        if (r.s.feeds.length > 1) nm.appendChild(el("span", "lane", r.s.feeds.length + " mirrors"));
+        mid.appendChild(nm);
+        var parts = [];
+        if (h.latest) parts.push("Latest post " + new Date(h.latest + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }));
+        if (h.status && h.status !== "failed" && h.status !== "not_checked") {
+          parts.push((h.new || 0) === 1 ? "1 new post this run" : (h.new || 0) + " new posts this run");
+          parts.push(h.mirrors_total > 1 ? h.mirrors_ok + " of " + h.mirrors_total + " mirrors answered" : "Feed answered");
+        }
+        if (h.detail) parts.push(h.detail);
+        parts = parts.map(function (p) { return p.charAt(0).toUpperCase() + p.slice(1); });
+        var det = el("div", "sdetail", parts.join(". ") + (parts.length ? "." : ""));
+        if (h.entries) {
+          det.appendChild(document.createTextNode(" Content "));
+          var m = el("span", "meter"); var b = el("b"); b.style.width = (h.complete_pct || 0) + "%"; m.appendChild(b); det.appendChild(m);
+          det.appendChild(document.createTextNode((h.complete_pct || 0) + "%"));
+        }
+        mid.appendChild(det); row.appendChild(mid); row.appendChild(el("span", "sbadge", st[0])); box.appendChild(row);
+      });
+      listBox.appendChild(box);
+    });
+    if (!listBox.children.length) listBox.appendChild(el("p", "sdetail", "Nothing to show for this filter."));
+  }
+  var fbox = document.getElementById("filters");
+  [["all", "All " + rows.length], ["problems", "Needs a look " + problems]].forEach(function (f) {
+    var b = el("button", null, f[1]); b.type = "button"; b.setAttribute("aria-pressed", f[0] === filter ? "true" : "false");
+    b.addEventListener("click", function () { filter = f[0]; Array.prototype.forEach.call(fbox.children, function (x) { x.setAttribute("aria-pressed", "false"); }); b.setAttribute("aria-pressed", "true"); renderList(); });
+    fbox.appendChild(b);
+  });
+  renderList();
+
+  // ---------- Run log ----------
+  var runs = Array.isArray(data.runs) ? data.runs : [];
+  var chart = document.getElementById("chart"), bars = [];
+  runs.slice().reverse().forEach(function (r) {
+    var pct = r.feeds_total ? Math.round(100 * r.feeds_ok / r.feeds_total) : 0;
+    var col = el("div", "col"); col.appendChild(el("span", "pct", pct + "%"));
+    var bar = el("div", "bar"); bar.title = r.at + ": " + r.feeds_ok + " of " + r.feeds_total + " feeds answered"; col.appendChild(bar);
+    col.appendChild(el("span", "lbl", String(r.at || "").replace(/ \d{4},/, "").replace(" IST", "")));
+    chart.appendChild(col); bars.push([bar, pct]);
+  });
+  if (!runs.length) chart.appendChild(el("p", "sdetail", "No runs recorded yet."));
+  var rl = document.getElementById("runs");
+  runs.forEach(function (r) {
+    var li = el("li"); var a = el("div");
+    a.appendChild(el("div", "when", r.at || ""));
+    var what = [r.status === "published" ? "Published" : "Not published, kept the previous page",
+      r.feeds_ok + " of " + r.feeds_total + " feeds answered", r.posts + " new posts"];
+    if (r.tokens) what.push(r.tokens.toLocaleString("en-GB") + " tokens");
+    if (r.rewrites) what.push(r.rewrites + (r.rewrites === 1 ? " rewrite" : " rewrites"));
+    if (r.thin) what.push(r.thin + " thin");
+    a.appendChild(el("div", "what", what.join(", ") + "."));
+    if (r.failures && r.failures.length) a.appendChild(el("div", "what", "Why: " + r.failures.join("; ")));
+    li.appendChild(a); li.appendChild(el("div", "score", (r.feeds_total ? Math.round(100 * r.feeds_ok / r.feeds_total) : 0) + "%")); rl.appendChild(li);
+  });
+
+  // ---------- Tabs (hash routing: #today, #sources, #runs) ----------
+  var views = ["today", "sources", "runs"], animated = {};
+  function show(name) {
+    if (views.indexOf(name) < 0) name = "today";
+    views.forEach(function (v) {
+      var on = v === name; document.getElementById("view-" + v).hidden = !on;
+      document.getElementById("tab-" + v).setAttribute("aria-selected", on ? "true" : "false");
+    });
+    if (!animated[name]) {
+      animated[name] = true;
+      requestAnimationFrame(function () { requestAnimationFrame(function () {
+        if (name === "sources") { var tot = rows.length || 1; segs.forEach(function (sg) { sg[0].style.width = (100 * sg[1] / tot) + "%"; }); }
+        if (name === "runs") bars.forEach(function (b) { b[0].style.height = Math.max(4, b[1]) + "%"; });
+      }); });
+    }
+  }
+  Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) {
+    b.addEventListener("click", function () { var v = b.getAttribute("data-view"); if (location.hash !== "#" + v) location.hash = v; else show(v); });
+  });
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
+  show(location.hash.slice(1));
+
+  // Footer, refresh link and add-source
+  var repo = typeof cfg.repo_url === "string" && cfg.repo_url.indexOf("https://github.com/") === 0 ? cfg.repo_url : "";
+  var foot = document.getElementById("footer");
+  foot.appendChild(document.createTextNode(srcs.length + " sources are tracked. Read marks and your streak stay in this browser."));
+  if (repo) { var btn = document.getElementById("refresh"); btn.href = repo + "/actions/workflows/daily.yml"; btn.hidden = false; }
+  var addNote = document.getElementById("addnote");
+  document.getElementById("addbtn").addEventListener("click", function () {
+    var name = document.getElementById("addname").value.trim(), url = document.getElementById("addurl").value.trim();
+    if (!name || !/^https:\/\/\S+$/.test(url)) { addNote.textContent = "Add a name and a link that starts with https://"; return; }
+    if (!repo) { addNote.textContent = "Run: python -m brief add-source with this name and link."; return; }
+    window.open(repo + "/issues/new?title=" + encodeURIComponent("Add source: " + name.slice(0, 60)) + "&body=" + encodeURIComponent(url), "_blank", "noopener");
+  });
+})();
+</script>
+</body>
+</html>

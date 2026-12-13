@@ -1,0 +1,12 @@
+window_days: 2            # how far back "new" goes (4 on Mondays, to cover the weekend)
+people_window_days: 14    # essays from people stay eligible for "level up" longer
+per_source: 8             # newest posts kept per source
+no_repeat_days: 7         # a must-read is not recommended again within this many days
+max_rewrites: 2           # writer retries after a failed fact check
+
+# Context budgets, sized for Groq's free limit of 8K tokens a minute
+rank_candidates: 50
+rank_older: 12
+rank_summary_chars: 120
+page_chars: 8000          # page text given to writer and checker, about 2K tokens
+concurrency: 2            # must-reads reviewed at the same time

@@ -1,0 +1,46 @@
+[project]
+name = "frontier-brief"
+version = "0.1.0"
+description = "A daily AI news brief built by a small LangGraph multi-agent pipeline"
+requires-python = ">=3.11"
+dependencies = [
+    "feedparser>=6.0.14",
+    "httpx>=0.29.0",
+    "langchain>=1.6.0",
+    "langchain-google-genai>=4.6.0",
+    "langchain-groq>=1.2.1",
+    "langfuse>=5.3.0",
+    "langgraph>=1.3.3",
+    "langgraph-checkpoint-sqlite>=3.2.0",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.4",
+    "trafilatura>=2.4.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/brief"]
+
+[tool.ruff]
+line-length = 110
+extend-exclude = ["gitignore_dnt_push_to_Git"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.7",
+]
+
+[tool.uv]
+compile-bytecode = true   # first run on Windows is painfully slow without this

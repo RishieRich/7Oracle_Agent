@@ -1,0 +1,37 @@
+# Handoff, 14 Dec 2026
+
+## Delivered
+
+The full pipeline is built. Offline it runs end to end and publishes the page. The code-only layer also
+works on the live web. **No real model call has been made yet.**
+
+## Verified
+
+| What | How | Result |
+| --- | --- | --- |
+| Unit and graph tests | `pytest` | 16 passed |
+| Lint and format | `ruff check`, `ruff format --check` | clean |
+| Gate | `python -m evals.run_evals e1` | 12/12 |
+| Live feeds (13 Dec) | collect step on all 33 sources | 30 healthy, 3 quiet, 0 failed |
+| Live pages (13 Dec) | page reader on 6 sites | all readable |
+| Model and tracing code | real Groq, Gemini, Langfuse and LangSmith clients against a local mock, with a forced rate limit | passed |
+| The page | generated page opened in Chrome | all three tabs render |
+
+## Not verified
+
+- Model IDs were checked against the providers' docs, not against a real account. Run `doctor` first.
+- Writing quality, ranking quality and the prompts are untuned. E2 and E3 have not been run.
+- The daily and evals workflows have not run with keys, and Pages has not been enabled.
+- Free-tier daily request limits for the writer model are not known here.
+
+## Not built
+
+- `scout` search agent (DECISIONS 8).
+- E4 why-quality eval: needs the reader's ratings.
+- Cost per run in the run log: it shows tokens; Langfuse shows cost.
+
+## Next
+
+1. Add the two API keys to `.env`, run `doctor`, then `run`, and read the trace.
+2. Replace the synthetic E2 cases with real posts.
+3. Label five days of your own top five for E3.
