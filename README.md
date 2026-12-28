@@ -135,6 +135,8 @@ models answer, and `uv run python -m evals.run_evals e2` shows whether the check
 
 Every edition keeps its own page, such as `2026-12-28.html`, listed under **Past editions**.
 
+Posts have **Useful** and **Not useful** buttons. The saved ratings test how well the ranker picks (E3).
+
 ## Status
 
 Tests, gate evals and the offline run pass. Real models have not been run yet, so writing and ranking
