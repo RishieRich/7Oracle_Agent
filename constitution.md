@@ -11,9 +11,10 @@ Proof: `agents/rank/agent.py::sanitize` drops unknown IDs; the gate rejects any 
 (`evals/e1_gates.py`, "invented link").
 
 ### 3. No agent output goes out unchecked
-Every reply must match a schema. Blurbs also pass a number check in code and a support check by a model
-from a different family than the writer.
-Proof: `agents/check/agent.py::verify`; `tests/test_rules.py::test_checker_is_a_different_model_family_from_writer`.
+Every reply must match a schema. Everything written for the page also passes a number check in code and a
+support check by a model from a different family than the writer.
+Proof: `agents/check/agent.py::verify`; `tests/test_graph.py::test_an_unsupported_why_is_never_published`;
+`tests/test_rules.py::test_checker_is_a_different_model_family_from_writer`.
 
 ### 4. Each agent sees only its slice
 The ranker sees one line per post. A writer sees one post. The editor sees the finished items.
@@ -24,7 +25,8 @@ A draft that breaks a rule keeps the previous page and is written to the run log
 Proof: `tests/test_graph.py::test_a_failed_gate_keeps_the_previous_page`.
 
 ### 6. Loops are bounded, and a failed draft is never published
-Proof: `tests/test_graph.py::test_a_bad_blurb_is_rewritten_twice_then_replaced`.
+Proof: `tests/test_graph.py::test_a_bad_blurb_is_rewritten_twice_then_replaced` and
+`test_bad_editor_text_is_rewritten_twice_then_replaced`.
 
 ### 7. The core runs without keys
 Proof: `python -m brief run --offline`, run by CI on every push.

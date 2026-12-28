@@ -52,7 +52,7 @@ def record_run(context: Context, state: RunState, status: str) -> list[dict]:
         "posts": sum(h["new"] for h in health),
         "seconds": round(time.time() - context.started),
         "tokens": sum(model["total_tokens"] for model in used),
-        "rewrites": sum(item["rewrites"] for item in items),
+        "rewrites": sum(i["rewrites"] for i in items) + max(state.get("edit_attempts", 0) - 1, 0),
         "thin": sum(item["thin"] for item in items),
         "failures": state.get("failures", []),
     }

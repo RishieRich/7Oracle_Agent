@@ -14,13 +14,18 @@ def test_the_gate_catches_all_twelve_planted_defects():
     assert [name for name, caught in results if not caught] == []
 
 
+def model_names(role: str) -> list[str]:
+    """The role's model and its backup, without the publisher prefix."""
+    spec = load_settings().models[role]
+    return [s["model"].split("/")[-1] for s in (spec, spec.get("backup")) if s]
+
+
 def test_checker_is_a_different_model_family_from_writer():
-    models = load_settings().models
-    family = {role: spec["model"].split("/")[-1].split("-")[0] for role, spec in models.items()}
-    assert family["checker"] != family["writer"]
+    writer, checker = ({name.split("-")[0] for name in model_names(role)} for role in ("writer", "checker"))
+    assert not writer & checker
 
 
 def test_no_model_id_is_written_in_python():
     code = "".join(path.read_text(encoding="utf-8") for path in (ROOT / "src").rglob("*.py"))
-    ids = [spec["model"].split("/")[-1] for spec in load_settings().models.values()]
+    ids = [name for role in load_settings().models for name in model_names(role)]
     assert [model for model in ids if model in code] == []

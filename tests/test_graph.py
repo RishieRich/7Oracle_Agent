@@ -4,6 +4,7 @@ import json
 
 import pytest
 
+from brief.agents.check import agent as check
 from brief.agents.edit import agent as edit
 from brief.agents.write import agent as write
 from brief.offline import offline_setup
@@ -62,6 +63,34 @@ def test_a_bad_blurb_is_rewritten_twice_then_replaced(offline, monkeypatch):
     for item in items:
         assert not item["checked"] and item["thin"] and item["rewrites"] == 2
         assert "999" not in item["blurb"]
+
+
+def test_an_unsupported_why_is_never_published(offline, monkeypatch):
+    def reject_advice(context, role, schema, system, user, stub):
+        bad = check.Claim(sentence="It is certified.", supported=False, reason="not in SOURCE")
+        return check.Verdict(claims=[bad]) if "It is certified." in user else stub()
+
+    def overclaim(context, role, schema, system, user, stub):
+        return stub().model_copy(update={"why": "It is certified."})
+
+    monkeypatch.setattr(check, "ask", reject_advice)
+    monkeypatch.setattr(write, "ask", overclaim)
+    state = offline[1]("one")
+    assert state["failures"] == []
+    assert all("certified" not in item["why"] and not item["checked"] for item in state["draft"]["must"])
+
+
+def test_bad_editor_text_is_rewritten_twice_then_replaced(offline, monkeypatch):
+    prompts = []
+
+    def invent(context, role, schema, system, user, stub):
+        prompts.append(user)
+        return stub().model_copy(update={"action_text": "Save 999 hours."})
+
+    monkeypatch.setattr(edit, "ask", invent)
+    state = offline[1]("one")
+    assert len(prompts) == 3 and "999 is not in the source" in prompts[-1]
+    assert state["failures"] == [] and "999" not in state["draft"]["action"]["text"]
 
 
 def test_a_failed_gate_keeps_the_previous_page(offline, monkeypatch):

@@ -1,4 +1,5 @@
-"""Checker. Code checks numbers, then a model from another family checks every sentence."""
+"""Checker. Code checks numbers, then a model from another family checks every sentence.
+Used twice: on each must-read, and on the editor's text."""
 
 from pathlib import Path
 
@@ -19,20 +20,20 @@ class Claim(BaseModel):
 
 
 class Verdict(BaseModel):
-    claims: list[Claim] = Field(description="One entry per sentence of the blurb")
+    claims: list[Claim] = Field(description="One entry per sentence of FACTS and of ADVICE")
 
 
-def verify(context: Context, source: str, blurb: str, why: str = "") -> list[str]:
-    """Problems found. An empty list means the text passed."""
-    bad = unsupported_numbers(blurb, source)
-    bad += unsupported_numbers(why, f"{source} {context.settings.reader_text}")
+def verify(context: Context, source: str, facts: str, advice: str = "") -> list[str]:
+    """Problems found. An empty list means the text passed. `advice` may hold opinions, `facts` may not."""
+    reader = context.settings.reader_text
+    bad = unsupported_numbers(facts, source) + unsupported_numbers(advice, f"{source} {reader}")
     if bad:  # no need to spend tokens
         return [f"the number {n} is not in the source" for n in bad]
 
     def stub():
-        return Verdict(claims=[Claim(sentence=blurb, supported=True, reason="offline")])
+        return Verdict(claims=[Claim(sentence=facts, supported=True, reason="offline")])
 
-    user = f"SOURCE:\n{source}\n\nBLURB:\n{blurb}"
+    user = f"READER: {reader}\n\nSOURCE:\n{source}\n\nFACTS:\n{facts}\n\nADVICE:\n{advice or '(none)'}"
     verdict = ask(context, "checker", Verdict, PROMPT, user, stub=stub)
     if not verdict.claims:
         return ["the checker returned no verdict"]

@@ -5,7 +5,6 @@ from textwrap import shorten
 from langgraph.runtime import Runtime
 
 from brief.state import Context, ItemState
-from brief.tools.facts import unsupported_numbers
 
 
 def load(state: ItemState, runtime: Runtime[Context]):
@@ -26,9 +25,7 @@ def finish(state: ItemState):
         blurb, why, note = draft["blurb"], draft["why"], state["limit_note"]
     else:  # a draft that failed is never published: fall back to the source's own words
         blurb = shorten(post["summary"], 220, placeholder=" …") or post["title"]
-        why = state["reason"]
-        if unsupported_numbers(why, state["source_text"]):
-            why = "Ranked for your interests."
+        why = "Ranked high for your interests."
         note = "A summary could not be verified, so this is the source's own description."
     item = {key: post[key] for key in ("id", "title", "url", "source", "date")}
     item |= {

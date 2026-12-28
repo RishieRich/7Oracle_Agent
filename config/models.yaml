@@ -1,17 +1,37 @@
 # One model per role. Python never names a model; change it here.
-# provider is a LangChain provider name, any other key is passed to the model.
-# The checker must come from a different model family than the writer.
+#
+# provider   google_genai, groq, huggingface, nvidia or ollama (local). Keys go in .env.
+# backup     optional. Takes over when the main model fails after its retries, if its key is set.
+# others     any other setting is passed to the model.
+#
+# The checker and its backup must come from a different model family than the writer and its backup.
+# The model must support structured output (a JSON schema). Run `python -m brief doctor` after a change.
 # Free-tier IDs checked against the Google and Groq docs on 13 Dec 2026.
+
 fast:     # ranker
   provider: groq
   model: openai/gpt-oss-20b
   temperature: 0.2
   reasoning_effort: low
-writer:   # writer and editor. If you hit free limits, try gemini-3.5-flash-lite
+  backup:
+    provider: groq
+    model: openai/gpt-oss-120b
+    temperature: 0.2
+    reasoning_effort: low
+
+writer:   # writer and editor
   provider: google_genai
   model: gemini-3.8-flash
-checker:
+  backup:
+    provider: google_genai
+    model: gemini-3.5-flash-lite
+
+checker:  # fact checker
   provider: groq
   model: openai/gpt-oss-120b
   temperature: 0
   reasoning_effort: low
+  backup: # the same model by another route, used only if HF_TOKEN is set
+    provider: huggingface
+    model: openai/gpt-oss-120b:groq
+    temperature: 0

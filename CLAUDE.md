@@ -24,6 +24,7 @@ uv run python -m evals.run_evals e1    # gates; e2 and e3 need keys
 | `src/brief/nodes/` | code-only steps: collect, item, gate, publish |
 | `src/brief/tools/` | feeds, pages, facts. No model calls here |
 | `config/` | sources, reader, models, pipeline budgets |
+| `assets/` | the README screenshot |
 | `web/template.html` | the page; data is injected at publish time |
 
 ## Adding an agent

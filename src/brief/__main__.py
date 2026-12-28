@@ -8,7 +8,7 @@ import traceback
 
 from brief import tracing
 from brief.config import ROOT, load_env, load_settings
-from brief.llm import chat, missing_keys
+from brief.llm import chat, missing_keys, usable
 from brief.nodes.gate import LABS
 from brief.offline import offline_setup
 from brief.runner import new_run_id, run_brief
@@ -47,7 +47,8 @@ def run(args) -> None:
 def doctor(args) -> None:
     """Prove keys and model IDs work before a real run depends on them."""
     failed = False
-    for role, spec in load_settings().models.items():
+    models = load_settings().models
+    for role, spec in [(role, spec) for role, main in models.items() for spec in usable(main)]:
         try:
             chat(spec).invoke("Reply with the word OK.")
             print(f"ok    {role:8} {spec['provider']} {spec['model']}")

@@ -4,28 +4,57 @@ import os
 
 from langchain.chat_models import init_chat_model
 
-KEYS = {"google_genai": ("GOOGLE_API_KEY", "GEMINI_API_KEY"), "groq": ("GROQ_API_KEY",)}
+KEYS = {
+    "google_genai": ("GOOGLE_API_KEY", "GEMINI_API_KEY"),
+    "groq": ("GROQ_API_KEY",),
+    "huggingface": ("HF_TOKEN",),
+    "nvidia": ("NVIDIA_API_KEY",),
+}
+# These speak the OpenAI protocol, so one client serves them all. Local Ollama needs no key.
+OPENAI_COMPATIBLE = {
+    "huggingface": "https://router.huggingface.co/v1",
+    "nvidia": "https://integrate.api.nvidia.com/v1",
+    "ollama": "http://localhost:11434/v1",
+}
 
 
 def missing_keys(models: dict) -> list[str]:
-    providers = {spec["provider"] for spec in models.values()}
-    return [KEYS[p][-1] for p in sorted(providers) if p in KEYS and not any(map(os.getenv, KEYS[p]))]
+    """Keys the main models need. A backup is optional, so its key is too."""
+    return sorted({KEYS[spec["provider"]][-1] for spec in models.values() if not has_key(spec)})
+
+
+def has_key(spec: dict) -> bool:
+    names = KEYS.get(spec["provider"])
+    return names is None or any(map(os.getenv, names))
+
+
+def usable(spec: dict) -> list[dict]:
+    """The role's main model, then its backup if there is one with a key."""
+    backup = spec.get("backup")
+    return [spec, backup] if backup and has_key(backup) else [spec]
 
 
 def chat(spec: dict):
-    options = {k: v for k, v in spec.items() if k not in ("provider", "model")}
-    return init_chat_model(
-        spec["model"], model_provider=spec["provider"], max_retries=6, timeout=90, **options
-    )
+    provider = spec["provider"]
+    options = {k: v for k, v in spec.items() if k not in ("provider", "model", "backup")}
+    if provider in OPENAI_COMPATIBLE:
+        key = next(filter(None, map(os.getenv, KEYS.get(provider, ()))), "not-needed")
+        options |= {"base_url": OPENAI_COMPATIBLE[provider], "api_key": key}
+        provider = "openai"
+    return init_chat_model(spec["model"], model_provider=provider, max_retries=6, timeout=90, **options)
 
 
 def ask(context, role: str, schema, system: str, user: str, stub):
-    """One structured call. The reply matches `schema` or the call is retried.
+    """One structured call. The reply matches `schema` or the call is retried,
+    then handed to the role's backup model.
     Offline runs call the agent's deterministic `stub` instead."""
     if context.offline:
         return stub()
-    model = chat(context.settings.models[role]).with_structured_output(schema, method="json_schema")
-    return model.with_retry(stop_after_attempt=3).invoke(
-        [("system", system), ("human", user)],
+    model, *backups = [
+        chat(spec).with_structured_output(schema, method="json_schema").with_retry(stop_after_attempt=3)
+        for spec in usable(context.settings.models[role])
+    ]
+    return model.with_fallbacks(backups).invoke(
+        [("system", f"{system}\nReply with JSON that matches the schema."), ("human", user)],
         config={"run_name": role, "tags": [f"role:{role}"]},
     )
