@@ -1,7 +1,7 @@
 name: evals
 on:
   schedule:
-    - cron: "0 2 * * *"
+    - cron: "0 2 * * 1" # Mondays: E3 replays every rated day, so a nightly run would eat the free quota
   workflow_dispatch:
 permissions:
   contents: read

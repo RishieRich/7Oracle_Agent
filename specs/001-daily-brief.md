@@ -120,5 +120,5 @@ LangSmith through its own environment variables. The page's run log shows tokens
 | 3 | check, retry loop, gates | done offline |
 | 4 | memory, checkpoints, no repeats | done |
 | 5 | E2 and E3 | runner done; needs keys and ratings |
-| 6 | workflows, Pages, docs | written; needs secrets and Pages enabled |
+| 6 | workflows, [live site](006-live-site.md), docs | written; needs secrets |
 | 7 | search lane (`scout` agent) | dropped, see DECISIONS.md |

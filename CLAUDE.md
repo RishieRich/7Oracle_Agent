@@ -22,7 +22,7 @@ uv run python -m brief doctor          # test keys and model IDs
 uv run python -m brief run             # real run
 uv run pytest -q
 uv run ruff check . && uv run ruff format .
-uv run python -m evals.run_evals e1    # gates; e2 and e3 need keys
+uv run python -m evals.run_evals e1    # gates; e2, e3 and e5 need keys
 ```
 
 ## Layout
