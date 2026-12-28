@@ -31,10 +31,10 @@ def e2(context: Context) -> bool:
     lines = (ROOT / "evals" / "e2_grounding.jsonl").read_text(encoding="utf-8").splitlines()
     rejected = {"pass": [], "fail": []}
     for case in map(json.loads, filter(str.strip, lines)):
-        flagged = bool(verify(context, case["source"], case["blurb"]))
+        flagged = bool(verify(context, case["source"], case["blurb"], case.get("why", "")))
         rejected[case["expect"]].append(flagged)
         if flagged != (case["expect"] == "fail"):
-            print(f"  wrong on {case['kind']}: {case['blurb']}")
+            print(f"  wrong on {case['kind']}: {case.get('why') or case['blurb']}")
     caught, false_alarms = mean(rejected["fail"]), mean(rejected["pass"])
     print(f"E2 grounding: {caught:.0%} of planted errors caught (target 90% or more), "
           f"{false_alarms:.0%} of faithful blurbs rejected (target 10% or less)")  # fmt: skip
@@ -68,6 +68,7 @@ def main() -> None:
     needs_models = "e2" in wanted or ("e3" in wanted and (ROOT / "evals" / "e3_labels.json").exists())
     if needs_models and (missing := missing_keys(context.settings.models)):
         sys.exit(f"Missing {', '.join(missing)}. Only e1 runs without keys.")
+    print(f"models: {context.settings.suite}")
     passed = [{"e1": e1, "e2": e2, "e3": e3}[name](context) for name in wanted]
     sys.exit(0 if all(passed) else 1)
 

@@ -21,6 +21,8 @@ class RunState(TypedDict, total=False):
     picks: dict
     items: Annotated[list[dict], operator.add]  # one per must-read, appended by the fan-out
     editorial: dict
+    edit_feedback: list[str]
+    edit_attempts: int
     draft: dict
     failures: list[str]
 
@@ -29,7 +31,6 @@ class ItemState(TypedDict, total=False):
     """The private slice one must-read works on."""
 
     candidate: dict
-    reason: str
     source_text: str
     limit_note: str
     draft: dict

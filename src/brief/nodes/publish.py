@@ -46,13 +46,14 @@ def record_run(context: Context, state: RunState, status: str) -> list[dict]:
     run = {
         "at": now().strftime("%d %b %Y, %H:%M IST"),
         "status": status,
+        "models": context.settings.suite,
         "feeds_ok": sum(h["status"] != "failed" for h in health),
         "feeds_total": len(health),
         "feeds_fresh": sum(h["status"] in ("ok", "partial") for h in health),
         "posts": sum(h["new"] for h in health),
         "seconds": round(time.time() - context.started),
         "tokens": sum(model["total_tokens"] for model in used),
-        "rewrites": sum(item["rewrites"] for item in items),
+        "rewrites": sum(i["rewrites"] for i in items) + max(state.get("edit_attempts", 0) - 1, 0),
         "thin": sum(item["thin"] for item in items),
         "failures": state.get("failures", []),
     }

@@ -1,7 +1,7 @@
 """Wiring only. Read this file to see the whole system.
 
-collect -> rank -> review x5 (load -> write <-> check -> finish) -> edit -> gate -> publish
-                                                                                 or keep_previous
+collect -> rank -> review x5 (load -> write <-> check -> finish) -> edit <-> proof -> gate -> publish
+                                                                                           or keep_previous
 """
 
 from langgraph.graph import END, START, StateGraph
@@ -33,8 +33,7 @@ def build_review():
 def fan_out(state: RunState):
     """One review per must-read, in parallel. Each gets only its own post."""
     posts = {c["id"]: c for c in state["candidates"]}
-    picks = state["picks"]["must"]
-    return [Send("review", {"candidate": posts[p["id"]], "reason": p["reason"]}) for p in picks] or "edit"
+    return [Send("review", {"candidate": posts[p["id"]]}) for p in state["picks"]["must"]] or "edit"
 
 
 def build(checkpointer=None):
@@ -43,6 +42,7 @@ def build(checkpointer=None):
     graph.add_node("rank", rank.node)
     graph.add_node("review", build_review())
     graph.add_node("edit", edit.node)
+    graph.add_node("proof", edit.proof)
     graph.add_node("gate", gate.node)
     graph.add_node("publish", publish.publish)
     graph.add_node("keep_previous", publish.keep_previous)
@@ -50,7 +50,8 @@ def build(checkpointer=None):
     graph.add_edge("collect", "rank")
     graph.add_conditional_edges("rank", fan_out, ["review", "edit"])
     graph.add_edge("review", "edit")
-    graph.add_edge("edit", "gate")
+    graph.add_edge("edit", "proof")
+    graph.add_conditional_edges("proof", edit.route, ["edit", "gate"])
     graph.add_conditional_edges("gate", gate.route, ["publish", "keep_previous"])
     graph.add_edge("publish", END)
     graph.add_edge("keep_previous", END)

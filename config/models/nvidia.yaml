@@ -1,0 +1,18 @@
+# NVIDIA's hosted Nemotron ranks and writes, Groq checks. Needs NVIDIA_API_KEY and GROQ_API_KEY.
+# Name and structured output checked against NVIDIA's model list and pages on 28 Dec 2026. Not yet run.
+# Check on build.nvidia.com what your account can use for free.
+
+fast:
+  provider: nvidia
+  model: nvidia/nemotron-3.5-lightning-30b-a3b
+  temperature: 0.2
+
+writer:
+  provider: nvidia
+  model: nvidia/nemotron-3.5-lightning-30b-a3b
+
+checker:
+  provider: groq
+  model: openai/gpt-oss-120b
+  temperature: 0
+  reasoning_effort: low

@@ -28,3 +28,16 @@
 18. **The "covers" dates are computed by code**, not written by the editor.
 19. **Graph state is plain dicts; Pydantic sits at the model boundary**, which keeps checkpoints simple.
 20. **Scheduled workflows skip until the API key secrets exist**, instead of failing every night.
+
+## Changes on 28 Dec 2026
+
+21. **The checker reads all text written for the page**, not just blurbs. Facts are held to the source; advice may hold
+    opinions but no new claims about the post.
+22. **When an item fails, "why" becomes a fixed line.** It used to show the ranker's reason, which no model had checked.
+23. **Hugging Face, NVIDIA and Ollama share one OpenAI-compatible client**, instead of a package for each.
+24. **A role can have a backup model.** Free tiers run out, and a spare is better than a missed morning.
+25. **Ollama means local Ollama.** Its cloud docs say structured output is not supported there.
+26. **Models are grouped in suites, one file each**, picked by `BRIEF_MODELS`. Whole suites can be compared and
+    tested, which loose settings cannot. An environment variable works the same for runs, evals and GitHub.
+27. **Specs are linked to tests by ID**, with a pytest marker and one small test, instead of a spec framework.
+28. **`doctor` asks for structured output**, because a model can answer "OK" and still fail every real call.

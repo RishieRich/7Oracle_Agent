@@ -15,7 +15,9 @@ flowchart TD
     check -- "failed, up to 2 rewrites" --> write
     check --> finish
   end
-  finish --> edit --> gate
+  finish --> edit --> proof
+  proof -- "failed, up to 2 rewrites" --> edit
+  proof --> gate
   gate -- pass --> publish
   gate -- fail --> keep_previous
 ```
@@ -28,11 +30,29 @@ flowchart TD
 | rank | agent | fast | one line per post, reader | up to 5 must IDs with a reason, radar IDs, learn IDs | schema, `sanitize` |
 | load | code | | one post | page text, or a "thin" note | |
 | write | agent | writer | one post's text, reader | blurb, why | check |
-| check | code + agent | checker | the same text, the blurb | problems | numbers in code, sentences by model |
+| check | code + agent | checker | the same text, reader, blurb, why | problems | numbers in code, sentences by model |
 | finish | code | | draft, problems | final entry or honest fallback | gate |
 | edit | agent | writer | the finished entries | summary, one action, one thought | schema, gate |
+| proof | code + agent | checker | the finished entries, reader, the editor's text | problems, or a plain fallback | numbers in code, sentences by model |
 | gate | code | | everything | draft, failures | E1 |
 | publish | code | | draft | page, data, run log, memory | tests |
+
+## Acceptance criteria
+
+Each ID is claimed by at least one test, with `@pytest.mark.spec("B1")`. `tests/test_spec.py` fails if one is not.
+
+| ID | Criterion |
+| --- | --- |
+| B1 | A run publishes a page of up to five must-reads and one action that points at one of them |
+| B2 | A must-read is not picked again on the next run |
+| B3 | A blurb that fails its check is rewritten twice at most, then replaced by the source's own words |
+| B4 | A "why" with an unsupported claim is never published |
+| B5 | Editor text that fails its check is rewritten twice at most, then replaced by plain wording |
+| B6 | A draft that breaks a gate rule keeps the previous page and is logged |
+| B7 | A stopped run resumes without repeating finished work |
+| B8 | The gate catches every planted defect and passes a clean draft |
+| B9 | A number that is not in the source is caught by code |
+| B10 | Old posts, duplicates and index pages are dropped, and every source gets a health state |
 
 ## Gate rules
 
@@ -44,6 +64,22 @@ flowchart TD
 6. Lab keys and health states are known values.
 7. The action points at one of the must-reads.
 8. The summary has no number that the must-reads lack.
+
+## Facts and advice
+
+The checker reads two kinds of text and holds them to different rules:
+
+| Kind | Fields | Rule |
+| --- | --- | --- |
+| Facts | blurb, summary | every claim is in the source |
+| Advice | why, action, thought | opinions and suggestions are fine; any claim about the post must be in the source |
+
+Numbers in both must appear in the source. Text that still fails after two rewrites is replaced by plain
+wording that code writes.
+
+## Models
+
+See [spec 002](002-model-suites.md).
 
 ## Memory
 
@@ -69,7 +105,7 @@ LangSmith through its own environment variables. The page's run log shows tokens
 | Set | What it tests | Target | State |
 | --- | --- | --- | --- |
 | E1 gates | 12 drafts with one planted defect each | 12/12 | passing |
-| E2 grounding | faithful and perturbed blurbs | 90% caught, 10% or fewer false alarms | 12 synthetic cases; extend with real posts |
+| E2 grounding | faithful and perturbed blurbs | 90% caught, 10% or fewer false alarms | 16 synthetic cases; extend with real posts |
 | E3 ranking | precision@5 against the reader's picks | 0.6 and above newest-first | needs labels |
 | E4 why-quality | judge agrees with reader ratings | report only | not built |
 

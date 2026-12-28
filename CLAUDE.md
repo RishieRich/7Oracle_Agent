@@ -1,7 +1,17 @@
 # CLAUDE.md
 
-Read [constitution.md](constitution.md), then [specs/001-daily-brief.md](specs/001-daily-brief.md).
-Change the spec before the code. Record any departure from it in [DECISIONS.md](DECISIONS.md).
+Read [constitution.md](constitution.md), then the specs in [specs/](specs/).
+
+## How a change is made
+
+1. **Spec.** Add or change a criterion in `specs/`, with an ID. A new feature gets a new spec file.
+2. **Red.** Write a test marked `@pytest.mark.spec("ID")` and see it fail.
+3. **Green.** Write the least code that passes, then tidy it.
+4. **Prove.** Run the tests, lint, the offline run and `e1`. Show the output.
+5. **Review.** Show the diff. Record any departure from the spec in [DECISIONS.md](DECISIONS.md).
+
+A person reads every line of a change to `constitution.md`, `nodes/gate.py`, `agents/check/`,
+`tools/facts.py`, `llm.py` or `.github/`. These are what keep bad output off the page.
 
 ## Commands
 
@@ -23,14 +33,15 @@ uv run python -m evals.run_evals e1    # gates; e2 and e3 need keys
 | `src/brief/agents/<name>/` | `agent.py` (schema, offline stub, node) and `prompt.md` |
 | `src/brief/nodes/` | code-only steps: collect, item, gate, publish |
 | `src/brief/tools/` | feeds, pages, facts. No model calls here |
-| `config/` | sources, reader, models, pipeline budgets |
+| `config/` | sources, reader, pipeline budgets, and `models/` with one file per suite |
+| `assets/` | the README screenshot |
 | `web/template.html` | the page; data is injected at publish time |
 
 ## Adding an agent
 
 1. New folder under `agents/` with `agent.py` and `prompt.md`.
 2. A Pydantic output schema, a deterministic stub for offline mode, and a node function.
-3. A role in `config/models.yaml` if it needs its own model.
+3. A role in every suite in `config/models/` if it needs its own model.
 4. Wire it in `graph.py`, and give its failure a gate rule or a test.
 
 ## Rules of thumb
