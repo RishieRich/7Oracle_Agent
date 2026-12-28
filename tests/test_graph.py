@@ -23,6 +23,19 @@ def offline(tmp_path, monkeypatch):
     return settings, run
 
 
+@pytest.fixture
+def script(monkeypatch):
+    """Replace an agent's model: `reply` gets the prompt and the usual offline answer."""
+
+    def patch(agent, reply):
+        def ask(context, role, schema, system, user, stub):
+            return reply(user, stub())
+
+        monkeypatch.setattr(agent, "ask", ask)
+
+    return patch
+
+
 def links(state):
     return {item["url"] for item in state["draft"]["must"]}
 
@@ -52,14 +65,14 @@ def test_a_second_run_repeats_no_must_read(offline):
 
 
 @pytest.mark.spec("B3")
-def test_a_bad_blurb_is_rewritten_twice_then_replaced(offline, monkeypatch):
+def test_a_bad_blurb_is_rewritten_twice_then_replaced(offline, script):
     prompts = []
 
-    def invent(context, role, schema, system, user, stub):
+    def invent(user, usual):
         prompts.append(user)
         return write.Draft(blurb="It is 999 times faster.", why="Worth a look.")
 
-    monkeypatch.setattr(write, "ask", invent)
+    script(write, invent)
     items = offline[1]("one")["draft"]["must"]
     assert len(prompts) == 3 * len(items)  # first draft plus two rewrites each
     assert any("999 is not in the source" in prompt for prompt in prompts)
@@ -69,44 +82,36 @@ def test_a_bad_blurb_is_rewritten_twice_then_replaced(offline, monkeypatch):
 
 
 @pytest.mark.spec("B4")
-def test_an_unsupported_why_is_never_published(offline, monkeypatch):
-    def reject_advice(context, role, schema, system, user, stub):
-        bad = check.Claim(sentence="It is certified.", supported=False, reason="not in SOURCE")
-        return check.Verdict(claims=[bad]) if "It is certified." in user else stub()
-
-    def overclaim(context, role, schema, system, user, stub):
-        return stub().model_copy(update={"why": "It is certified."})
-
-    monkeypatch.setattr(check, "ask", reject_advice)
-    monkeypatch.setattr(write, "ask", overclaim)
+def test_an_unsupported_why_is_never_published(offline, script):
+    claim = "It is certified."
+    bad = check.Claim(sentence=claim, supported=False, reason="not in SOURCE")
+    script(write, lambda user, usual: usual.model_copy(update={"why": claim}))
+    script(check, lambda user, usual: check.Verdict(claims=[bad]) if claim in user else usual)
     state = offline[1]("one")
     assert state["failures"] == []
     assert all("certified" not in item["why"] and not item["checked"] for item in state["draft"]["must"])
 
 
 @pytest.mark.spec("B5")
-def test_bad_editor_text_is_rewritten_twice_then_replaced(offline, monkeypatch):
+def test_bad_editor_text_is_rewritten_twice_then_replaced(offline, script):
     prompts = []
 
-    def invent(context, role, schema, system, user, stub):
+    def invent(user, usual):
         prompts.append(user)
-        return stub().model_copy(update={"action_text": "Save 999 hours."})
+        return usual.model_copy(update={"action_text": "Save 999 hours."})
 
-    monkeypatch.setattr(edit, "ask", invent)
+    script(edit, invent)
     state = offline[1]("one")
     assert len(prompts) == 3 and "999 is not in the source" in prompts[-1]
     assert state["failures"] == [] and "999" not in state["draft"]["action"]["text"]
 
 
 @pytest.mark.spec("B6")
-def test_a_failed_gate_keeps_the_previous_page(offline, monkeypatch):
+def test_a_failed_gate_keeps_the_previous_page(offline, script):
     settings, run = offline
     first = run("one")
 
-    def off_the_list(context, role, schema, system, user, stub):
-        return stub().model_copy(update={"must_index": 9})
-
-    monkeypatch.setattr(edit, "ask", off_the_list)
+    script(edit, lambda user, usual: usual.model_copy(update={"must_index": 9}))
     second = run("two")
     assert second["failures"] == ["action does not point at a must-read"]
     assert first["draft"]["must"][0]["title"] in page(settings)

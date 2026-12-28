@@ -31,7 +31,10 @@ line-length = 110
 extend-exclude = ["gitignore_dnt_push_to_Git"]
 
 [tool.ruff.lint]
-select = ["E", "F", "I", "B", "UP"]
+select = ["E", "F", "I", "B", "UP", "C4", "C90", "PERF", "PIE", "PTH", "RET", "SIM"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10 # a function that needs more is doing two jobs
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

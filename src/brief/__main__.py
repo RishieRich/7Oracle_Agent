@@ -54,7 +54,8 @@ def doctor(args) -> None:
     """Prove keys, model IDs and structured output work before a real run depends on them."""
     failed, settings = False, load_settings()
     print(f"suite: {settings.suite}")
-    for role, spec in [(role, spec) for role, main in settings.models.items() for spec in usable(main)]:
+    checks = [(role, spec) for role, main in settings.models.items() for spec in usable(main)]
+    for role, spec in checks:
         try:
             structured(spec, Ping).invoke("Reply with JSON where ok is true.")
             print(f"ok    {role:8} {spec['provider']} {spec['model']}")

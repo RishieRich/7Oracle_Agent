@@ -57,5 +57,5 @@ class Context:
 
 def ranked_items(state: RunState) -> list[dict]:
     """Fan-out results, back in the ranker's order."""
-    order = [pick["id"] for pick in state["picks"]["must"]]
+    order = state["picks"]["must_ids"]
     return sorted(state.get("items", []), key=lambda item: order.index(item["id"]))
