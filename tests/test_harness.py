@@ -188,3 +188,29 @@ def test_the_readme_diagram_is_the_real_graph():
             drawn |= set(zip(names, names[1:], strict=False))
     real = {edge for edge in edges() if not {"__start__", "__end__"} & set(edge)}
     assert drawn == real | {("learn", "recall")}  # memory, not an edge, joins one day to the next
+
+
+def picture(name: str) -> str:
+    """The words in one README picture."""
+    svg = (ROOT / "assets" / f"{name}.svg").read_text(encoding="utf-8")
+    return " ".join(re.findall(r"<text[^>]*>([^<]*)</text>", svg))
+
+
+@pytest.mark.spec("H8")
+def test_the_pictures_show_every_step_and_agent():
+    steps = {node for edge in edges() for node in edge} - {"__start__", "__end__", "keep_previous"}
+    assert steps | {"keep"} <= set(picture("flow").split())
+    assert f"{len(steps) + 1} steps" in picture("connections")
+    agents = {path.parent.name for path in (ROOT / "src/brief/agents").glob("*/prompt.md")}
+    assert agents == set(re.findall(r"step: (\w+)", picture("agents")))
+
+
+@pytest.mark.spec("H8")
+def test_the_pictures_state_the_real_settings():
+    settings = load_settings()
+    rules, sources = settings.pipeline, f"{len(settings.sources)} sources"
+    assert sources in picture("flow") and sources in picture("connections")
+    assert picture("flow").count(f"{rules['max_rewrites']} rewrites at most") == 2
+    assert f"last {rules['no_repeat_days']} days" in picture("agents")
+    for fact in ("{max_rewrites} rewrites", "seen {lesson_after} times", "{lesson_days} days"):
+        assert fact.format(**rules) in picture("loops")

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="Four agents, four small jobs" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Four agents, four small jobs</title>
+<desc>The ranker, the writer, the checker and the editor: what each sees, what it returns and what it can never do.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6F6A8C"/></marker><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#E07A10"/></marker></defs>
+<rect width="960" height="640" rx="18" fill="#F8F6FD"/><rect x=".75" y=".75" width="958.5" height="638.5" rx="17.5" fill="none" stroke="#DCD6EC" stroke-width="1.5"/>
+<text x="40" y="50" font-size="24" fill="#1D1A3A" font-weight="750" text-anchor="start">Four agents, four small jobs</text>
+<text x="40" y="76" font-size="15" fill="#5C5878" font-weight="400" text-anchor="start">Each one sees only what its job needs. None of them can publish.</text>
+<rect x="40" y="100" width="430" height="242" rx="16" fill="#fff" stroke="#CFC6E6" stroke-width="1.8"/>
+<circle cx="84" cy="144" r="24" fill="#5E35B1"/><path d="M-9 8V-2M0 8V-9M9 8V3" transform="translate(84 144)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="122" y="141" font-size="19" fill="#1D1A3A" font-weight="750" text-anchor="start">The ranker</text>
+<text x="122" y="162" font-size="13" fill="#5C5878" font-weight="400" text-anchor="start">step: rank  ·  fast model</text>
+<text x="64" y="202" font-size="12" fill="#3F6FE0" font-weight="750" text-anchor="start">SEES</text>
+<text x="148" y="202" font-size="15" fill="#1D1A3A" font-weight="400" text-anchor="start">One line per post, and what was</text>
+<text x="148" y="221" font-size="15" fill="#1D1A3A" font-weight="400" text-anchor="start">covered in the last 7 days</text>
+<text x="64" y="254" font-size="12" fill="#2E8B6A" font-weight="750" text-anchor="start">RETURNS</text>
+<text x="148" y="254" font-size="15" fill="#1D1A3A" font-weight="400" text-anchor="start">Post IDs, best first. Posts on the</text>
+<text x="148" y="273" font-size="15" fill="#1D1A3A" font-weight="400" text-anchor="start">same story are grouped</text>
+<text x="64" y="306" font-size="12" fill="#C0392B" font-weight="750" text-anchor="start">CANNOT</text>
+<text x="148" y="306" font-size="15" fill="#1D1A3A" font-weight="400" text-anchor="start">Write a link, a date or a sentence</text>
+<rect x="490" y="100" width="430" height="242" rx="16" fill="#fff" stroke="#CFC6E6" stroke-width="1.8"/>
+<circle cx="534" cy="144" r="24" fill="#5E35B1"/><path d="M-8 8L-6 1L5 -10L9 -6L-2 5Z" transform="translate(534 144)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="572" y="141" font-size="19" fill="#1D1A3A" font-weight="750" text-anchor="start">The writer</text>
+<text x="572" y="162" font-size="13" fill="#5C5878" font-weight="400" text-anchor="start">step: write  ·  writer model</text>
+<text x="514" y="202" font-size="12" fill="#3F6FE0" font-weight="750" text-anchor="start">SEES</text>
+<text x="598" y="202" font-size="15" fill="#1D1A3A" font-weight="400" text-anchor="start">One post, the reader&#x27;s interests,</text>
+<text x="598" y="221" font-size="15" fill="#1D1A3A" font-weight="400" text-anchor="start">and lessons from past faults</text>
+<text x="514" y="254" font-size="12" fill="#2E8B6A" font-weight="750" text-anchor="start">RETURNS</text>
+<text x="598" y="254" font-size="15" fill="#1D1A3A" font-weight="400" text-anchor="start">Two sentences on what it says, and</text>
+<text x="598" y="273" font-size="15" fill="#1D1A3A" font-weight="400" text-anchor="start">why it matters to the reader</text>
+<text x="514" y="306" font-size="12" fill="#C0392B" font-weight="750" text-anchor="start">CANNOT</text>
+<text x="598" y="306" font-size="15" fill="#1D1A3A" font-weight="400" text-anchor="start">See the other posts, or skip the check</text>
+<rect x="40" y="362" width="430" height="242" rx="16" fill="#fff" stroke="#CFC6E6" stroke-width="1.8"/>
+<circle cx="84" cy="406" r="24" fill="#5E35B1"/><path d="M-9 0L-3 7L9 -7" transform="translate(84 406)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="122" y="403" font-size="19" fill="#1D1A3A" font-weight="750" text-anchor="start">The checker</text>
+<text x="122" y="424" font-size="13" fill="#5C5878" font-weight="400" text-anchor="start">step: check and proof  ·  checker model, another family</text>
+<text x="64" y="464" font-size="12" fill="#3F6FE0" font-weight="750" text-anchor="start">SEES</text>
+<text x="148" y="464" font-size="15" fill="#1D1A3A" font-weight="400" text-anchor="start">The source, and the text that</text>
+<text x="148" y="483" font-size="15" fill="#1D1A3A" font-weight="400" text-anchor="start">someone else wrote</text>
+<text x="64" y="516" font-size="12" fill="#2E8B6A" font-weight="750" text-anchor="start">RETURNS</text>
+<text x="148" y="516" font-size="15" fill="#1D1A3A" font-weight="400" text-anchor="start">A verdict for each sentence, and</text>
+<text x="148" y="535" font-size="15" fill="#1D1A3A" font-weight="400" text-anchor="start">the kind of fault</text>
+<text x="64" y="568" font-size="12" fill="#C0392B" font-weight="750" text-anchor="start">CANNOT</text>
+<text x="148" y="568" font-size="15" fill="#1D1A3A" font-weight="400" text-anchor="start">Fix the text itself. It only reports</text>
+<rect x="490" y="362" width="430" height="242" rx="16" fill="#fff" stroke="#CFC6E6" stroke-width="1.8"/>
+<circle cx="534" cy="406" r="24" fill="#5E35B1"/><path d="M-9 -7H9M-9 0H9M-9 7H3" transform="translate(534 406)" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="572" y="403" font-size="19" fill="#1D1A3A" font-weight="750" text-anchor="start">The editor</text>
+<text x="572" y="424" font-size="13" fill="#5C5878" font-weight="400" text-anchor="start">step: edit  ·  writer model</text>
+<text x="514" y="464" font-size="12" fill="#3F6FE0" font-weight="750" text-anchor="start">SEES</text>
+<text x="598" y="464" font-size="15" fill="#1D1A3A" font-weight="400" text-anchor="start">The finished entries, and lessons</text>
+<text x="598" y="483" font-size="15" fill="#1D1A3A" font-weight="400" text-anchor="start">from past faults</text>
+<text x="514" y="516" font-size="12" fill="#2E8B6A" font-weight="750" text-anchor="start">RETURNS</text>
+<text x="598" y="516" font-size="15" fill="#1D1A3A" font-weight="400" text-anchor="start">The day&#x27;s summary, and one small</text>
+<text x="598" y="535" font-size="15" fill="#1D1A3A" font-weight="400" text-anchor="start">thing to try</text>
+<text x="514" y="568" font-size="12" fill="#C0392B" font-weight="750" text-anchor="start">CANNOT</text>
+<text x="598" y="568" font-size="15" fill="#1D1A3A" font-weight="400" text-anchor="start">Read the web, or skip the check</text>
+</svg>

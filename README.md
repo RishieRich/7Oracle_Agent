@@ -1,20 +1,39 @@
+<div align="center">
+
 # 7Oracle Agent: Frontier Brief
 
+**A team of AI agents that writes, fact-checks and publishes a daily AI newsletter.**<br>
+Nothing an agent writes reaches the page until it has been checked.
+
 [![ci](https://github.com/RishieRich/7Oracle_Agent/actions/workflows/ci.yml/badge.svg)](https://github.com/RishieRich/7Oracle_Agent/actions/workflows/ci.yml)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3F6FE0)
+![LangGraph](https://img.shields.io/badge/built%20with-LangGraph-5E35B1)
+![Free model tiers](https://img.shields.io/badge/runs%20on-free%20model%20tiers-2E8B6A)
 
-**A daily AI newsletter that writes, fact-checks and publishes itself, built to run on free model tiers.**
+[Try it](#try-it-in-a-minute) · [How it works](#how-it-works) · [The agents](#the-agents) · [Loops](#loops-that-learn) · [Practices](#engineering-practices) · [Evals](#how-do-we-know-it-works) · [Go live](#put-it-online)
 
-Every morning it reads 33 sources, picks up to five posts worth your time, and says why each one matters.
-A second model, from a different family, checks the writing. If an edition breaks a rule, the last good
-page stays up.
+<img src="assets/brief.png" alt="The published page: the date over a sunrise, tabs for sources, the run log and past editions, and the first must-read" width="820">
 
-![The page, built from sample posts](assets/brief.png)
+*A sample edition, made offline from sample posts.*
 
-*A sample edition. Built with LangGraph and LangChain, on Gemini and Groq.*
+</div>
 
-## Try it in a minute, no keys
+## What you get
 
-You need Python 3.11+ and [uv](https://docs.astral.sh/uv/).
+Every morning it reads 33 AI sources and publishes one page:
+
+- **Up to five must-reads**, each with a short summary and why it matters to you
+- **One small thing to try** that day
+- **One entry per story**, with links to everyone else who covered it
+- **No repeats for a week**, unless there is real news
+- **Every past edition**, on its own page
+- **An open run log:** which sources failed, which mistakes were caught, how many tokens it used
+
+If an edition breaks a rule, it is not published and the last good page stays up.
+
+## Try it in a minute
+
+No keys needed. You need Python 3.11+ and [uv](https://docs.astral.sh/uv/).
 
 ```bash
 git clone https://github.com/RishieRich/7Oracle_Agent
@@ -23,9 +42,19 @@ uv sync
 uv run python -m brief run --offline
 ```
 
-This runs the whole graph on sample posts with stand-in models. Open `build/offline/docs/index.html`.
+This runs the whole system on sample posts with stand-in models. Open `build/offline/docs/index.html`.
 
 ## How it works
+
+**Code owns the facts, agents own the judgment.** Agents choose and write. Code handles every link, date and
+number, and has the last word.
+
+![The flow of a morning: recall and collect, then rank, then one review per story with a write and check loop, then edit and proof, then the gate, which publishes or keeps the last good page, then learn, which feeds the next morning](assets/flow.svg)
+
+<details>
+<summary>The exact graph, as LangGraph compiles it</summary>
+
+A test fails if this diagram and the code ever differ.
 
 ```mermaid
 flowchart TD
@@ -50,34 +79,47 @@ flowchart TD
   class recall,collect,load,finish,gate,publish,keep_previous,learn code
 ```
 
-Purple steps ask a model. Orange steps are plain code. **Code owns the facts, agents own the judgment.**
+</details>
 
-| Agent | Job | Sees only | Default model |
-| --- | --- | --- | --- |
-| rank | choose the must-reads, one per story | one line per post | gpt-oss-20b on Groq |
-| write | a short summary, and why it matters | one post | Gemini Flash |
-| check, proof | find claims the source does not support | the source and the text | gpt-oss-120b on Groq |
-| edit | the day's summary and one thing to try | the finished items | Gemini Flash |
+## The agents
 
-## The engineering ideas
+![Four agents. The ranker sees one line per post and returns post IDs. The writer sees one post and returns a summary. The checker sees the source and the text and returns a verdict for each sentence. The editor sees the finished entries and returns the day's summary](assets/agents.svg)
 
-The models are rented. The **harness** around them is what this project builds: what each agent sees, who
-checks it, what it remembers and when it stops. [HARNESS.md](HARNESS.md) explains it, with a proof for each claim.
+By default the writer model is Gemini Flash, and the ranker and the checker are open gpt-oss models on Groq.
+The checker always comes from a different model family than the writer, so the two are less likely to share a
+blind spot. A test enforces it.
 
-| Idea | What it means here | Where |
+## Loops that learn
+
+![Three loops. In seconds, a draft is rewritten until it passes. Over days, a repeated fault puts a lesson in the prompt. Over weeks, the reader's ratings score the ranker](assets/loops.svg)
+
+When the checker keeps finding the same kind of mistake, a lesson about it joins the writer's instructions. It
+leaves when the mistake is rare again. A person writes the lessons and memory only switches them on and off,
+so a web page cannot teach the system a bad rule.
+
+[HARNESS.md](HARNESS.md) explains the full design, with a proof for each claim.
+
+## Engineering practices
+
+| Practice | What it means here | Where |
 | --- | --- | --- |
-| Harness | guides before an agent acts, checks after; code first, then a second model | [HARNESS.md](HARNESS.md) |
-| Loops | a failed draft goes back with the exact problem, twice at most; a run has a call budget | `graph.py`, `llm.py` |
-| Learning | a fault that keeps coming back puts a lesson in the writer's prompt, until it stops | `nodes/memory.py`, `config/lessons.yaml` |
-| Graph | tests check its shape: nothing is published without the gate, and every loop has a check | `graph.py`, `tests/test_harness.py` |
-| Memory | it remembers stories, not only links, so old news does not return from another site | `memory.py` |
-| Context | each agent gets the smallest slice it needs, within a token budget | `agents/`, `config/pipeline.yaml` |
-| Guardrails | agents return IDs, never links; code checks every number; the gate fails closed | `nodes/gate.py` |
+| Harness engineering | guides before an agent acts, checks after; plain code first, then a second model | [HARNESS.md](HARNESS.md) |
+| Multi-agent design | four agents, one small job each, and no supervisor to pay for | `agents/` |
+| Graph engineering | tests check the graph's shape: no path skips the gate, every loop has a check | `graph.py` |
+| Loop engineering | 2 rewrites at most, and 40 model calls at most in a run | `llm.py`, `config/pipeline.yaml` |
+| Context engineering | each agent gets the smallest slice it needs, within a token budget | `agents/`, `config/pipeline.yaml` |
+| Memory | stories and repeated mistakes, kept as exact records | `memory.py`, `nodes/memory.py` |
+| State | typed state, and a checkpoint after every step, so a stopped run can resume | `state.py`, `runner.py` |
+| Structured output | every model reply must fit a schema | `llm.py` |
+| Guardrails | agents return IDs, never links; every prompt says to ignore instructions in web text; the gate checks the result | `nodes/gate.py` |
+| Model fallback | a role can have a backup model, for when a free tier runs out | `config/models/` |
 | Observability | one trace per run, one span per step, in Langfuse or LangSmith | `tracing.py` |
 
 Paths without a folder are in `src/brief/`. Start with `graph.py`: it is the whole system on one page.
 
-### Evals
+## How do we know it works?
+
+**Evals** measure quality:
 
 | Eval | Question | Target | Result |
 | --- | --- | --- | --- |
@@ -86,11 +128,8 @@ Paths without a folder are in `src/brief/`. Start with `graph.py`: it is the who
 | E3 | does the reader find the picks useful? | 60%, and better than newest-first | needs keys and ratings |
 | E5 | are posts on the same event grouped? | 5 of 6, with no wrong merge | needs keys |
 
-E3 gets its answers from the page: must-reads and radar posts have **Useful** and **Not useful** buttons.
-
-### Spec, then a failing test, then code
-
-Each criterion in [specs/](specs/) has an ID, and a test claims it:
+**Specs and tests** protect behaviour. Work goes spec first, then a failing test, then code. Each criterion in
+[specs/](specs/) has an ID, and a test claims it:
 
 ```python
 @pytest.mark.spec("B6")  # "A draft that breaks a gate rule keeps the previous page and is logged"
@@ -99,6 +138,10 @@ def test_a_failed_gate_keeps_the_previous_page(offline, script):
 
 The build fails if a criterion has no test, or if a rule in the [constitution](constitution.md) names a proof
 that does not exist.
+
+## How it is connected
+
+![GitHub Actions runs the graph each morning. It reads 33 sources, calls Groq and Gemini, saves pages and memory in the repository, and uploads the page to Vercel for readers](assets/connections.svg)
 
 ## Run it for real
 
@@ -109,8 +152,6 @@ that does not exist.
 If a run stops part way, it prints a `--resume` command that continues from the last step.
 
 ## Put it online
-
-GitHub Actions runs the agents each morning and Vercel serves the pages. [Why](specs/006-live-site.md#design).
 
 1. Create the Vercel project by uploading the sample edition (needs Node.js):
 
@@ -130,8 +171,6 @@ GitHub Actions runs the agents each morning and Vercel serves the pages. [Why](s
 
 3. In the Actions tab, run **daily** once. After that it is scheduled for 06:00 IST.
 
-Every edition keeps its own page, such as `/2026-12-28.html`, listed under **Past editions**.
-
 ## Make it yours
 
 | To change | Edit |
@@ -140,20 +179,25 @@ Every edition keeps its own page, such as `/2026-12-28.html`, listed under **Pas
 | Sources | `uv run python -m brief add-source --id x --name "X" --group others --site https://... --feed https://...` |
 | Window, budgets, retries | `config/pipeline.yaml` |
 | How an agent writes | its `prompt.md`, and `config/lessons.yaml` |
-| Models | set `BRIEF_MODELS` to a suite in `config/models/` |
+| Models | set `BRIEF_MODELS` to a suite in `config/models/`: `free` (default), `nvidia`, or `local` for Ollama |
 
-| Suite | Runs on | Cost |
-| --- | --- | --- |
-| `free` (default) | Gemini and Groq | free tiers |
-| `nvidia` | Nemotron on NVIDIA, checked by Groq | see your NVIDIA account |
-| `local` | Ollama on your own machine | none, and no keys |
+## Project layout
 
-Tests hold every suite to the same rules, such as "the checker is never from the writer's family".
+```text
+src/brief/     graph.py is the whole system on one page
+  agents/      rank, write, check, edit: each has its code and its prompt
+  nodes/       the steps that are plain code: memory, collect, item, gate, publish
+  tools/       feeds, pages and fact checks, with no model calls
+config/        sources, reader, lessons, budgets, model suites
+specs/         what each part must do, written before the code
+tests/ evals/  does it behave, and is it good
+web/           the page template
+```
 
 ## Status
 
 Tests, the gate eval and the offline run pass. No real model has been called yet, so writing and ranking
 quality are not measured. [HANDOFF.md](HANDOFF.md) lists what is verified and what is not.
 
-**Read more:** [Harness](HARNESS.md) · [Problem statement](problem_statement.md) · [Constitution](constitution.md) · [Specs](specs/) ·
-[Decisions](DECISIONS.md) · [Handoff](HANDOFF.md)
+**Read more:** [Harness](HARNESS.md) · [Problem statement](problem_statement.md) · [Constitution](constitution.md) ·
+[Specs](specs/) · [Decisions](DECISIONS.md) · [Handoff](HANDOFF.md)
