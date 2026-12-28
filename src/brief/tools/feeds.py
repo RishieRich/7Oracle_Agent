@@ -10,18 +10,16 @@ import feedparser
 import httpx
 
 from brief.config import IST
-from brief.tools.facts import norm_url
-
-HEADERS = {"User-Agent": "frontier-brief/1.0"}
+from brief.tools.facts import LINK, norm_url, visible
+from brief.tools.web import download
 
 
 def get(url: str) -> tuple[list, str | None, float]:
     """Fetch one feed as (entries, error, seconds). Network trouble is reported, not raised."""
     start = time.time()
     try:
-        response = httpx.get(url, timeout=25, follow_redirects=True, headers=HEADERS).raise_for_status()
         # sanitising is slow and redundant: clean() strips tags and the page inserts plain text
-        feed = feedparser.parse(response.content, sanitize_html=False, resolve_relative_uris=False)
+        feed = feedparser.parse(download(url), sanitize_html=False, resolve_relative_uris=False)
         error = "not a valid feed" if feed.bozo and not feed.entries else None
         return feed.entries, error, time.time() - start
     except httpx.HTTPStatusError as e:
@@ -31,8 +29,9 @@ def get(url: str) -> tuple[list, str | None, float]:
 
 
 def clean(text: str, limit: int = 300) -> str:
-    """Feed text without markup, clipped."""
-    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", text or "")).split())[:limit]
+    """Feed text without markup, links or hidden characters, clipped."""
+    text = visible(html.unescape(re.sub(r"<[^>]+>", " ", text or "")))
+    return " ".join(LINK.sub(" ", text).split())[:limit]
 
 
 def _published(entry) -> datetime | None:
@@ -42,11 +41,13 @@ def _published(entry) -> datetime | None:
 
 
 def _dated(entries: list, now: datetime) -> list[tuple[datetime, str, str, str]]:
-    """Usable entries as (when, title, link, summary). Undated, untitled and future ones are dropped."""
+    """Usable entries as (when, title, link, summary). Undated, untitled and future ones are dropped,
+    and so is a link that is not a web address: the gate would refuse the whole edition over it."""
     found = []
     for entry in entries:
         when, title, link = _published(entry), clean(entry.get("title", "")), entry.get("link", "")
-        if when and title and link and when <= now + timedelta(days=1):
+        is_web = link.startswith(("https://", "http://"))
+        if when and title and is_web and when <= now + timedelta(days=1):
             found.append((when, title, link, clean(entry.get("summary", ""))))
     return found
 

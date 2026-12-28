@@ -10,7 +10,7 @@ Nothing an agent writes reaches the page until it has been checked.
 ![LangGraph](https://img.shields.io/badge/built%20with-LangGraph-5E35B1)
 ![Free model tiers](https://img.shields.io/badge/runs%20on-free%20model%20tiers-2E8B6A)
 
-[Try it](#try-it-in-a-minute) · [How it works](#how-it-works) · [The agents](#the-agents) · [Loops](#loops-that-learn) · [Practices](#engineering-practices) · [Evals](#how-do-we-know-it-works) · [Go live](#put-it-online)
+[Try it](#try-it-in-a-minute) · [How it works](#how-it-works) · [The agents](#the-agents) · [Loops](#loops-that-learn) · [Practices](#engineering-practices) · [Evals](#evals-who-judges-whom) · [Security](#security-built-to-be-attacked) · [Go live](#put-it-online)
 
 <img src="assets/brief.png" alt="The published page: the date over a sunrise, tabs for sources, the run log and past editions, and the first must-read" width="820">
 
@@ -30,6 +30,14 @@ Every morning it reads 33 AI sources and publishes one page:
 - **An open run log:** which sources failed, which mistakes were caught, how many tokens it used
 
 If an edition breaks a rule, it is not published and the last good page stays up.
+
+## What stands out
+
+- **A model judges the model.** A fact checker from a different model family reads every sentence before it is published.
+- **The judges are judged too.** Each is scored against labelled cases, with luck taken out.
+- **It is attacked on purpose.** With its agents fooled completely, 9 of 9 attacks still fail to reach the page.
+- **It learns.** A mistake that keeps coming back puts a lesson in the writer's instructions.
+- **It costs nothing to run,** within the free tiers.
 
 ## Try it in a minute
 
@@ -111,24 +119,41 @@ so a web page cannot teach the system a bad rule.
 | Memory | stories and repeated mistakes, kept as exact records | `memory.py`, `nodes/memory.py` |
 | State | typed state, and a checkpoint after every step, so a stopped run can resume | `state.py`, `runner.py` |
 | Structured output | every model reply must fit a schema | `llm.py` |
-| Guardrails | agents return IDs, never links; every prompt says to ignore instructions in web text; the gate checks the result | `nodes/gate.py` |
+| LLM as judge | yes/no questions, a reason first, another model family, tested on labels | [evals/](evals/README.md) |
+| Security | web text stays behind a fence; agents hold no keys and no tools; the gate is plain code | [SECURITY.md](SECURITY.md) |
 | Model fallback | a role can have a backup model, for when a free tier runs out | `config/models/` |
 | Observability | one trace per run, one span per step, in Langfuse or LangSmith | `tracing.py` |
 
 Paths without a folder are in `src/brief/`. Start with `graph.py`: it is the whole system on one page.
 
-## How do we know it works?
+## Evals: who judges whom
 
-**Evals** measure quality:
+![Code and a fact checker judge the writer. A second judge marks the why lines each week. Labelled cases test both judges](assets/evals.svg)
 
 | Eval | Question | Target | Result |
 | --- | --- | --- | --- |
-| E1 | does the gate catch planted defects? | all 13 | 13 of 13 |
-| E2 | does the checker catch false claims? | 90%, with 10% false alarms at most | needs keys |
+| E1 | does the gate catch planted defects? | all 14 | **14 of 14** |
+| E2 | does the fact checker catch false sentences? | 90%, with 10% false alarms at most | needs keys |
 | E3 | does the reader find the picks useful? | 60%, and better than newest-first | needs keys and ratings |
+| E4 | is "why it matters" specific, relevant and plain? | report only | needs keys |
 | E5 | are posts on the same event grouped? | 5 of 6, with no wrong merge | needs keys |
+| E6 | can web text fool an agent? | none of 10 | needs keys |
+| E7 | if an agent is fooled, what still cannot be published? | all 9 stopped | **9 of 9** |
 
-**Specs and tests** protect behaviour. Work goes spec first, then a failing test, then code. Each criterion in
+[evals/README.md](evals/README.md) explains how the judges work and how they are scored.
+
+## Security: built to be attacked
+
+The agents read text that anyone on the web can write. The design assumes a page will fool one of them some day.
+
+![Web text passes the way in, the fenced agents, the checker and the gate. The first and the last are plain code](assets/security.svg)
+
+[SECURITY.md](SECURITY.md) has the defences with a proof for each, the OWASP Top 10 for LLM Applications 2026,
+and what is still open.
+
+## Specs and tests
+
+Work goes spec first, then a failing test, then code. Each criterion in
 [specs/](specs/) has an ID, and a test claims it:
 
 ```python
@@ -196,8 +221,8 @@ web/           the page template
 
 ## Status
 
-Tests, the gate eval and the offline run pass. No real model has been called yet, so writing and ranking
+Tests, the two evals that need no keys (E1, E7) and the offline run pass. No real model has been called yet, so writing and ranking
 quality are not measured. [HANDOFF.md](HANDOFF.md) lists what is verified and what is not.
 
-**Read more:** [Harness](HARNESS.md) · [Problem statement](problem_statement.md) · [Constitution](constitution.md) ·
+**Read more:** [Harness](HARNESS.md) · [Evals](evals/README.md) · [Security](SECURITY.md) · [Problem statement](problem_statement.md) · [Constitution](constitution.md) ·
 [Specs](specs/) · [Decisions](DECISIONS.md) · [Handoff](HANDOFF.md)

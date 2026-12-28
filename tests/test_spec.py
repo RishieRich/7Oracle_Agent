@@ -20,6 +20,6 @@ def test_every_acceptance_criterion_has_a_test_and_every_test_a_criterion():
 def test_every_rule_in_the_constitution_has_a_proof_that_exists():
     rules = read("constitution.md").split("\n### ")[1:]
     assert [rule.splitlines()[0] for rule in rules if "Proof:" not in rule] == []
-    for path, name in re.findall(r"([\w/]+\.py)::(\w+)", "".join(rules) + read("HARNESS.md")):
+    for path, name in re.findall(r"([\w/]+\.py)::(\w+)", "".join(rules) + read("HARNESS.md", "SECURITY.md")):
         file = next(p for p in (ROOT / path, ROOT / "src/brief" / path) if p.exists())
         assert re.search(rf"(def|class) {name}\b", file.read_text(encoding="utf-8")), f"{path}::{name}"

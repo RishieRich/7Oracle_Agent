@@ -48,7 +48,7 @@
 <text x="671" y="427" font-size="13" fill="#5C5878" font-weight="600" text-anchor="middle">ratings</text>
 <rect x="40" y="392" width="170" height="92" rx="10" fill="#FFF3E0" stroke="#E07A10" stroke-width="1.8"/>
 <text x="125.0" y="426.0" font-size="17" fill="#4A2800" font-weight="700" text-anchor="middle">Evals</text>
-<text x="125.0" y="446.0" font-size="13.5" fill="#4A2800" font-weight="400" text-anchor="middle">E1 on every change,</text>
-<text x="125.0" y="464.0" font-size="13.5" fill="#4A2800" font-weight="400" text-anchor="middle">the rest weekly</text>
+<text x="125.0" y="446.0" font-size="13.5" fill="#4A2800" font-weight="400" text-anchor="middle">E1 and E7 on every</text>
+<text x="125.0" y="464.0" font-size="13.5" fill="#4A2800" font-weight="400" text-anchor="middle">change, rest weekly</text>
 <path d="M290 438H212" fill="none" stroke="#6F6A8C" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
 </svg>

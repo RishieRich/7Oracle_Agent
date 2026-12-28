@@ -9,6 +9,7 @@ The rules this system keeps. Each names the code or test that proves it. A rule 
 - A claim published after it failed its check (rules 3, 6)
 - A good page replaced by a broken one (rule 5)
 - A key in the repository or a log (rule 9)
+- An attacker's link on the page (rules 2, 13)
 
 ## Rules
 
@@ -61,3 +62,10 @@ Proof: `tests/test_spec.py::test_every_acceptance_criterion_has_a_test_and_every
 Memory decides when a lesson is used, never what it says. Text from a feed or a model is never stored as an
 instruction.
 Proof: `tests/test_harness.py::test_memory_keeps_no_text_that_could_become_an_instruction`.
+
+### 13. Assume an agent can be fooled
+Agents hold no keys and no tools. What must never be published is stopped by code, not by a model's good sense.
+Proof: `evals/e7_hijack.py::held`, run by CI on every push.
+
+### 14. A judge is tested before its scores count
+Proof: `evals/e4_judge.py::can_be_trusted`; `tests/test_judges.py::test_an_untested_judge_gives_no_score`.

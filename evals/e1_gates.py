@@ -44,6 +44,7 @@ DEFECTS = [
     ("bad health state", "unknown health state", lambda d: d["health"]["sources"][0].update(status="green")),
     ("unchecked item", "unchecked", lambda d: d["must"][0].update(checked=False)),
     ("action off the list", "action does not point", lambda d: d["action"].update(url=url(3))),
+    ("link in the text", "link in the text", lambda d: d["must"][0].update(why="See https://x.example")),
     ("made-up number", "numbers that no must-read has", lambda d: d.update(summary="Costs fell 40%.")),
 ]
 

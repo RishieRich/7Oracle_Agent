@@ -14,7 +14,7 @@ fast and gives the same answer every time, or a model, which can judge meaning.
 | | Code | Model |
 | --- | --- | --- |
 | **Guides** (before) | a reply must fit a schema; each agent sees only its slice; lessons from earlier faults | the instructions in each `prompt.md` |
-| **Sensors** (after) | the number check; the gate; the call budget | the checker, from another model family than the writer |
+| **Sensors** (after) | the number and link checks; the gate; the call budget | the checker, from another model family than the writer |
 
 Code goes first because it is free: a wrong number is caught before the checker spends a token
 (`agents/check/agent.py::verify`).
@@ -86,7 +86,7 @@ The project is built with a coding agent, and that agent has guides and sensors 
 | --- | --- |
 | [CLAUDE.md](CLAUDE.md): how a change is made, and which files a person must read | tests, lint and a limit on how complex a function may be |
 | [constitution.md](constitution.md): what must never happen | a test that each rule has a proof |
-| [specs/](specs/): what done means, before any code | a test that each criterion has a test; E1; a person who reviews every pull request |
+| [specs/](specs/): what done means, before any code | a test that each criterion has a test; [E1 and E7](evals/README.md); a person who reviews every pull request |
 
 ## Left out on purpose
 

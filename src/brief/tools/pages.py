@@ -5,7 +5,8 @@ import re
 import httpx
 import trafilatura
 
-from brief.tools.feeds import HEADERS
+from brief.tools.facts import visible
+from brief.tools.web import download
 
 
 def trim(text: str, limit: int) -> str:
@@ -27,8 +28,8 @@ def trim(text: str, limit: int) -> str:
 def fetch_text(url: str, limit: int) -> str | None:
     """Readable page text, or None when the site blocks us or has too little to read."""
     try:
-        response = httpx.get(url, timeout=25, follow_redirects=True, headers=HEADERS).raise_for_status()
+        page = download(url)
     except (httpx.HTTPError, httpx.InvalidURL):
         return None
-    text = trafilatura.extract(response.text, include_comments=False)
-    return trim(text, limit) if text and len(text) > 300 else None
+    text = visible(trafilatura.extract(page, include_comments=False) or "")
+    return trim(text, limit) if len(text) > 300 else None

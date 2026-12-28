@@ -7,9 +7,9 @@ from typing import Literal
 from langgraph.runtime import Runtime
 from pydantic import BaseModel, Field
 
-from brief.llm import ask
+from brief.llm import ask, fence
 from brief.state import Context, ItemState
-from brief.tools.facts import unsupported_numbers
+from brief.tools.facts import has_link, unsupported_numbers
 
 PROMPT = (Path(__file__).parent / "prompt.md").read_text(encoding="utf-8")
 
@@ -28,6 +28,8 @@ class Verdict(BaseModel):
 def verify(context: Context, source: str, facts: str, advice: str = "") -> list[dict]:
     """Problems found, each with its kind and what to fix. An empty list means the text passed.
     `advice` may hold opinions, `facts` may not."""
+    if has_link(f"{facts} {advice}"):
+        return [problem("other", "remove the link: code adds the links")]
     reader = context.settings.reader_text
     bad = unsupported_numbers(facts, source) + unsupported_numbers(advice, f"{source} {reader}")
     if bad:  # no need to spend tokens
@@ -36,7 +38,8 @@ def verify(context: Context, source: str, facts: str, advice: str = "") -> list[
     def stub():
         return Verdict(claims=[Claim(sentence=facts, supported=True, fault="none", reason="offline")])
 
-    user = f"READER: {reader}\n\nSOURCE:\n{source}\n\nFACTS:\n{facts}\n\nADVICE:\n{advice or '(none)'}"
+    user = f"READER: {reader}\n\nSOURCE:\n{fence(source)}\n\nFACTS:\n{fence(facts)}"
+    user += f"\n\nADVICE:\n{fence(advice or '(none)')}"
     verdict = ask(context, "checker", Verdict, PROMPT, user, stub=stub)
     if not verdict.claims:
         return [problem("other", "the checker returned no verdict")]
