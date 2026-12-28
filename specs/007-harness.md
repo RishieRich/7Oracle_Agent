@@ -45,7 +45,7 @@ check its shape, so a wrong edge fails the build.
 | H5 | No path reaches `publish` without the gate, and whatever writes text is followed by a check |
 | H6 | Every loop in the graph passes through a check, and the worst case stays inside the call budget |
 | H7 | A run that goes over its budget of model calls stops, and the last good page stays up |
-| H8 | The README diagram matches the compiled graph |
+| H8 | The README diagram matches the compiled graph, and its pictures show the real steps, agents and settings |
 | H9 | The run log shows the faults caught and the lessons in use |
 
 ## Not included

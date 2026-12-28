@@ -34,7 +34,7 @@ uv run python -m evals.run_evals e1    # gates; e2, e3 and e5 need keys
 | `src/brief/nodes/` | code-only steps: memory, collect, item, gate, publish |
 | `src/brief/tools/` | feeds, pages, facts. No model calls here |
 | `config/` | sources, reader, lessons, pipeline budgets, and `models/` with one file per suite |
-| `assets/` | the README screenshot |
+| `assets/` | the README screenshot and pictures. The pictures are SVG: edit their text by hand |
 | `web/template.html` | the page; data is injected at publish time |
 
 ## Adding an agent
