@@ -48,3 +48,7 @@
     archive should show what was published.
 32. **Ratings are saved as a commit by the reader, not sent to a server.** It costs nothing, needs no account system, and
     only someone with write access can add them.
+33. **A second run on a day replaces that day's edition.** Counting the morning's stories as covered made a rerun
+    publish leftovers.
+34. **Vercel serves the page; GitHub Actions runs the agents.** It replaces GitHub Pages. The upload uses Vercel's own
+    command, because its free plan can refuse deployments triggered by a bot's commit.

@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Frontier AI brief</title>
 <meta name="description" content="A daily AI brief: five ranked must-reads, one thing to try, and a lab radar.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Frontier AI brief">
+<meta property="og:description" content="Five AI posts worth your time today, fact-checked by a second model.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231C1847'/%3E%3Ccircle cx='16' cy='17' r='8' fill='%23F7A440'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Literata:opsz,wght@7..72,400..700&display=swap">
@@ -150,7 +154,7 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--rule);font:
 footer strong{color:var(--ink)}
 
 /* ---------- Tabs ---------- */
-.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:1.6rem 0 0;padding:.3rem;border-radius:999px;background:var(--tint);width:max-content;max-width:100%}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:1.6rem 0 1.8rem;padding:.3rem;border-radius:999px;background:var(--tint);width:max-content;max-width:100%}
 .tabs button{appearance:none;border:0;background:transparent;color:var(--muted);cursor:pointer;font:650 .95rem/1 "Bricolage Grotesque",system-ui,sans-serif;padding:.65rem 1rem;border-radius:999px;transition:background .25s,color .25s}
 .tabs button[aria-selected="true"]{background:var(--bg);color:var(--ink);box-shadow:0 1px 0 var(--rule)}
 .tabs .count{display:inline-block;margin-left:.35rem;font-weight:700;color:var(--num)}
@@ -224,7 +228,7 @@ footer strong{color:var(--ink)}
   <div class="wrap">
     <div class="topbar">
       <div class="brand sans">Frontier AI brief</div>
-      <a class="refresh" id="refresh" target="_blank" rel="noopener" hidden>Run a refresh</a>
+      <a class="refresh" id="code" target="_blank" rel="noopener" hidden>View the code</a>
       <a class="refresh" id="latest" href="index.html" hidden>← Latest edition</a>
     </div>
     <h1 id="date">Today<span>Frontier AI brief</span></h1>
@@ -261,10 +265,10 @@ footer strong{color:var(--ink)}
 
   <p class="lede" id="summary"></p>
   <p class="covers" id="covers"></p>
-  <p class="done-note" id="donenote" hidden>All five read. You’re sharper than yesterday.</p>
+  <p class="done-note" id="donenote" hidden>All read. You’re sharper than yesterday.</p>
 
   <section id="must-section">
-    <h2>Today’s five<small>Ranked for someone who builds enterprise AI agents</small></h2>
+    <h2>Must-reads<small>Best first</small></h2>
     <ol class="five" id="must"></ol>
   </section>
 
@@ -649,11 +653,11 @@ footer strong{color:var(--ink)}
     show(location.hash.slice(1));
   }
 
-  // Footer, refresh link, saving ratings and add-source
+  // Footer, code link, saving ratings and add-source
   var repo = typeof cfg.repo_url === "string" && cfg.repo_url.indexOf("https://github.com/") === 0 ? cfg.repo_url : "";
   var foot = document.getElementById("footer");
   foot.appendChild(document.createTextNode(srcs.length + " sources are tracked. Read marks, ratings and your streak stay in this browser."));
-  if (repo && !data.archived) { var btn = document.getElementById("refresh"); btn.href = repo + "/actions/workflows/daily.yml"; btn.hidden = false; }
+  if (repo && !data.archived) { var code = document.getElementById("code"); code.href = repo; code.hidden = false; }
   document.getElementById("savebtn").addEventListener("click", function () {
     var name = data.date + ".json", text = JSON.stringify(ratings, null, 1) + "\n", note = document.getElementById("savenote");
     if (repo) {
