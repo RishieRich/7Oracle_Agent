@@ -9,9 +9,8 @@ import yaml
 
 from brief.config import ROOT
 
-STEPS = yaml.safe_load((ROOT / ".github/workflows/daily.yml").read_text(encoding="utf-8"))["jobs"]["brief"][
-    "steps"
-]
+BRIEF = yaml.safe_load((ROOT / ".github/workflows/daily.yml").read_text(encoding="utf-8"))["jobs"]["brief"]
+STEPS = BRIEF["steps"]
 
 
 def upload_step() -> dict:
@@ -54,9 +53,11 @@ def test_without_the_secrets_the_upload_is_skipped(upload, secrets):
 
 
 @pytest.mark.spec("L3")
-def test_only_the_upload_step_reads_the_token():
+def test_each_step_gets_only_its_own_keys():
     workflows = "".join(p.read_text(encoding="utf-8") for p in (ROOT / ".github/workflows").glob("*.yml"))
     assert workflows.count("secrets.VERCEL_TOKEN") == 1
+    assert "env" not in BRIEF  # keys set for the whole job would reach the upload too
+    assert set(upload_step()["env"]) == {"VERCEL_TOKEN", "VERCEL_ORG_ID", "VERCEL_PROJECT_ID"}
     assert "--token" not in upload_step()["run"]  # arguments can show up in logs
 
 

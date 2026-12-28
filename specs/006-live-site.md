@@ -39,7 +39,7 @@ costs nothing and cannot use up the quota.
 | --- | --- |
 | L1 | After saving the edition, the daily run uploads `docs/` and nothing else |
 | L2 | Without the Vercel secrets the upload is skipped with a notice, and the run still succeeds |
-| L3 | Only the upload step can read the Vercel token |
+| L3 | Only the upload step can read the Vercel token, and it cannot read the model keys |
 | L4 | Every page carries a title and description for link previews, and its own icon |
 | L5 | No key is written into a published page |
 
