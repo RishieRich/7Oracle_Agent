@@ -67,21 +67,21 @@ def test_no_link_of_a_covered_story_is_offered_again(grouped):
     state = run("one")
     story = state["draft"]["must"][0]
     links = {norm_url(entry["url"]) for entry in [story, *story["also"]]}
-    today = date.fromisoformat(state["draft"]["date"])
+    published = date.fromisoformat(state["draft"]["date"])
 
-    recent = recent_picks(settings.memory_db, today, 7)
+    recent = recent_picks(settings.memory_db, published + timedelta(days=1), 7)
     offered = rank.eligible(state["candidates"], recent, settings.pipeline)
     assert links <= recent.keys()
     assert not links & {norm_url(c["url"]) for c in offered}
-    assert not links & recent_picks(settings.memory_db, today + timedelta(days=7), 7).keys()
+    assert not links & recent_picks(settings.memory_db, published + timedelta(days=7), 7).keys()
 
 
 @pytest.mark.spec("S5")
-def test_the_ranker_is_shown_what_was_covered(offline, script):
+def test_the_ranker_is_shown_what_was_covered(run_on, script):
     prompts = []
     script(rank, lambda user, usual: prompts.append(user) or usual)
-    title = offline[1]("one")["draft"]["must"][0]["title"]
-    offline[1]("two")
+    title = run_on(1)["draft"]["must"][0]["title"]
+    run_on(0)
     assert title not in prompts[1].split("POSTS:")[1]
     assert title in prompts[1].split("ALREADY COVERED:")[1].split("POSTS:")[0]
 

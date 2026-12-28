@@ -44,7 +44,7 @@ Each ID is claimed by at least one test, with `@pytest.mark.spec("B1")`. `tests/
 | ID | Criterion |
 | --- | --- |
 | B1 | A run publishes a page of up to five must-reads and one action that points at one of them |
-| B2 | A must-read is not picked again on the next run |
+| B2 | A must-read is not picked again the next day |
 | B3 | A blurb that fails its check is rewritten twice at most, then replaced by the source's own words |
 | B4 | A "why" with an unsupported claim is never published |
 | B5 | Editor text that fails its check is rewritten twice at most, then replaced by plain wording |
@@ -53,6 +53,7 @@ Each ID is claimed by at least one test, with `@pytest.mark.spec("B1")`. `tests/
 | B8 | The gate catches every planted defect and passes a clean draft |
 | B9 | A number that is not in the source is caught by code |
 | B10 | Old posts, duplicates and index pages are dropped, and every source gets a health state |
+| B11 | A second run on the same day starts afresh and replaces that day's edition, in memory too |
 
 ## Gate rules
 
