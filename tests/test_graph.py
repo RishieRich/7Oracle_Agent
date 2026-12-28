@@ -7,33 +7,6 @@ import pytest
 from brief.agents.check import agent as check
 from brief.agents.edit import agent as edit
 from brief.agents.write import agent as write
-from brief.offline import offline_setup
-from brief.runner import run_brief
-
-
-@pytest.fixture
-def offline(tmp_path, monkeypatch):
-    for key in ("LANGFUSE_PUBLIC_KEY", "LANGFUSE_SECRET_KEY", "LANGSMITH_TRACING", "GITHUB_REPOSITORY"):
-        monkeypatch.delenv(key, raising=False)
-    settings, context = offline_setup(tmp_path)
-
-    def run(run_id, **options):
-        return run_brief(settings, run_id, **options, **context)
-
-    return settings, run
-
-
-@pytest.fixture
-def script(monkeypatch):
-    """Replace an agent's model: `reply` gets the prompt and the usual offline answer."""
-
-    def patch(agent, reply):
-        def ask(context, role, schema, system, user, stub):
-            return reply(user, stub())
-
-        monkeypatch.setattr(agent, "ask", ask)
-
-    return patch
 
 
 def links(state):

@@ -11,7 +11,5 @@ def test_a_clean_draft_passes_the_gate():
 
 
 @pytest.mark.spec("B8")
-def test_the_gate_catches_all_twelve_planted_defects():
-    results = e1_gates.run()
-    assert len(results) == 12
-    assert [name for name, caught in results if not caught] == []
+def test_the_gate_catches_every_planted_defect():
+    assert [name for name, caught in e1_gates.run() if not caught] == []

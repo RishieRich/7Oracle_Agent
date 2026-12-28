@@ -11,7 +11,7 @@ works on the live web. **No real model call has been made yet.**
 | --- | --- | --- |
 | Unit and graph tests | `pytest` | passing |
 | Lint and format | `ruff check`, `ruff format --check` | clean |
-| Gate | `python -m evals.run_evals e1` | 12/12 |
+| Gate | `python -m evals.run_evals e1` | 13/13 |
 | Live feeds (13 Dec) | collect step on all 33 sources | 30 healthy, 3 quiet, 0 failed |
 | Live pages (13 Dec) | page reader on 6 sites | all readable |
 | Model and tracing code | real Groq, Gemini, Langfuse and LangSmith clients against a local mock, with a forced rate limit | passed |
@@ -24,7 +24,8 @@ works on the live web. **No real model call has been made yet.**
 - Model IDs were checked against the providers' docs, not against a real account. Run `doctor` first.
 - Hugging Face, NVIDIA and Ollama have not been called for real, so the `local` and `nvidia` suites are unproven.
 - The checker's rule for advice is new and untuned. Watch for false alarms in E2.
-- Writing quality, ranking quality and the prompts are untuned. E2 and E3 have not been run.
+- Whether the ranker groups stories well: E5 is written but needs keys.
+- Writing quality, ranking quality and the prompts are untuned. E2, E3 and E5 have not been run.
 - The daily and evals workflows have not run with keys, and Pages has not been enabled.
 - Free-tier daily limits: check your own account pages. Published figures for Groq disagree.
 

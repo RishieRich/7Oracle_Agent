@@ -1,6 +1,6 @@
 """Code node: assemble the edition, then refuse it if any rule is broken."""
 
-from collections.abc import Iterator
+from collections.abc import Container, Iterator
 from datetime import date
 from textwrap import shorten
 
@@ -38,11 +38,16 @@ def assemble(state: RunState) -> dict:
     """Everything factual on the page is built here, by code, from collected posts."""
     posts = {c["id"]: c for c in state["candidates"]}
     picks, editorial = state["picks"], state.get("editorial") or {}
-    must, stamp = ranked_items(state), now()
+    stamp = now()
     updated = stamp.strftime("%d %b %Y, %H:%M IST")
 
     def link(post):
         return {key: post[key] for key in ("title", "url", "date")}
+
+    def also(item):
+        return [link(posts[i]) | {"source": posts[i]["source"]} for i in picks["also_ids"][item["id"]]]
+
+    must = [item | {"also": also(item)} for item in ranked_items(state)]
 
     radar = []
     for lab, name in LABS.items():
@@ -75,10 +80,11 @@ def assemble(state: RunState) -> dict:
     }
 
 
-def problems(draft: dict, known_urls: set[str], site_urls: set[str], recent: set[str]) -> list[str]:
+def problems(draft: dict, known_urls: set[str], site_urls: set[str], recent: Container[str]) -> list[str]:
     """Every reason not to publish. An empty list opens the gate."""
     must, radar = draft.get("must", []), draft.get("radar", [])
-    links = must + [entry for group in radar for entry in group["items"]] + draft.get("learn", [])
+    groups = [must, *(m.get("also", []) for m in must), *(g["items"] for g in radar), draft.get("learn", [])]
+    links = [entry for group in groups for entry in group]
     return [
         *must_problems(must, recent),
         *(problem for entry in links for problem in link_problems(entry, known_urls, site_urls)),
@@ -87,7 +93,7 @@ def problems(draft: dict, known_urls: set[str], site_urls: set[str], recent: set
     ]
 
 
-def must_problems(must: list[dict], recent: set[str]) -> Iterator[str]:
+def must_problems(must: list[dict], recent: Container[str]) -> Iterator[str]:
     if not 1 <= len(must) <= 5:
         yield f"must has {len(must)} items, needs 1 to 5"
     for item in must:

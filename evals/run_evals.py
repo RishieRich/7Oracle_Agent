@@ -1,9 +1,10 @@
-"""python -m evals.run_evals [e1] [e2] [e3]
+"""python -m evals.run_evals [e1] [e2] [e3] [e5]
 
-E1 gates      offline: twelve drafts with a planted defect each.
+E1 gates      offline: drafts with a planted defect each.
 E2 grounding  real checker model on a starter set of made-up posts. Extend it with real ones.
 E3 ranking    real ranker model against your own top 5 in evals/e3_labels.json:
               {"2026-12-14": ["https://...", "...five links from that day's data file"]}
+E5 grouping   real ranker model on pairs of made-up posts: the same event, or a near miss.
 """
 
 import json
@@ -61,15 +62,33 @@ def e3(context: Context) -> bool:
     return mean(ranker) >= 0.6 and mean(ranker) > mean(baseline)
 
 
+def e5(context: Context) -> bool:
+    lines = (ROOT / "evals" / "e5_grouping.jsonl").read_text(encoding="utf-8").splitlines()
+    grouped = {True: [], False: []}
+    for case in map(json.loads, lines):
+        base = {"group": "others", "date": "2026-12-14", "fresh": True}
+        pool = [base | {"id": f"c{n}"} | post for n, post in enumerate(case["posts"])]
+        merged = any(choose(context, pool)["also_ids"].values())
+        grouped[case["same"]].append(merged)
+        if merged != case["same"]:
+            print(f"  wrong on {case['kind']}: {' / '.join(post['title'] for post in case['posts'])}")
+    same, near = sum(grouped[True]), sum(grouped[False])
+    print(f"E5 grouping: {same}/{len(grouped[True])} same events grouped (target 5), "
+          f"{near}/{len(grouped[False])} near misses merged (target 0)")  # fmt: skip
+    return same >= 5 and near == 0
+
+
 def main() -> None:
     load_env()
-    wanted = sys.argv[1:] or ["e1", "e2", "e3"]
+    wanted = sys.argv[1:] or ["e1", "e2", "e3", "e5"]
     context = Context(load_settings())
-    needs_models = "e2" in wanted or ("e3" in wanted and (ROOT / "evals" / "e3_labels.json").exists())
+    needs_models = {"e2", "e5"} & set(wanted) or (
+        "e3" in wanted and (ROOT / "evals" / "e3_labels.json").exists()
+    )
     if needs_models and (missing := missing_keys(context.settings.models)):
         sys.exit(f"Missing {', '.join(missing)}. Only e1 runs without keys.")
     print(f"models: {context.settings.suite}")
-    passed = [{"e1": e1, "e2": e2, "e3": e3}[name](context) for name in wanted]
+    passed = [{"e1": e1, "e2": e2, "e3": e3, "e5": e5}[name](context) for name in wanted]
     sys.exit(0 if all(passed) else 1)
 
 
