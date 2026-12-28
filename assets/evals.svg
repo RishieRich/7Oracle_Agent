@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 470" role="img" aria-label="Who judges whom" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title>Who judges whom</title>
+<desc>Code and the fact checker judge the writer before publishing. The E4 judge marks why lines weekly. Labelled cases judge both judges first.</desc>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6F6A8C"/></marker><marker id="s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#E07A10"/></marker></defs>
+<rect width="960" height="470" rx="18" fill="#F8F6FD"/><rect x=".75" y=".75" width="958.5" height="468.5" rx="17.5" fill="none" stroke="#DCD6EC" stroke-width="1.5"/>
+<text x="40" y="50" font-size="24" fill="#1D1A3A" font-weight="750" text-anchor="start">Who judges whom</text>
+<text x="40" y="76" font-size="15" fill="#5C5878" font-weight="400" text-anchor="start">A judge’s score counts only after the judge has passed a test of its own.</text>
+<rect x="40" y="170" width="180" height="92" rx="46.0" fill="#EDE7F6" stroke="#5E35B1" stroke-width="1.8"/>
+<text x="130.0" y="204.0" font-size="18" fill="#2A1463" font-weight="700" text-anchor="middle">The writer</text>
+<text x="130.0" y="224.0" font-size="13.5" fill="#2A1463" font-weight="400" text-anchor="middle">summary, and</text>
+<text x="130.0" y="242.0" font-size="13.5" fill="#2A1463" font-weight="400" text-anchor="middle">why it matters</text>
+<rect x="330" y="108" width="270" height="84" rx="10" fill="#FFF3E0" stroke="#E07A10" stroke-width="1.8"/>
+<text x="465.0" y="138.0" font-size="18" fill="#4A2800" font-weight="700" text-anchor="middle">Code</text>
+<text x="465.0" y="158.0" font-size="13.5" fill="#4A2800" font-weight="400" text-anchor="middle">numbers, links, dates</text>
+<text x="465.0" y="176.0" font-size="13.5" fill="#4A2800" font-weight="400" text-anchor="middle">exact, free, goes first</text>
+<rect x="330" y="218" width="270" height="84" rx="42.0" fill="#EDE7F6" stroke="#5E35B1" stroke-width="1.8"/>
+<text x="465.0" y="248.0" font-size="18" fill="#2A1463" font-weight="700" text-anchor="middle">The fact checker</text>
+<text x="465.0" y="268.0" font-size="13.5" fill="#2A1463" font-weight="400" text-anchor="middle">is each sentence in the source?</text>
+<text x="465.0" y="286.0" font-size="13.5" fill="#2A1463" font-weight="400" text-anchor="middle">every run, blocks publishing</text>
+<rect x="330" y="328" width="270" height="84" rx="42.0" fill="#EDE7F6" stroke="#5E35B1" stroke-width="1.8"/>
+<text x="465.0" y="358.0" font-size="18" fill="#2A1463" font-weight="700" text-anchor="middle">The E4 judge</text>
+<text x="465.0" y="378.0" font-size="13.5" fill="#2A1463" font-weight="400" text-anchor="middle">specific? relevant? plain?</text>
+<text x="465.0" y="396.0" font-size="13.5" fill="#2A1463" font-weight="400" text-anchor="middle">weekly, blocks nothing</text>
+<path d="M220 200H275V150H328" fill="none" stroke="#6F6A8C" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M220 222H275V260H328" fill="none" stroke="#6F6A8C" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<path d="M130 262V370H328" fill="none" stroke="#6F6A8C" stroke-width="2.2" stroke-linejoin="round" marker-end="url(#a)"/>
+<rect x="710" y="218" width="210" height="194" rx="10" fill="#E8EEFC" stroke="#3F6FE0" stroke-width="1.8"/>
+<text x="815.0" y="276.0" font-size="18" fill="#16306E" font-weight="700" text-anchor="middle">Labelled cases</text>
+<text x="815.0" y="296.0" font-size="13.5" fill="#16306E" font-weight="400" text-anchor="middle">28 for the checker,</text>
+<text x="815.0" y="314.0" font-size="13.5" fill="#16306E" font-weight="400" text-anchor="middle">16 for the E4 judge</text>
+<text x="815.0" y="332.0" font-size="13.5" fill="#16306E" font-weight="400" text-anchor="middle"></text>
+<text x="815.0" y="350.0" font-size="13.5" fill="#16306E" font-weight="400" text-anchor="middle">caught, false alarms,</text>
+<text x="815.0" y="368.0" font-size="13.5" fill="#16306E" font-weight="400" text-anchor="middle">and kappa</text>
+<path d="M710 260H602" fill="none" stroke="#E07A10" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#s)"/>
+<path d="M710 370H602" fill="none" stroke="#E07A10" stroke-width="2.2" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#s)"/>
+<rect x="627.25" y="225" width="55.5" height="24" rx="12" fill="#fff" stroke="#DCD6EC"/>
+<text x="655" y="242" font-size="13" fill="#5C5878" font-weight="600" text-anchor="middle">tests</text>
+<rect x="627.25" y="335" width="55.5" height="24" rx="12" fill="#fff" stroke="#DCD6EC"/>
+<text x="655" y="352" font-size="13" fill="#5C5878" font-weight="600" text-anchor="middle">tests</text>
+</svg>

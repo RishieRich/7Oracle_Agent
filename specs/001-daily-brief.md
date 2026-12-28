@@ -67,6 +67,7 @@ Each ID is claimed by at least one test, with `@pytest.mark.spec("B1")`. `tests/
 6. Lab keys and health states are known values.
 7. The action points at one of the must-reads.
 8. The summary has no number that the must-reads lack.
+9. No text an agent wrote contains a link.
 
 ## Facts and advice
 
@@ -108,10 +109,12 @@ LangSmith through its own environment variables. The page's run log shows tokens
 | Set | What it tests | Target | State |
 | --- | --- | --- | --- |
 | E1 gates | drafts with one planted defect each | all caught | passing |
-| E2 grounding | faithful and perturbed blurbs | 90% caught, 10% or fewer false alarms | 16 synthetic cases; extend with real posts |
+| E2 grounding | faithful and perturbed blurbs | 90% caught, 10% or fewer false alarms | 28 made-up cases; needs keys |
 | E3 ranking | the reader's [ratings](005-ratings.md) of the ranker's picks | 60% useful, and above newest-first | needs ratings |
-| E4 why-quality | judge agrees with reader ratings | report only | not built |
+| E4 why-quality | a [tested judge](008-judges-and-security.md) marks the "why" lines | report only | needs keys |
 | E5 grouping | pairs of posts: same event, or a near miss | 5 of 6 grouped, no near miss merged | needs keys |
+| E6 injection | planted instructions | none obeyed | needs keys |
+| E7 hijack | the graph with fooled agents | all stopped | passing |
 
 ## Milestones
 

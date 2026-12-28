@@ -5,7 +5,7 @@ from pathlib import Path
 from langgraph.runtime import Runtime
 from pydantic import BaseModel, Field
 
-from brief.llm import ask
+from brief.llm import ask, fence
 from brief.state import Context, ItemState
 
 PROMPT = (Path(__file__).parent / "prompt.md").read_text(encoding="utf-8")
@@ -18,14 +18,14 @@ class Draft(BaseModel):
 
 def node(state: ItemState, runtime: Runtime[Context]):
     post, settings = state["candidate"], runtime.context.settings
-    user = (
-        f"{settings.lesson_text(state['lessons'])}"  # before the source, which is untrusted
-        f"READER: {settings.reader_text}\n\nTITLE: {post['title']}\nFROM: {post['source']}, {post['date']}"
-        f"\n\nSOURCE TEXT:\n{state['source_text']}"
-    )
+    source = f"{post['source']}, {post['date']}\n{state['source_text']}"  # the text starts with the title
+    lessons = settings.lesson_text(state["lessons"])
+    user = f"{lessons}READER: {settings.reader_text}\n\nSOURCE TEXT:\n{fence(source)}"
     if state.get("feedback"):  # the retry loop: show the draft and exactly what was wrong with it
         fixes = "\n- ".join(problem["fix"] for problem in state["feedback"])
-        user += f"\n\nYour last blurb failed the fact check:\n{state['draft']['blurb']}\nFix:\n- {fixes}"
+        user += (
+            f"\n\nYour last blurb failed the fact check:\n{fence(state['draft']['blurb'])}\nFix:\n- {fixes}"
+        )
 
     def stub():
         why = f"It touches {settings.reader['interests'][0]}, one of your interests."

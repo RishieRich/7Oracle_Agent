@@ -7,7 +7,7 @@ from langgraph.runtime import Runtime
 from pydantic import BaseModel, Field
 
 from brief.agents.check.agent import kinds, verify
-from brief.llm import ask
+from brief.llm import ask, fence
 from brief.state import Context, RunState, ranked_items
 
 PROMPT = (Path(__file__).parent / "prompt.md").read_text(encoding="utf-8")
@@ -44,10 +44,10 @@ def node(state: RunState, runtime: Runtime[Context]):
     items = ranked_items(state)
     if not items:
         return {"editorial": {}}
-    user = runtime.context.settings.lesson_text(state["lessons"]) + as_text(items)
+    user = runtime.context.settings.lesson_text(state["lessons"]) + fence(as_text(items))
     if state.get("edit_feedback"):
         fixes = "\n- ".join(problem["fix"] for problem in state["edit_feedback"])
-        user += f"\n\nYour last version failed the fact check:\n{state['editorial']}\nFix:\n- {fixes}"
+        user += f"\n\nYour last version failed the fact check:\n{fence(state['editorial'])}\nFix:\n- {fixes}"
     editorial = ask(runtime.context, "writer", Editorial, PROMPT, user, stub=lambda: plain(items))
     return {"editorial": editorial.model_dump(), "edit_attempts": state.get("edit_attempts", 0) + 1}
 

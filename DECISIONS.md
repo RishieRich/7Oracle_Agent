@@ -56,3 +56,9 @@
     fed one by a web page.
 36. **Memory is two steps in the graph**, `recall` and `learn`, instead of calls hidden inside other steps.
 37. **A run has a budget of model calls.** Every loop is bounded already; this catches a mistake in the wiring.
+38. **Defences that matter are code.** A model that scans for attacks reads the same text, so it can be fooled the same
+    way, and it costs a call per post.
+39. **E7 assumes every agent can be fooled.** It gives an exact answer today, without keys, however clever the attack.
+40. **Outside text sits in a fence with a random mark.** A page could copy the checker's own headings before.
+41. **The E4 judge gives no score until it agrees with labelled lines.** An untested judge only looks like evidence.
+42. **The checker's model is also the E4 judge.** It is already from another family than the writer, and needs no new key.

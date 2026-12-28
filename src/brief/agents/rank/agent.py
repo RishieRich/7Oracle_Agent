@@ -7,7 +7,7 @@ from pathlib import Path
 from langgraph.runtime import Runtime
 from pydantic import BaseModel, Field
 
-from brief.llm import ask
+from brief.llm import ask, fence
 from brief.state import Context, RunState
 from brief.tools.facts import norm_url
 
@@ -84,7 +84,8 @@ def choose(context: Context, pool: list[dict], covered: Iterable[str] = ()) -> d
         for c in pool
     )
     titles = "\n".join(f"- {title}" for title in covered) or "(none)"
-    user = f"READER: {context.settings.reader_text}\n\nALREADY COVERED:\n{titles}\n\nPOSTS:\n{lines}"
+    user = f"READER: {context.settings.reader_text}\n\nALREADY COVERED:\n{fence(titles)}"
+    user += f"\n\nPOSTS:\n{fence(lines)}"
     ranking = ask(context, "fast", Ranking, PROMPT, user, stub=lambda: newest_first(pool))
     return sanitize(ranking, pool)
 

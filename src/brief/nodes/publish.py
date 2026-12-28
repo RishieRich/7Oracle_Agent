@@ -2,8 +2,11 @@
 
 import json
 import os
+import re
 import time
+from base64 import b64encode
 from collections import Counter
+from hashlib import sha256
 
 from langgraph.runtime import Runtime
 
@@ -24,6 +27,10 @@ def render(template: str, sources: list, data: dict, repo_url: str = "") -> str:
     def embed(value):
         return json.dumps(value, ensure_ascii=False).replace("<", "\\u003c")  # cannot close the tag
 
+    # the browser runs this one script and nothing else, whatever ends up in the data
+    script = re.search(r"<script>(.*?)</script>", template, re.S)[1]
+    digest = b64encode(sha256(script.encode()).digest()).decode()
+    template = template.replace("__SCRIPT_HASH__", f"sha256-{digest}")
     page = template.replace("__BRIEF_CONFIG__", embed({"sources": sources, "repo_url": repo_url}))
     return page.replace("__BRIEF_DATA__", embed(data))
 

@@ -1,9 +1,12 @@
 """Deterministic checks shared by the checker, the gate and memory."""
 
 import re
+import unicodedata
 from datetime import date
 
 NUMBER = re.compile(r"\d+(?:[.,]\d+)*")
+LINK = re.compile(r"(?:https?://|\bwww\.)\S+", re.I)
+VARIATION = re.compile("[\ufe00-\ufe0f\U000e0100-\U000e01ef]")
 TRACKING = re.compile(r"(?<=[?&])(?:utm_\w+|ref)=[^&]*&?")
 
 
@@ -20,6 +23,15 @@ def numbers(text: str) -> set[str]:
 def unsupported_numbers(claim: str, source: str) -> list[str]:
     """Numbers, versions and dates that appear in the claim but not in its source."""
     return sorted(numbers(claim) - numbers(source))
+
+
+def has_link(text: str) -> bool:
+    return bool(LINK.search(text))
+
+
+def visible(text: str) -> str:
+    """Text without characters a person cannot see. They can carry instructions only a model reads."""
+    return "".join(c for c in VARIATION.sub("", text) if unicodedata.category(c) != "Cf")
 
 
 def is_iso_date(value) -> bool:

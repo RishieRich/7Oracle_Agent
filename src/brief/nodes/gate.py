@@ -8,7 +8,7 @@ from langgraph.runtime import Runtime
 
 from brief.config import now
 from brief.state import Context, RunState, ranked_items
-from brief.tools.facts import is_iso_date, norm_url, unsupported_numbers
+from brief.tools.facts import has_link, is_iso_date, norm_url, unsupported_numbers
 
 LABS = {
     "anthropic": "Anthropic",
@@ -89,7 +89,16 @@ def problems(draft: dict, known_urls: set[str], site_urls: set[str], recent: Con
         *(problem for entry in links for problem in link_problems(entry, known_urls, site_urls)),
         *label_problems(radar, draft.get("health", {}).get("sources", [])),
         *editor_problems(draft, must),
+        *(f"link in the text: {text}" for text in written(draft) if has_link(text)),
     ]
+
+
+def written(draft: dict) -> list[str]:
+    """All text an agent wrote. Links belong in link fields, which only code fills."""
+    action = draft.get("action", {})
+    texts = [draft.get("summary"), draft.get("thought"), action.get("title"), action.get("text")]
+    texts += [item.get(key) for item in draft.get("must", []) for key in ("blurb", "why")]
+    return [text for text in texts if text]
 
 
 def must_problems(must: list[dict], recent: Container[str]) -> Iterator[str]:
