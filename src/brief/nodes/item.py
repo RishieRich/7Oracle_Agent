@@ -1,5 +1,6 @@
 """Code steps around one must-read: gather its source text, then settle the final entry."""
 
+from datetime import date
 from textwrap import shorten
 
 from langgraph.runtime import Runtime
@@ -14,7 +15,10 @@ def load(state: ItemState, runtime: Runtime[Context]):
     if not page:
         what = "feed's description" if post["summary"] else "title"
         note = f"Only the {what} was available, so this is based on it."
-    text = "\n".join(filter(None, [post["title"], post["summary"], page]))
+    day = date.fromisoformat(post["date"])
+    # the writer and the checker both work from this text, so a true date or source is never a fault
+    origin = f"{post['source']}, {day.day} {day:%B %Y}"
+    text = "\n".join(filter(None, [origin, post["title"], post["summary"], page]))
     return {"source_text": text, "limit_note": note}
 
 

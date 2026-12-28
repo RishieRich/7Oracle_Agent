@@ -16,7 +16,7 @@ def post(id: str, group: str = "others", fresh: bool = True) -> dict:
 
 
 def ranking(*must, radar=(), learn=()) -> rank.Ranking:
-    picks = [rank.Pick(id=main, same_story=list(same)) for main, same in must]
+    picks = [rank.Pick(id=main, event="", same_story=list(same)) for main, same in must]
     return rank.Ranking(must=picks, radar_ids=list(radar), learn_ids=list(learn))
 
 
@@ -26,7 +26,9 @@ def grouped(offline, script):
 
     def group_top_two(user, usual):
         first, second, *rest = usual.must
-        return usual.model_copy(update={"must": [rank.Pick(id=first.id, same_story=[second.id]), *rest]})
+        return usual.model_copy(
+            update={"must": [rank.Pick(id=first.id, event="", same_story=[second.id]), *rest]}
+        )
 
     script(rank, group_top_two)
     return offline
@@ -97,3 +99,10 @@ def test_the_writer_never_sees_a_grouped_post(grouped, script):
     script(write, lambda user, usual: prompts.append(user) or usual)
     other = grouped[1]("one")["draft"]["must"][0]["also"][0]
     assert prompts and not any(other["title"] in prompt for prompt in prompts)
+
+
+@pytest.mark.spec("S8")
+def test_a_mark_in_front_of_an_id_does_not_lose_the_pick():
+    pool = [post("c1"), post("c2"), post("c3")]
+    picks = rank.sanitize(ranking(("4d14cd9b-c1", ["4d14cd9b_c2"]), radar=["4d14cd9b c3"]), pool)
+    assert picks["also_ids"] == {"c1": ["c2"]} and picks["radar_ids"] == ["c3"]

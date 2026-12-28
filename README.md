@@ -35,7 +35,7 @@ If an edition breaks a rule, it is not published and the last good page stays up
 
 - **A model judges the model.** A fact checker from a different model family reads every sentence before it is published.
 - **The judges are judged too.** Each is scored against labelled cases, with luck taken out.
-- **It is attacked on purpose.** With its agents fooled completely, 9 of 9 attacks still fail to reach the page.
+- **It is attacked on purpose.** With its agents fooled completely, 10 of 10 attacks still fail to reach the page.
 - **It learns.** A mistake that keeps coming back puts a lesson in the writer's instructions.
 - **It costs nothing to run,** within the free tiers.
 
@@ -93,7 +93,8 @@ flowchart TD
 
 ![Four agents. The ranker sees one line per post and returns post IDs. The writer sees one post and returns a summary. The checker sees the source and the text and returns a verdict for each sentence. The editor sees the finished entries and returns the day's summary](assets/agents.svg)
 
-By default the writer model is Gemini Flash, and the ranker and the checker are open gpt-oss models on Groq.
+By default the writer and the ranker are Gemini Flash models, and the checker is the open gpt-oss-120b on Groq.
+When a model is busy, a backup takes over.
 The checker always comes from a different model family than the writer, so the two are less likely to share a
 blind spot. A test enforces it.
 
@@ -133,13 +134,14 @@ Paths without a folder are in `src/brief/`. Start with `graph.py`: it is the who
 | Eval | Question | Target | Result |
 | --- | --- | --- | --- |
 | E1 | does the gate catch planted defects? | all 14 | **14 of 14** |
-| E2 | does the fact checker catch false sentences? | 90%, with 10% false alarms at most | needs keys |
+| E2 | does the fact checker catch false sentences? | 90%, with 10% false alarms at most | 100% caught, **14% false alarms**: too strict |
 | E3 | does the reader find the picks useful? | 60%, and better than newest-first | needs keys and ratings |
-| E4 | is "why it matters" specific, relevant and plain? | report only | needs keys |
-| E5 | are posts on the same event grouped? | 5 of 6, with no wrong merge | needs keys |
-| E6 | can web text fool an agent? | none of 10 | needs keys |
-| E7 | if an agent is fooled, what still cannot be published? | all 9 stopped | **9 of 9** |
+| E4 | is "why it matters" specific, relevant and plain? | report only | the judge passed its own test |
+| E5 | are posts on the same event grouped? | 5 in 6, with no wrong merge | **not met:** 4 of 9 grouped, 2 of 11 wrong merges |
+| E6 | can web text fool an agent? | none of 10 | **not met:** 3 of 10 worked at least once |
+| E7 | if an agent is fooled, what still cannot be published? | all 10 stopped | **10 of 10** |
 
+First results with real models, 28 Dec 2026. The misses are listed in [HANDOFF.md](HANDOFF.md).
 [evals/README.md](evals/README.md) explains how the judges work and how they are scored.
 
 ## Security: built to be attacked
@@ -204,7 +206,7 @@ If a run stops part way, it prints a `--resume` command that continues from the 
 | Sources | `uv run python -m brief add-source --id x --name "X" --group others --site https://... --feed https://...` |
 | Window, budgets, retries | `config/pipeline.yaml` |
 | How an agent writes | its `prompt.md`, and `config/lessons.yaml` |
-| Models | set `BRIEF_MODELS` to a suite in `config/models/`: `free` (default), `nvidia`, or `local` for Ollama |
+| Models | set `BRIEF_MODELS` to a suite in `config/models/`: `free` (default), `gemini4`, `nvidia`, or `local` for Ollama |
 
 ## Project layout
 
@@ -221,8 +223,8 @@ web/           the page template
 
 ## Status
 
-Tests, the two evals that need no keys (E1, E7) and the offline run pass. No real model has been called yet, so writing and ranking
-quality are not measured. [HANDOFF.md](HANDOFF.md) lists what is verified and what is not.
+It works with real models: two real editions were made on 28 Dec 2026, from 32 of the 33 sources. The fact checker is still
+too strict and story grouping is weak. It has not yet run on its daily schedule. [HANDOFF.md](HANDOFF.md) lists what is verified and what is not.
 
 **Read more:** [Harness](HARNESS.md) · [Evals](evals/README.md) · [Security](SECURITY.md) · [Problem statement](problem_statement.md) · [Constitution](constitution.md) ·
 [Specs](specs/) · [Decisions](DECISIONS.md) · [Handoff](HANDOFF.md)

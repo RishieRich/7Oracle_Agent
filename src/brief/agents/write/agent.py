@@ -18,9 +18,8 @@ class Draft(BaseModel):
 
 def node(state: ItemState, runtime: Runtime[Context]):
     post, settings = state["candidate"], runtime.context.settings
-    source = f"{post['source']}, {post['date']}\n{state['source_text']}"  # the text starts with the title
-    lessons = settings.lesson_text(state["lessons"])
-    user = f"{lessons}READER: {settings.reader_text}\n\nSOURCE TEXT:\n{fence(source)}"
+    system = PROMPT + settings.lesson_text(state["lessons"])
+    user = f"READER: {settings.reader_text}\n\nSOURCE TEXT:\n{fence(state['source_text'])}"
     if state.get("feedback"):  # the retry loop: show the draft and exactly what was wrong with it
         fixes = "\n- ".join(problem["fix"] for problem in state["feedback"])
         user += (
@@ -31,5 +30,5 @@ def node(state: ItemState, runtime: Runtime[Context]):
         why = f"It touches {settings.reader['interests'][0]}, one of your interests."
         return Draft(blurb=post["summary"] or post["title"], why=why)
 
-    draft = ask(runtime.context, "writer", Draft, PROMPT, user, stub=stub)
+    draft = ask(runtime.context, "writer", Draft, system, user, stub=stub)
     return {"draft": draft.model_dump(), "attempts": state.get("attempts", 0) + 1}

@@ -39,7 +39,7 @@ def test_the_environment_picks_the_suite(monkeypatch):
 @pytest.mark.spec("M2")
 def test_an_unknown_suite_lists_the_valid_ones(monkeypatch):
     monkeypatch.setenv("BRIEF_MODELS", "nope")
-    with pytest.raises(SystemExit, match="free, local"):
+    with pytest.raises(SystemExit, match="free, gemini4, local, nvidia"):
         load_settings()
 
 
@@ -80,7 +80,7 @@ def test_doctor_fails_a_model_without_structured_output(monkeypatch, capsys):
         def invoke(self, messages):
             return "OK"
 
-    monkeypatch.setattr("brief.llm.chat", lambda spec: PlainTextOnly())
+    monkeypatch.setattr("brief.llm.chat", lambda spec, retries: PlainTextOnly())
     with pytest.raises(SystemExit) as stop:
         cli.doctor(None)
     assert stop.value.code

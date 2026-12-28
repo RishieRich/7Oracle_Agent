@@ -50,9 +50,9 @@ class Settings:
         return f"{self.reader['role']}. Interests: {', '.join(self.reader['interests'])}. Skip: {skip}."
 
     def lesson_text(self, faults: list[str]) -> str:
-        """The prompt section for the lessons in use, or nothing."""
+        """The lessons in use, to add to an agent's instructions."""
         lines = "\n".join(f"- {self.lessons[fault]}" for fault in faults)
-        return f"LESSONS FROM EARLIER EDITIONS:\n{lines}\n\n" if faults else ""
+        return f"\nLessons from earlier editions, follow them:\n{lines}\n" if faults else ""
 
 
 def load_env(path: Path = ROOT / ".env") -> None:

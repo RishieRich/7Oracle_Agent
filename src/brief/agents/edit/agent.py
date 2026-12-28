@@ -44,11 +44,14 @@ def node(state: RunState, runtime: Runtime[Context]):
     items = ranked_items(state)
     if not items:
         return {"editorial": {}}
-    user = runtime.context.settings.lesson_text(state["lessons"]) + fence(as_text(items))
+    system = PROMPT + runtime.context.settings.lesson_text(state["lessons"])
+    user = fence(as_text(items))
     if state.get("edit_feedback"):
         fixes = "\n- ".join(problem["fix"] for problem in state["edit_feedback"])
-        user += f"\n\nYour last version failed the fact check:\n{fence(state['editorial'])}\nFix:\n- {fixes}"
-    editorial = ask(runtime.context, "writer", Editorial, PROMPT, user, stub=lambda: plain(items))
+        user += (
+            f"\n\nYour last version failed the fact check:\n{fence(str(state['editorial']))}\nFix:\n- {fixes}"
+        )
+    editorial = ask(runtime.context, "writer", Editorial, system, user, stub=lambda: plain(items))
     return {"editorial": editorial.model_dump(), "edit_attempts": state.get("edit_attempts", 0) + 1}
 
 

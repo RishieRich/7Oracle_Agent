@@ -1,5 +1,6 @@
 """Ranker. Sees one compact line per post and returns IDs; code turns IDs back into links."""
 
+import re
 from collections import Counter
 from collections.abc import Container, Iterable
 from pathlib import Path
@@ -16,7 +17,8 @@ PROMPT = (Path(__file__).parent / "prompt.md").read_text(encoding="utf-8")
 
 class Pick(BaseModel):
     id: str
-    same_story: list[str] = Field(description="IDs of other new posts about the same event")
+    event: str = Field(description="Who did what, in under 10 words")
+    same_story: list[str] = Field(description="IDs of other new posts that report exactly this event")
 
 
 class Ranking(BaseModel):
@@ -38,7 +40,7 @@ def newest_first(pool: list[dict]) -> Ranking:
     must = [c for c in pool if c["fresh"]][:5]
     rest = [c for c in pool if c not in must]
     return Ranking(
-        must=[Pick(id=c["id"], same_story=[]) for c in must],
+        must=[Pick(id=c["id"], event="", same_story=[]) for c in must],
         radar_ids=[c["id"] for c in rest if c["group"] != "people"],
         learn_ids=[c["id"] for c in rest if c["group"] == "people"],
     )
@@ -50,7 +52,8 @@ def sanitize(ranking: Ranking, pool: list[dict]) -> dict:
 
     def take(ids, allowed, limit):
         out = []
-        for i in ids:
+        for raw in ids:
+            i = re.split(r"[\W_]+", raw)[-1]  # models sometimes put the fence mark in front: 4d14cd9b-c001
             if len(out) < limit and i in by_id and i not in used and allowed(by_id[i]):
                 out.append(i)
                 used.add(i)
@@ -66,8 +69,8 @@ def sanitize(ranking: Ranking, pool: list[dict]) -> dict:
 
     also = {}  # main ID -> the other posts of its story
     for pick in ranking.must:
-        if len(also) < 5 and take([pick.id], is_new, 1):
-            also[pick.id] = take(pick.same_story, is_new, len(pool))
+        if len(also) < 5 and (main := take([pick.id], is_new, 1)):
+            also[main[0]] = take(pick.same_story, is_new, len(pool))
     learn = take(ranking.learn_ids, lambda c: c["group"] == "people", 5)
     radar = take(ranking.radar_ids, radar_has_room, len(pool))
     return {"must_ids": list(also), "also_ids": also, "radar_ids": radar, "learn_ids": learn}

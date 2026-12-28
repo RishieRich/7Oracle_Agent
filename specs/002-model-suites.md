@@ -15,6 +15,7 @@ from `.env` or the shell. Python knows providers, never models.
 | Suite | For | Needs |
 | --- | --- | --- |
 | `free` | the daily run, and the default | Gemini and Groq keys |
+| `gemini4` | the default with Gemini 4 Hydrogen as the writer | the same keys |
 | `nvidia` | trying Nemotron as the writer | NVIDIA and Groq keys |
 | `local` | private or offline work on your own machine | Ollama with the models pulled |
 
@@ -29,7 +30,7 @@ To add a suite, add a file. The tests pick it up and hold it to the same rules.
 | M3 | In every suite, no checker shares a model family with any writer, backups included |
 | M4 | Every suite fills every role, using providers the code knows |
 | M5 | Only main models need a key; a backup without one is ignored |
-| M6 | A backup answers when the main model fails |
+| M6 | A backup answers when the main model fails, without a long wait |
 | M7 | No model ID is written in Python |
 | M8 | The run log names the suite, so results can be compared |
 | M9 | `doctor` fails a model that cannot return structured output |

@@ -1,0 +1,27 @@
+# The default suite with a newer writer, to compare. Same keys.
+
+fast:     # ranker
+  provider: gemini
+  model: gemini-3.5-flash-lite
+  backup:
+    provider: groq
+    model: openai/gpt-oss-20b
+    temperature: 0.2
+    reasoning_effort: medium  # at low it merged stories that differ (E5)
+
+writer:   # writer and editor
+  provider: gemini
+  model: gemini-4-hydrogen
+  backup:
+    provider: gemini
+    model: gemini-3.5-flash-lite
+
+checker:  # fact checker
+  provider: groq
+  model: openai/gpt-oss-120b
+  temperature: 0
+  reasoning_effort: medium
+  backup: # the same model by another route, used only if the two Cloudflare keys are set
+    provider: cloudflare
+    model: "@cf/openai/gpt-oss-120b"
+    temperature: 0

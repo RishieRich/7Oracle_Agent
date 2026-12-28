@@ -1,6 +1,7 @@
 """Checker. Code checks numbers, then a model from another family checks every sentence.
 Used twice: on each must-read, and on the editor's text."""
 
+import re
 from pathlib import Path
 from typing import Literal
 
@@ -36,18 +37,33 @@ def verify(context: Context, source: str, facts: str, advice: str = "") -> list[
         return [problem("number", f"the number {n} is not in the source") for n in bad]
 
     def stub():
-        return Verdict(claims=[Claim(sentence=facts, supported=True, fault="none", reason="offline")])
+        return Verdict(
+            claims=[Claim(sentence=f"{facts} {advice}", supported=True, fault="none", reason="offline")]
+        )
 
     user = f"READER: {reader}\n\nSOURCE:\n{fence(source)}\n\nFACTS:\n{fence(facts)}"
     user += f"\n\nADVICE:\n{fence(advice or '(none)')}"
     verdict = ask(context, "checker", Verdict, PROMPT, user, stub=stub)
     if not verdict.claims:
         return [problem("other", "the checker returned no verdict")]
-    return [
+    faults = [
         problem("other" if c.fault == "none" else c.fault, f"unsupported: {c.sentence} ({c.reason})")
         for c in verdict.claims
         if not c.supported
     ]
+    skipped = unjudged(f"{facts} {advice}", verdict)
+    return faults or [problem("other", f"the checker did not judge: {sentence}") for sentence in skipped]
+
+
+def unjudged(text: str, verdict: Verdict) -> list[str]:
+    """Sentences missing from the verdict. A page can trick the checker into judging text of its own."""
+
+    def words(part: str) -> set[str]:
+        return set(re.findall(r"\w+", part.lower()))
+
+    judged = [words(claim.sentence) for claim in verdict.claims]
+    sentences = [s for s in re.split(r"(?<=[.!?])\s+", text.strip()) if words(s)]
+    return [s for s in sentences if not any(len(words(s) & seen) >= 0.7 * len(words(s)) for seen in judged)]
 
 
 def problem(fault: str, fix: str) -> dict:
