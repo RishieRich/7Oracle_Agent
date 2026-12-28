@@ -102,6 +102,16 @@ ol.five>li.is-read::before{color:var(--done)}
 .readbtn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;opacity:.35;transition:opacity .25s,transform .25s}
 .readbtn[aria-pressed="true"]{background:var(--done);border-color:var(--done);color:#fff}
 .readbtn[aria-pressed="true"] svg{opacity:1;transform:scale(1.15)}
+.rate{display:inline-flex;gap:.4rem;margin-left:.5rem;vertical-align:middle}
+#must .readbtn{vertical-align:middle}
+.rate button{appearance:none;border:1px solid var(--rule);background:transparent;color:var(--muted);cursor:pointer;
+  font:600 .8rem/1 "Bricolage Grotesque",system-ui,sans-serif;padding:.5rem .7rem;border-radius:999px}
+.rate button:hover{border-color:var(--sun)}
+.rate button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.radar .rate{display:flex;margin:.35rem 0 .2rem}
+.radar .rate button{font-size:.74rem;padding:.35rem .6rem}
+.save{margin:2.5rem 0 0}
+.save p{font-size:.88rem;color:var(--muted);margin:.6rem 0 0}
 
 .try{margin:3rem 0 0;padding:1.4rem 1.4rem 1.3rem;border-radius:18px;
   background:color-mix(in srgb,var(--sun) 15%,var(--bg));border:1px solid color-mix(in srgb,var(--sun) 40%,var(--bg))}
@@ -274,6 +284,11 @@ footer strong{color:var(--ink)}
     <ul class="learn" id="learn"></ul>
   </section>
 
+  <div class="save" id="save" hidden>
+    <button class="readbtn" id="savebtn" type="button"></button>
+    <p id="savenote">Your ratings measure how well posts are picked. They stay in this browser until the owner saves them.</p>
+  </div>
+
     </div>
 
   <div class="view" id="view-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
@@ -367,6 +382,28 @@ footer strong{color:var(--ink)}
   if (data.covers || data.updated) document.getElementById("covers").textContent =
     [data.covers ? "Covers " + data.covers : "", data.updated ? "Updated " + data.updated : ""].filter(Boolean).join(". ") + ".";
 
+  // Ratings: {link: useful or not}, kept in this browser until saved
+  var rateKey = "fab-rate-" + (data.date || "x"), ratings = store(true, rateKey) || {};
+  function showSave() {
+    var n = Object.keys(ratings).length;
+    document.getElementById("save").hidden = !n;
+    document.getElementById("savebtn").textContent = "Save " + n + (n === 1 ? " rating" : " ratings");
+  }
+  function rateButtons(post) {
+    var box = el("div", "rate"), choices = [[true, "Useful"], [false, "Not useful"]];
+    var buttons = choices.map(function (choice) {
+      var b = el("button", null, choice[1]); b.type = "button"; b.setAttribute("aria-label", choice[1] + ": " + post.title);
+      b.addEventListener("click", function () {
+        if (ratings[post.url] === choice[0]) delete ratings[post.url]; else ratings[post.url] = choice[0];
+        store(false, rateKey, ratings); paint(); showSave();
+      });
+      box.appendChild(b); return b;
+    });
+    function paint() { buttons.forEach(function (b, n) { b.setAttribute("aria-pressed", String(ratings[post.url] === choices[n][0])); }); }
+    paint(); return box;
+  }
+  showSave();
+
   // Must-reads with read tracking
   var must = Array.isArray(data.must) ? data.must : [];
   var readKey = "fab-read-" + (data.date || "x");
@@ -394,7 +431,7 @@ footer strong{color:var(--ink)}
       var at = read.indexOf(i); if (at > -1) read.splice(at, 1); else read.push(i);
       store(false, readKey, read); paint(); progress(true);
     });
-    paint(); body.appendChild(btn); li.appendChild(body); list.appendChild(li);
+    paint(); body.appendChild(btn); body.appendChild(rateButtons(it)); li.appendChild(body); list.appendChild(li);
   });
 
   var hero = document.getElementById("hero");
@@ -437,7 +474,7 @@ footer strong{color:var(--ink)}
     var col = el("div", "labcol"); col.style.setProperty("--lab", labVar(g.lab));
     var h = el("h3", null, g.name || ""); h.appendChild(el("span", null, String(items.length))); col.appendChild(h);
     var ul = el("ul");
-    items.forEach(function (it) { var li = el("li"); li.appendChild(link(it.url, it.title)); if (it.date) li.appendChild(el("small", null, nice(it.date))); ul.appendChild(li); });
+    items.forEach(function (it) { var li = el("li"); li.appendChild(link(it.url, it.title)); if (it.date) li.appendChild(el("small", null, nice(it.date))); li.appendChild(rateButtons(it)); ul.appendChild(li); });
     col.appendChild(ul); rbox.appendChild(col);
   });
 
@@ -612,11 +649,22 @@ footer strong{color:var(--ink)}
     show(location.hash.slice(1));
   }
 
-  // Footer, refresh link and add-source
+  // Footer, refresh link, saving ratings and add-source
   var repo = typeof cfg.repo_url === "string" && cfg.repo_url.indexOf("https://github.com/") === 0 ? cfg.repo_url : "";
   var foot = document.getElementById("footer");
-  foot.appendChild(document.createTextNode(srcs.length + " sources are tracked. Read marks and your streak stay in this browser."));
+  foot.appendChild(document.createTextNode(srcs.length + " sources are tracked. Read marks, ratings and your streak stay in this browser."));
   if (repo && !data.archived) { var btn = document.getElementById("refresh"); btn.href = repo + "/actions/workflows/daily.yml"; btn.hidden = false; }
+  document.getElementById("savebtn").addEventListener("click", function () {
+    var name = data.date + ".json", text = JSON.stringify(ratings, null, 1) + "\n", note = document.getElementById("savenote");
+    if (repo) {
+      if (navigator.clipboard) navigator.clipboard.writeText(text).catch(function () {});
+      window.open(repo + "/new/main?filename=" + encodeURIComponent("evals/ratings/" + name) + "&value=" + encodeURIComponent(text), "_blank", "noopener");
+      note.textContent = "Press Commit changes on the GitHub page. If the file is empty, paste: the ratings are copied.";
+    } else {
+      var a = el("a"); a.href = URL.createObjectURL(new Blob([text], { type: "application/json" })); a.download = name; a.click();
+      note.textContent = "Move " + name + " to evals/ratings/ in the repository.";
+    }
+  });
   var addNote = document.getElementById("addnote");
   document.getElementById("addbtn").addEventListener("click", function () {
     var name = document.getElementById("addname").value.trim(), url = document.getElementById("addurl").value.trim();

@@ -27,12 +27,14 @@ works on the live web. **No real model call has been made yet.**
 - Whether the ranker groups stories well: E5 is written but needs keys.
 - Writing quality, ranking quality and the prompts are untuned. E2, E3 and E5 have not been run.
 - The daily and evals workflows have not run with keys, and Pages has not been enabled.
+- Saving ratings through GitHub: the link is tested, the commit is not. GitHub documents the file name in it, not the
+  content, so the page also copies the ratings to paste.
 - Free-tier daily limits: check your own account pages. Published figures for Groq disagree.
 
 ## Not built
 
 - `scout` search agent (DECISIONS 8).
-- E4 why-quality eval: needs the reader's ratings.
+- E4 why-quality eval: needs ratings of the "why it matters" lines.
 - Cost per run in the run log: it shows tokens; Langfuse shows cost.
 
 ## Next
@@ -40,4 +42,4 @@ works on the live web. **No real model call has been made yet.**
 1. Add the two API keys to `.env`, run `doctor`, then `run`.
 2. Read the trace of each step, note what went wrong and where, and fix the most common fault first.
 3. Replace the synthetic E2 cases with real posts.
-4. Label five days of your own top five for E3.
+4. Rate the posts for a week with the buttons on the page, for E3.

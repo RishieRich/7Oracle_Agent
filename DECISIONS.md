@@ -46,3 +46,5 @@
 30. **The ranker groups stories, not a separate agent.** It already reads every post, so grouping costs no extra call.
 31. **Past pages are written once and never rebuilt.** Rebuilding them all daily would grow the repository fast, and an
     archive should show what was published.
+32. **Ratings are saved as a commit by the reader, not sent to a server.** It costs nothing, needs no account system, and
+    only someone with write access can add them.

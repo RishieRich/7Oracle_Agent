@@ -35,7 +35,7 @@ or LangSmith for the traces.
 | --- | --- | --- |
 | Can it invent a link? | links on the page that no feed supplied | none, enforced by code |
 | Are blurbs grounded? | planted errors caught (E2) | 90% or more, with 10% or fewer false alarms |
-| Are the picks useful? | precision@5 against the reader's own picks (E3) | 0.6 or more, and better than newest-first |
+| Are the picks useful? | share of rated picks the reader found useful (E3) | 60% or more, and better than newest-first |
 | Is it dependable? | what a bad run does to the page | nothing: yesterday's page stays |
 
 ## Not in version 1

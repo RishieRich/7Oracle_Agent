@@ -2,8 +2,7 @@
 
 E1 gates      offline: drafts with a planted defect each.
 E2 grounding  real checker model on a starter set of made-up posts. Extend it with real ones.
-E3 ranking    real ranker model against your own top 5 in evals/e3_labels.json:
-              {"2026-12-14": ["https://...", "...five links from that day's data file"]}
+E3 ranking    real ranker model against the ratings saved from the page in evals/ratings/.
 E5 grouping   real ranker model on pairs of made-up posts: the same event, or a near miss.
 """
 
@@ -17,6 +16,8 @@ from brief.config import ROOT, load_env, load_settings
 from brief.llm import missing_keys
 from brief.state import Context
 from evals import e1_gates
+
+RATINGS = ROOT / "evals" / "ratings"
 
 
 def e1(context: Context) -> bool:
@@ -42,24 +43,31 @@ def e2(context: Context) -> bool:
     return caught >= 0.9 and false_alarms <= 0.1
 
 
-def precision_at_5(picks: dict, url_of: dict, wanted: list[str]) -> float:
-    return len({url_of[i] for i in picks["must_ids"]} & set(wanted)) / 5
+def rated_picks(picks: dict, pool: list[dict], ratings: dict[str, bool]) -> list[bool]:
+    """The reader's verdict on each pick they rated."""
+    urls = [c["url"] for c in pool if c["id"] in picks["must_ids"]]
+    return [ratings[url] for url in urls if url in ratings]
 
 
 def e3(context: Context) -> bool:
-    path = ROOT / "evals" / "e3_labels.json"
-    if not path.exists():
-        print("E3 ranking: skipped, evals/e3_labels.json does not exist yet (see the top of this file)")
+    files = sorted(RATINGS.glob("*.json"))
+    if not files:
+        print("E3 ranking: skipped, no ratings saved yet (use the buttons on the page)")
         return True
     ranker, baseline = [], []
-    for day, wanted in json.loads(path.read_text(encoding="utf-8")).items():
-        candidates = json.loads((ROOT / "data" / f"{day}.json").read_text(encoding="utf-8"))["candidates"]
-        pool = eligible(candidates, set(), context.settings.pipeline)
-        url_of = {c["id"]: c["url"] for c in pool}
-        ranker.append(precision_at_5(choose(context, pool), url_of, wanted))
-        baseline.append(precision_at_5(sanitize(newest_first(pool), pool), url_of, wanted))
-    print(f"E3 ranking: precision@5 {mean(ranker):.2f} (target 0.60), newest-first {mean(baseline):.2f}")
-    return mean(ranker) >= 0.6 and mean(ranker) > mean(baseline)
+    for path in files:
+        ratings = json.loads(path.read_text(encoding="utf-8"))
+        day = json.loads((context.settings.data_dir / path.name).read_text(encoding="utf-8"))
+        pool = eligible(day["candidates"], set(), context.settings.pipeline)
+        ranker += rated_picks(choose(context, pool), pool, ratings)
+        baseline += rated_picks(sanitize(newest_first(pool), pool), pool, ratings)
+    useful, newest = (mean(verdicts or [0]) for verdicts in (ranker, baseline))
+    print(f"E3 ranking: {useful:.0%} of {len(ranker)} rated picks were useful (target 60%), "
+          f"newest-first {newest:.0%} of {len(baseline)}")  # fmt: skip
+    if len(ranker) < 20:
+        print("  too few ratings to judge the ranker, 20 needed")
+        return True
+    return useful >= 0.6 and useful > newest
 
 
 def e5(context: Context) -> bool:
@@ -82,9 +90,7 @@ def main() -> None:
     load_env()
     wanted = sys.argv[1:] or ["e1", "e2", "e3", "e5"]
     context = Context(load_settings())
-    needs_models = {"e2", "e5"} & set(wanted) or (
-        "e3" in wanted and (ROOT / "evals" / "e3_labels.json").exists()
-    )
+    needs_models = {"e2", "e5"} & set(wanted) or ("e3" in wanted and any(RATINGS.glob("*.json")))
     if needs_models and (missing := missing_keys(context.settings.models)):
         sys.exit(f"Missing {', '.join(missing)}. Only e1 runs without keys.")
     print(f"models: {context.settings.suite}")

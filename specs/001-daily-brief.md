@@ -106,7 +106,7 @@ LangSmith through its own environment variables. The page's run log shows tokens
 | --- | --- | --- | --- |
 | E1 gates | drafts with one planted defect each | all caught | passing |
 | E2 grounding | faithful and perturbed blurbs | 90% caught, 10% or fewer false alarms | 16 synthetic cases; extend with real posts |
-| E3 ranking | precision@5 against the reader's picks | 0.6 and above newest-first | needs labels |
+| E3 ranking | the reader's [ratings](005-ratings.md) of the ranker's picks | 60% useful, and above newest-first | needs ratings |
 | E4 why-quality | judge agrees with reader ratings | report only | not built |
 | E5 grouping | pairs of posts: same event, or a near miss | 5 of 6 grouped, no near miss merged | needs keys |
 
@@ -118,6 +118,6 @@ LangSmith through its own environment variables. The page's run log shows tokens
 | 2 | rank, write, edit with structured output and traces | built; needs a real run with keys |
 | 3 | check, retry loop, gates | done offline |
 | 4 | memory, checkpoints, no repeats | done |
-| 5 | E2 and E3 | runner done; needs labels |
+| 5 | E2 and E3 | runner done; needs keys and ratings |
 | 6 | workflows, Pages, docs | written; needs secrets and Pages enabled |
 | 7 | search lane (`scout` agent) | dropped, see DECISIONS.md |
