@@ -6,7 +6,7 @@ from pathlib import Path
 from langgraph.runtime import Runtime
 from pydantic import BaseModel, Field
 
-from brief.agents.check.agent import verify
+from brief.agents.check.agent import kinds, verify
 from brief.llm import ask
 from brief.state import Context, RunState, ranked_items
 
@@ -44,9 +44,9 @@ def node(state: RunState, runtime: Runtime[Context]):
     items = ranked_items(state)
     if not items:
         return {"editorial": {}}
-    user = as_text(items)
+    user = runtime.context.settings.lesson_text(state["lessons"]) + as_text(items)
     if state.get("edit_feedback"):
-        fixes = "\n- ".join(state["edit_feedback"])
+        fixes = "\n- ".join(problem["fix"] for problem in state["edit_feedback"])
         user += f"\n\nYour last version failed the fact check:\n{state['editorial']}\nFix:\n- {fixes}"
     editorial = ask(runtime.context, "writer", Editorial, PROMPT, user, stub=lambda: plain(items))
     return {"editorial": editorial.model_dump(), "edit_attempts": state.get("edit_attempts", 0) + 1}
@@ -58,9 +58,10 @@ def proof(state: RunState, runtime: Runtime[Context]):
         return {"edit_feedback": []}
     advice = "\n".join(filter(None, [text["action_title"], text["action_text"], text["thought"]]))
     feedback = verify(runtime.context, as_text(items), text["summary"], advice)
+    learned = {"faults": kinds(feedback, state["edit_attempts"])}
     if feedback and state["edit_attempts"] > runtime.context.settings.pipeline["max_rewrites"]:
-        return {"editorial": plain(items).model_dump(), "edit_feedback": []}
-    return {"edit_feedback": feedback}
+        return {"editorial": plain(items).model_dump(), "edit_feedback": []} | learned
+    return {"edit_feedback": feedback} | learned
 
 
 def route(state: RunState) -> str:

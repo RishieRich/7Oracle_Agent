@@ -74,7 +74,7 @@ def test_a_bad_blurb_is_rewritten_twice_then_replaced(offline, script):
 @pytest.mark.spec("B4")
 def test_an_unsupported_why_is_never_published(offline, script):
     claim = "It is certified."
-    bad = check.Claim(sentence=claim, supported=False, reason="not in SOURCE")
+    bad = check.Claim(sentence=claim, supported=False, fault="added", reason="not in SOURCE")
     script(write, lambda user, usual: usual.model_copy(update={"why": claim}))
     script(check, lambda user, usual: check.Verdict(claims=[bad]) if claim in user else usual)
     state = offline[1]("one")

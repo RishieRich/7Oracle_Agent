@@ -1,9 +1,10 @@
 """What flows through the graph. State is plain dicts so checkpoints stay readable;
 Pydantic is used at the model boundary, inside each agent."""
 
+import itertools
 import operator
 import time
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from typing import Annotated, TypedDict
 
@@ -15,13 +16,16 @@ from brief.tools import feeds, pages
 
 class RunState(TypedDict, total=False):
     run_id: str
+    covered: dict[str, str]  # recent stories, link -> title
+    lessons: list[str]  # kinds of fault whose lesson is in use
     window_days: int
     candidates: list[dict]
     health: list[dict]
     picks: dict
     items: Annotated[list[dict], operator.add]  # one per must-read, appended by the fan-out
+    faults: Annotated[list[str], operator.add]  # kinds of fault in first drafts, from every check
     editorial: dict
-    edit_feedback: list[str]
+    edit_feedback: list[dict]
     edit_attempts: int
     draft: dict
     failures: list[str]
@@ -31,16 +35,23 @@ class ItemState(TypedDict, total=False):
     """The private slice one must-read works on."""
 
     candidate: dict
+    lessons: list[str]
     source_text: str
     limit_note: str
     draft: dict
-    feedback: list[str]
+    feedback: list[dict]  # from the checker: {"fault": kind, "fix": what is wrong}
     attempts: int
     items: Annotated[list[dict], operator.add]
+    faults: Annotated[list[str], operator.add]
 
 
 class ItemOutput(TypedDict):
     items: Annotated[list[dict], operator.add]
+    faults: Annotated[list[str], operator.add]
+
+
+class BudgetSpent(RuntimeError):
+    """The run asked for more model calls than it is allowed."""
 
 
 @dataclass
@@ -53,6 +64,12 @@ class Context:
     fetch_page: Callable = pages.fetch_text
     usage: UsageMetadataCallbackHandler | None = None
     started: float = field(default_factory=time.time)
+    max_calls: int | None = None  # evals have no limit
+    calls: Iterator[int] = field(default_factory=lambda: itertools.count(1))
+
+    def spend_call(self) -> None:
+        if self.max_calls is not None and next(self.calls) > self.max_calls:
+            raise BudgetSpent(f"over {self.max_calls} model calls")
 
 
 def ranked_items(state: RunState) -> list[dict]:

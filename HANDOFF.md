@@ -25,6 +25,7 @@ works on the live web. **No real model call has been made yet.**
 - Model IDs were checked against the providers' docs, not against a real account. Run `doctor` first.
 - Hugging Face, NVIDIA and Ollama have not been called for real, so the `local` and `nvidia` suites are unproven.
 - The checker's rule for advice is new and untuned. Watch for false alarms in E2.
+- Whether lessons lower the number of faults with a real model, and whether the checker names the right kind of fault.
 - Whether the ranker groups stories well: E5 is written but needs keys.
 - Writing quality, ranking quality and the prompts are untuned. E2, E3 and E5 have not been run.
 - The daily and evals workflows have not run with keys, and nothing has been uploaded to Vercel yet. Vercel's free plan

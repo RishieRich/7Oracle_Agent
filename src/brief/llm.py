@@ -54,6 +54,7 @@ def ask(context, role: str, schema, system: str, user: str, stub):
     """One structured call. The reply matches `schema` or the call is retried,
     then handed to the role's backup model.
     Offline runs call the agent's deterministic `stub` instead."""
+    context.spend_call()
     if context.offline:
         return stub()
     model, *backups = [

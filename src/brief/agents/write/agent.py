@@ -19,11 +19,12 @@ class Draft(BaseModel):
 def node(state: ItemState, runtime: Runtime[Context]):
     post, settings = state["candidate"], runtime.context.settings
     user = (
+        f"{settings.lesson_text(state['lessons'])}"  # before the source, which is untrusted
         f"READER: {settings.reader_text}\n\nTITLE: {post['title']}\nFROM: {post['source']}, {post['date']}"
         f"\n\nSOURCE TEXT:\n{state['source_text']}"
     )
     if state.get("feedback"):  # the retry loop: show the draft and exactly what was wrong with it
-        fixes = "\n- ".join(state["feedback"])
+        fixes = "\n- ".join(problem["fix"] for problem in state["feedback"])
         user += f"\n\nYour last blurb failed the fact check:\n{state['draft']['blurb']}\nFix:\n- {fixes}"
 
     def stub():

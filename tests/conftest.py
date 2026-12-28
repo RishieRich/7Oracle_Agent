@@ -4,9 +4,8 @@ from datetime import timedelta
 
 import pytest
 
-from brief.agents.rank import agent as rank
 from brief.config import now
-from brief.nodes import gate
+from brief.nodes import gate, memory
 from brief.offline import offline_setup
 from brief.runner import run_brief
 
@@ -42,7 +41,7 @@ def run_on(offline, monkeypatch):
 
     def go(days_ago, run_id=None):
         stamp = now() - timedelta(days=days_ago)
-        for module in (rank, gate):
+        for module in (memory, gate):
             monkeypatch.setattr(module, "now", lambda: stamp)
         return offline[1](run_id or f"{days_ago} days ago")
 

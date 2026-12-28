@@ -610,6 +610,9 @@ footer strong{color:var(--ink)}
     if (r.rewrites) what.push(r.rewrites + (r.rewrites === 1 ? " rewrite" : " rewrites"));
     if (r.thin) what.push(r.thin + " thin");
     a.appendChild(el("div", "what", what.join(", ") + "."));
+    var faults = Object.keys(r.faults || {}).map(function (kind) { return kind + " " + r.faults[kind]; });
+    if (faults.length) a.appendChild(el("div", "what", "Faults caught in first drafts: " + faults.join(", ") + "."));
+    if (r.lessons && r.lessons.length) a.appendChild(el("div", "what", "Lessons in use: " + r.lessons.join(", ") + "."));
     if (r.failures && r.failures.length) a.appendChild(el("div", "what", "Why: " + r.failures.join("; ")));
     li.appendChild(a); li.appendChild(el("div", "score", (r.feeds_total ? Math.round(100 * r.feeds_ok / r.feeds_total) : 0) + "%")); rl.appendChild(li);
   });

@@ -7,9 +7,7 @@ from pathlib import Path
 from langgraph.runtime import Runtime
 from pydantic import BaseModel, Field
 
-from brief.config import now
 from brief.llm import ask
-from brief.memory import recent_picks
 from brief.state import Context, RunState
 from brief.tools.facts import norm_url
 
@@ -92,8 +90,6 @@ def choose(context: Context, pool: list[dict], covered: Iterable[str] = ()) -> d
 
 
 def node(state: RunState, runtime: Runtime[Context]):
-    settings = runtime.context.settings
-    rules = settings.pipeline
-    recent = recent_picks(settings.memory_db, now().date(), rules["no_repeat_days"])
-    pool = eligible(state["candidates"], recent, rules)
-    return {"picks": choose(runtime.context, pool, covered=dict.fromkeys(recent.values()))}
+    covered = state["covered"]
+    pool = eligible(state["candidates"], covered, runtime.context.settings.pipeline)
+    return {"picks": choose(runtime.context, pool, covered=dict.fromkeys(covered.values()))}

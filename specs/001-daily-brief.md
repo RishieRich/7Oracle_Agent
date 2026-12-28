@@ -26,6 +26,7 @@ flowchart TD
 
 | Step | Kind | Model role | Reads | Writes | Checked by |
 | --- | --- | --- | --- | --- | --- |
+| recall | code | | memory | recent stories, [lessons](007-harness.md) in use | tests |
 | collect | code | | sources.json | candidates, health | unit tests |
 | rank | agent | fast | one line per post, recent story titles, reader | up to 5 stories, radar IDs, learn IDs | schema, `sanitize` |
 | load | code | | one post | page text, or a "thin" note | |
@@ -35,7 +36,8 @@ flowchart TD
 | edit | agent | writer | the finished entries | summary, one action, one thought | proof, gate |
 | proof | code + agent | checker | the finished entries, reader, the editor's text | problems, or a plain fallback | numbers in code, sentences by model |
 | gate | code | | everything | draft, failures | E1 |
-| publish | code | | draft | page, [past edition](004-archive.md), data, run log, memory | tests |
+| publish | code | | draft | page, [past edition](004-archive.md), data, run log | tests |
+| learn | code | | draft, faults | memory | tests |
 
 ## Acceptance criteria
 
@@ -88,7 +90,7 @@ See [spec 002](002-model-suites.md).
 | --- | --- | --- |
 | Run state | `state.py`, in memory | what the graph is working on |
 | Checkpoints | `state/checkpoints.sqlite` (not committed) | state after each step, for `--resume` |
-| Long term | `state/memory.sqlite` (committed by the daily run) | recent stories: title and every link |
+| Long term | `state/memory.sqlite` (committed by the daily run) | recent stories: title and every link. Kinds of fault: how often |
 | Profile | `config/reader.yaml` | role, interests, topics to skip |
 
 ## Context budgets

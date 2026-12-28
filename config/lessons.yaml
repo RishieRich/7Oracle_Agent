@@ -1,0 +1,6 @@
+# One lesson per kind of fault the fact check can find. Memory decides when a lesson is used (see
+# lesson_after in pipeline.yaml); only a person changes what it says.
+number: Copy every number, date and version exactly as the source writes it. If it is not there, leave it out.
+added: Say only what the source says. Do not add background, causes or results from your own knowledge.
+stretched: Keep the source's own strength. "May", "some" and "in tests" must not become "will", "all" or "always".
+attribution: Name who said or did it exactly as the source does. A quoted opinion is not the lab's claim.

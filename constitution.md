@@ -28,11 +28,13 @@ Proof: `agents/check/agent.py::verify`; `tests/test_graph.py::test_an_unsupporte
 
 ### 4. Each agent sees only its slice
 The ranker sees one line per post. A writer sees one post. The editor sees the finished items.
+The writer and the editor also get the lessons in use.
 Proof: `graph.py::fan_out` sends one post to each review; `state.py::ItemState` is all it has.
 
 ### 5. Publishing fails closed
 A draft that breaks a rule keeps the previous page and is written to the run log.
-Proof: `tests/test_graph.py::test_a_failed_gate_keeps_the_previous_page`.
+Proof: `tests/test_graph.py::test_a_failed_gate_keeps_the_previous_page`;
+`tests/test_harness.py::test_nothing_is_published_without_the_gate`.
 
 ### 6. Loops are bounded, and a failed draft is never published
 Proof: `tests/test_graph.py::test_a_bad_blurb_is_rewritten_twice_then_replaced` and
@@ -54,3 +56,8 @@ Proof: `HANDOFF.md` separates what was run from what was not.
 ### 11. Spec first, then a failing test, then code
 Each acceptance criterion in `specs/` has an ID, and at least one test claims it.
 Proof: `tests/test_spec.py::test_every_acceptance_criterion_has_a_test_and_every_test_a_criterion`.
+
+### 12. The system learns only what a person wrote
+Memory decides when a lesson is used, never what it says. Text from a feed or a model is never stored as an
+instruction.
+Proof: `tests/test_harness.py::test_memory_keeps_no_text_that_could_become_an_instruction`.
