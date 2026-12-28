@@ -1,12 +1,14 @@
 """The whole graph, offline: publish, memory, retry loop, fail-closed gate and resume."""
 
 import json
+from datetime import date, timedelta
 
 import pytest
 
 from brief.agents.check import agent as check
 from brief.agents.edit import agent as edit
 from brief.agents.write import agent as write
+from brief.memory import recent_picks, remember
 
 
 def links(state):
@@ -32,9 +34,24 @@ def test_a_run_publishes_a_page(offline):
 
 
 @pytest.mark.spec("B2")
-def test_a_second_run_repeats_no_must_read(offline):
-    _, run = offline
-    assert not links(run("one")) & links(run("two"))
+def test_the_next_day_repeats_no_must_read(run_on):
+    assert not links(run_on(1)) & links(run_on(0))
+
+
+@pytest.mark.spec("B11")
+def test_a_second_run_on_a_day_starts_afresh(offline, run_on):
+    yesterday, morning = run_on(1), run_on(0, "morning")
+    again = run_on(0, "again")
+    assert links(again) == links(morning) and not links(again) & links(yesterday)
+
+
+@pytest.mark.spec("B11")
+def test_memory_forgets_an_edition_that_was_replaced(tmp_path):
+    db, day = tmp_path / "memory.sqlite", date(2026, 12, 28)
+    remember(db, {"https://example.com/a": "A"}, day)
+    remember(db, {"https://example.com/b": "B"}, day)
+    assert recent_picks(db, day, 7) == {}
+    assert recent_picks(db, day + timedelta(days=1), 7) == {"https://example.com/b": "B"}
 
 
 @pytest.mark.spec("B3")

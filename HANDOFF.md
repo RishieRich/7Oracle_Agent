@@ -17,7 +17,8 @@ works on the live web. **No real model call has been made yet.**
 | Model and tracing code | real Groq, Gemini, Langfuse and LangSmith clients against a local mock, with a forced rate limit | passed |
 | Specs | `tests/test_spec.py`: every criterion has a test, every constitution proof exists | passed |
 | Backup models (28 Dec) | OpenAI-compatible client against a local mock, with the main model failing | passed |
-| The page | generated page opened in Chrome | all three tabs render |
+| The page | opened in Chromium: tabs, past editions, ratings, phone width | passed |
+| Daily workflow | its save and upload steps run locally, with a stand-in for Vercel's command | passed |
 
 ## Not verified
 
@@ -26,7 +27,8 @@ works on the live web. **No real model call has been made yet.**
 - The checker's rule for advice is new and untuned. Watch for false alarms in E2.
 - Whether the ranker groups stories well: E5 is written but needs keys.
 - Writing quality, ranking quality and the prompts are untuned. E2, E3 and E5 have not been run.
-- The daily and evals workflows have not run with keys, and Pages has not been enabled.
+- The daily and evals workflows have not run with keys, and nothing has been uploaded to Vercel yet. Vercel's free plan
+  can refuse deployments tied to a bot's commit. The upload should avoid that; the first one will show.
 - Saving ratings through GitHub: the link is tested, the commit is not. GitHub documents the file name in it, not the
   content, so the page also copies the ratings to paste.
 - Free-tier daily limits: check your own account pages. Published figures for Groq disagree.
@@ -40,6 +42,7 @@ works on the live web. **No real model call has been made yet.**
 ## Next
 
 1. Add the two API keys to `.env`, run `doctor`, then `run`.
-2. Read the trace of each step, note what went wrong and where, and fix the most common fault first.
-3. Replace the synthetic E2 cases with real posts.
-4. Rate the posts for a week with the buttons on the page, for E3.
+2. Put it online: the steps are in the [README](README.md#put-it-online).
+3. Read the trace of each step, note what went wrong and where, and fix the most common fault first.
+4. Replace the synthetic E2 cases with real posts.
+5. Rate the posts for a week with the buttons on the page, for E3.

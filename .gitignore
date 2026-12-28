@@ -19,6 +19,7 @@ build/
 state/checkpoints.sqlite*
 state/rejected.json
 evals/cache/
+.vercel/
 
 # editors and tools
 .claude/settings.local.json

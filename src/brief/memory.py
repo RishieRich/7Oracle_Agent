@@ -16,14 +16,19 @@ def _open(path: Path) -> sqlite3.Connection:
 
 
 def recent_picks(path: Path, today: date, days: int) -> dict[str, str]:
-    """Every link of every recent story, with the story's title."""
+    """Every link of every story from the days before today, with the story's title."""
     since = (today - timedelta(days=days)).isoformat()
     with closing(_open(path)) as db:
-        return dict(db.execute("SELECT url, title FROM covered WHERE day > ? ORDER BY day", (since,)))
+        rows = db.execute(
+            "SELECT url, title FROM covered WHERE day > ? AND day < ? ORDER BY day",
+            (since, today.isoformat()),
+        )
+        return dict(rows.fetchall())
 
 
 def remember(path: Path, titles: dict[str, str], today: date) -> None:
-    """Store {link: story title}."""
+    """Store {link: story title}. A second run on the same day replaces what the first one stored."""
     rows = [(url, title, today.isoformat()) for url, title in titles.items()]
     with closing(_open(path)) as db, db:
+        db.execute("DELETE FROM covered WHERE day = ?", (today.isoformat(),))
         db.executemany("INSERT OR REPLACE INTO covered VALUES (?, ?, ?)", rows)
