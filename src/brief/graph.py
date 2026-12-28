@@ -33,7 +33,7 @@ def build_review():
 def fan_out(state: RunState):
     """One review per must-read, in parallel. Each gets only its own post."""
     posts = {c["id"]: c for c in state["candidates"]}
-    return [Send("review", {"candidate": posts[p["id"]]}) for p in state["picks"]["must"]] or "edit"
+    return [Send("review", {"candidate": posts[i]}) for i in state["picks"]["must_ids"]] or "edit"
 
 
 def build(checkpointer=None):

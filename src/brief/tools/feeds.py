@@ -41,57 +41,76 @@ def _published(entry) -> datetime | None:
     return datetime(*stamp[:6], tzinfo=UTC) if stamp else None
 
 
-def _read_source(source, fetched, now, window, rules, seen):
-    """One source -> (new posts, health record)."""
-    entries, errors, answered, slowest = [], [], 0, 0.0
-    for url in source["feeds"]:
-        got, error, seconds = fetched[url]
-        slowest = max(slowest, seconds)
-        if error:
-            errors.append(error)
-        else:
-            answered += 1
-            entries += got
+def _dated(entries: list, now: datetime) -> list[tuple[datetime, str, str, str]]:
+    """Usable entries as (when, title, link, summary). Undated, untitled and future ones are dropped."""
+    found = []
+    for entry in entries:
+        when, title, link = _published(entry), clean(entry.get("title", "")), entry.get("link", "")
+        if when and title and link and when <= now + timedelta(days=1):
+            found.append((when, title, link, clean(entry.get("summary", ""))))
+    return found
 
+
+def _new_posts(source: dict, dated: list, now: datetime, window: int, rules: dict, seen: set) -> list[tuple]:
+    """Posts inside the window that no earlier source had, as (when, post)."""
     # whole calendar days: many feeds give only a date, stamped at midnight
     keep_days = rules["people_window_days"] if source["group"] == "people" else window
-    today = now.astimezone(IST).date()
-    posts, latest, complete = [], None, 0
-    for entry in entries:
-        when, link, title = _published(entry), entry.get("link", ""), clean(entry.get("title", ""))
-        if not (when and link and title) or when > now + timedelta(days=1):
-            continue
-        complete += 1
-        latest = max(latest or when, when)
+    today, posts = now.astimezone(IST).date(), []
+    for when, title, link, summary in dated:
         key, day = norm_url(link), when.astimezone(IST).date()
-        if (today - day).days > keep_days or key in seen or key == norm_url(source["site"]):
+        age = (today - day).days
+        if age > keep_days or key in seen or key == norm_url(source["site"]):
             continue
         seen.add(key)
-        posts.append((when, {
-            "source_id": source["id"], "source": source["name"], "group": source["group"],
-            "title": title, "url": link.replace("http://", "https://", 1),
+        post = {
+            "source_id": source["id"],
+            "source": source["name"],
+            "group": source["group"],
+            "title": title,
+            "url": link.replace("http://", "https://", 1),
             "date": day.isoformat(),
-            "summary": clean(entry.get("summary", "")),
-            "fresh": (today - day).days <= window,
-        }))  # fmt: skip
+            "summary": summary,
+            "fresh": age <= window,
+        }
+        posts.append((when, post))
+    return posts
 
-    age = (now - latest).days if latest else None
-    if not answered:
-        status, detail = "failed", "; ".join(sorted(set(errors)))
-    elif age is None or age > source["stale_days"]:
-        status, detail = "quiet", "no dated posts" if age is None else f"no posts in {age} days"
-    elif answered < len(source["feeds"]):
-        status, detail = "partial", f"{answered} of {len(source['feeds'])} mirrors answered"
-    else:
-        status, detail = "ok", ""
+
+def _status(source: dict, errors: list[str], age: int | None) -> tuple[str, str]:
+    """(health state, detail). `age` is days since the newest post."""
+    total = len(source["feeds"])
+    if len(errors) == total:
+        return "failed", "; ".join(sorted(set(errors)))
+    if age is None:
+        return "quiet", "no dated posts"
+    if age > source["stale_days"]:
+        return "quiet", f"no posts in {age} days"
+    if errors:
+        return "partial", f"{total - len(errors)} of {total} mirrors answered"
+    return "ok", ""
+
+
+def _read_source(source: dict, fetched: dict, now: datetime, window: int, rules: dict, seen: set):
+    """One source -> (new posts, health record)."""
+    answers = [fetched[url] for url in source["feeds"]]
+    entries = [entry for got, error, _ in answers if not error for entry in got]
+    errors = [error for _, error, _ in answers if error]
+    dated = _dated(entries, now)
+    posts = _new_posts(source, dated, now, window, rules, seen)
+    latest = max((when for when, *_ in dated), default=None)
+    status, detail = _status(source, errors, (now - latest).days if latest else None)
     health = {
-        "id": source["id"], "status": status, "detail": detail,
-        "mirrors_ok": answered, "mirrors_total": len(source["feeds"]),
+        "id": source["id"],
+        "status": status,
+        "detail": detail,
+        "mirrors_ok": len(answers) - len(errors),
+        "mirrors_total": len(answers),
         "latest": latest.astimezone(IST).date().isoformat() if latest else None,
         "new": sum(post["fresh"] for _, post in posts),
-        "entries": len(entries), "complete_pct": round(100 * complete / len(entries)) if entries else 0,
-        "seconds": round(slowest, 1),
-    }  # fmt: skip
+        "entries": len(entries),
+        "complete_pct": round(100 * len(dated) / len(entries)) if entries else 0,
+        "seconds": round(max(seconds for *_, seconds in answers), 1),
+    }
     posts.sort(key=lambda pair: pair[0], reverse=True)
     return posts[: rules["per_source"]], health
 

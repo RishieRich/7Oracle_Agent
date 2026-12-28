@@ -27,12 +27,12 @@ flowchart TD
 | Step | Kind | Model role | Reads | Writes | Checked by |
 | --- | --- | --- | --- | --- | --- |
 | collect | code | | sources.json | candidates, health | unit tests |
-| rank | agent | fast | one line per post, reader | up to 5 must IDs with a reason, radar IDs, learn IDs | schema, `sanitize` |
+| rank | agent | fast | one line per post, reader | up to 5 must IDs, radar IDs, learn IDs | schema, `sanitize` |
 | load | code | | one post | page text, or a "thin" note | |
 | write | agent | writer | one post's text, reader | blurb, why | check |
 | check | code + agent | checker | the same text, reader, blurb, why | problems | numbers in code, sentences by model |
 | finish | code | | draft, problems | final entry or honest fallback | gate |
-| edit | agent | writer | the finished entries | summary, one action, one thought | schema, gate |
+| edit | agent | writer | the finished entries | summary, one action, one thought | proof, gate |
 | proof | code + agent | checker | the finished entries, reader, the editor's text | problems, or a plain fallback | numbers in code, sentences by model |
 | gate | code | | everything | draft, failures | E1 |
 | publish | code | | draft | page, data, run log, memory | tests |
@@ -113,10 +113,10 @@ LangSmith through its own environment variables. The page's run log shows tokens
 
 | | Milestone | State |
 | --- | --- | --- |
-| M1 | scaffold, collect, page, offline run | done |
-| M2 | rank, write, edit with structured output and traces | built; needs a real run with keys |
-| M3 | check, retry loop, gates | done offline |
-| M4 | memory, checkpoints, no repeats | done |
-| M5 | E2 and E3 | runner done; needs labels |
-| M6 | workflows, Pages, docs | written; needs secrets and Pages enabled |
-| M7 | search lane (`scout` agent) | dropped, see DECISIONS.md |
+| 1 | scaffold, collect, page, offline run | done |
+| 2 | rank, write, edit with structured output and traces | built; needs a real run with keys |
+| 3 | check, retry loop, gates | done offline |
+| 4 | memory, checkpoints, no repeats | done |
+| 5 | E2 and E3 | runner done; needs labels |
+| 6 | workflows, Pages, docs | written; needs secrets and Pages enabled |
+| 7 | search lane (`scout` agent) | dropped, see DECISIONS.md |

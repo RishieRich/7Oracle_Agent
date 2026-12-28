@@ -9,7 +9,7 @@ works on the live web. **No real model call has been made yet.**
 
 | What | How | Result |
 | --- | --- | --- |
-| Unit and graph tests | `pytest` | 37 passed |
+| Unit and graph tests | `pytest` | passing |
 | Lint and format | `ruff check`, `ruff format --check` | clean |
 | Gate | `python -m evals.run_evals e1` | 12/12 |
 | Live feeds (13 Dec) | collect step on all 33 sources | 30 healthy, 3 quiet, 0 failed |
@@ -36,6 +36,7 @@ works on the live web. **No real model call has been made yet.**
 
 ## Next
 
-1. Add the two API keys to `.env`, run `doctor`, then `run`, and read the trace.
-2. Replace the synthetic E2 cases with real posts.
-3. Label five days of your own top five for E3.
+1. Add the two API keys to `.env`, run `doctor`, then `run`.
+2. Read the trace of each step, note what went wrong and where, and fix the most common fault first.
+3. Replace the synthetic E2 cases with real posts.
+4. Label five days of your own top five for E3.

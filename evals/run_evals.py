@@ -42,7 +42,7 @@ def e2(context: Context) -> bool:
 
 
 def precision_at_5(picks: dict, url_of: dict, wanted: list[str]) -> float:
-    return len({url_of[pick["id"]] for pick in picks["must"]} & set(wanted)) / 5
+    return len({url_of[i] for i in picks["must_ids"]} & set(wanted)) / 5
 
 
 def e3(context: Context) -> bool:

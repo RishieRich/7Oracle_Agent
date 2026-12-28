@@ -33,7 +33,8 @@
 
 21. **The checker reads all text written for the page**, not just blurbs. Facts are held to the source; advice may hold
     opinions but no new claims about the post.
-22. **When an item fails, "why" becomes a fixed line.** It used to show the ranker's reason, which no model had checked.
+22. **When an item fails, "why" becomes a fixed line.** It used to show the ranker's reason, which no model had checked,
+    so the ranker no longer writes one.
 23. **Hugging Face, NVIDIA and Ollama share one OpenAI-compatible client**, instead of a package for each.
 24. **A role can have a backup model.** Free tiers run out, and a spare is better than a missed morning.
 25. **Ollama means local Ollama.** Its cloud docs say structured output is not supported there.
@@ -41,3 +42,4 @@
     tested, which loose settings cannot. An environment variable works the same for runs, evals and GitHub.
 27. **Specs are linked to tests by ID**, with a pytest marker and one small test, instead of a spec framework.
 28. **`doctor` asks for structured output**, because a model can answer "OK" and still fail every real call.
+29. **Lint limits how complex a function can be**, so code that does two jobs fails the build.
