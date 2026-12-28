@@ -215,6 +215,7 @@ footer strong{color:var(--ink)}
     <div class="topbar">
       <div class="brand sans">Frontier AI brief</div>
       <a class="refresh" id="refresh" target="_blank" rel="noopener" hidden>Run a refresh</a>
+      <a class="refresh" id="latest" href="index.html" hidden>← Latest edition</a>
     </div>
     <h1 id="date">Today<span>Frontier AI brief</span></h1>
     <p class="thought" id="thought"></p>
@@ -243,6 +244,7 @@ footer strong{color:var(--ink)}
     <button role="tab" id="tab-today" aria-controls="view-today" data-view="today">Today</button>
     <button role="tab" id="tab-sources" aria-controls="view-sources" data-view="sources">Sources &amp; health<span class="count" id="tabcount"></span></button>
     <button role="tab" id="tab-runs" aria-controls="view-runs" data-view="runs">Run log</button>
+    <button role="tab" id="tab-past" aria-controls="view-past" data-view="past">Past editions</button>
   </nav>
 
   <div class="view" id="view-today" role="tabpanel" aria-labelledby="tab-today">
@@ -297,6 +299,11 @@ footer strong{color:var(--ink)}
     <h2>Run log<small>Each run records source health, what was published, and what it cost in tokens.</small></h2>
     <div class="chart" id="chart" aria-label="Feed success rate per run"></div>
     <ul class="runs" id="runs"></ul>
+  </div>
+
+  <div class="view" id="view-past" role="tabpanel" aria-labelledby="tab-past" hidden>
+    <h2>Past editions<small>Each one stays as it was published.</small></h2>
+    <ul class="runs" id="past"></ul>
   </div>
 
   <footer id="footer"></footer>
@@ -566,8 +573,18 @@ footer strong{color:var(--ink)}
     li.appendChild(a); li.appendChild(el("div", "score", (r.feeds_total ? Math.round(100 * r.feeds_ok / r.feeds_total) : 0) + "%")); rl.appendChild(li);
   });
 
-  // ---------- Tabs (hash routing: #today, #sources, #runs) ----------
-  var views = ["today", "sources", "runs"], animated = {};
+  // ---------- Past editions ----------
+  var past = document.getElementById("past"), editions = Array.isArray(data.editions) ? data.editions : [];
+  editions.forEach(function (e) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(e.date)) return;
+    var li = el("li"), box = el("div"), a = el("a", "when", e.title); a.href = e.date + ".html";
+    box.appendChild(a); box.appendChild(el("div", "what", e.count + (e.count === 1 ? " must-read" : " must-reads")));
+    li.appendChild(box); li.appendChild(el("div", "score", nice(e.date))); past.appendChild(li);
+  });
+  if (!editions.length) past.appendChild(el("li", "sdetail", "This is the first edition. Earlier ones will be listed here."));
+
+  // ---------- Tabs (hash routing: #today, #sources, #runs, #past) ----------
+  var views = ["today", "sources", "runs", "past"], animated = {};
   function show(name) {
     if (views.indexOf(name) < 0) name = "today";
     views.forEach(function (v) {
@@ -585,14 +602,21 @@ footer strong{color:var(--ink)}
   Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) {
     b.addEventListener("click", function () { var v = b.getAttribute("data-view"); if (location.hash !== "#" + v) location.hash = v; else show(v); });
   });
-  window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
-  show(location.hash.slice(1));
+  if (data.archived) {  // a past page shows its own edition only
+    document.querySelector(".tabs").hidden = true;
+    document.getElementById("healthpill").hidden = true;
+    document.getElementById("latest").hidden = false;
+    show("today");
+  } else {
+    window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
+    show(location.hash.slice(1));
+  }
 
   // Footer, refresh link and add-source
   var repo = typeof cfg.repo_url === "string" && cfg.repo_url.indexOf("https://github.com/") === 0 ? cfg.repo_url : "";
   var foot = document.getElementById("footer");
   foot.appendChild(document.createTextNode(srcs.length + " sources are tracked. Read marks and your streak stay in this browser."));
-  if (repo) { var btn = document.getElementById("refresh"); btn.href = repo + "/actions/workflows/daily.yml"; btn.hidden = false; }
+  if (repo && !data.archived) { var btn = document.getElementById("refresh"); btn.href = repo + "/actions/workflows/daily.yml"; btn.hidden = false; }
   var addNote = document.getElementById("addnote");
   document.getElementById("addbtn").addEventListener("click", function () {
     var name = document.getElementById("addname").value.trim(), url = document.getElementById("addurl").value.trim();

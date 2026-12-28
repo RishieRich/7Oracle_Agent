@@ -35,7 +35,7 @@ flowchart TD
 | edit | agent | writer | the finished entries | summary, one action, one thought | proof, gate |
 | proof | code + agent | checker | the finished entries, reader, the editor's text | problems, or a plain fallback | numbers in code, sentences by model |
 | gate | code | | everything | draft, failures | E1 |
-| publish | code | | draft | page, data, run log, memory | tests |
+| publish | code | | draft | page, [past edition](004-archive.md), data, run log, memory | tests |
 
 ## Acceptance criteria
 

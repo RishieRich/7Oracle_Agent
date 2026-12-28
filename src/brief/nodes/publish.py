@@ -30,11 +30,29 @@ def render(template: str, sources: list, data: dict, repo_url: str = "") -> str:
     return page.replace("__BRIEF_DATA__", embed(data))
 
 
-def write_page(settings: Settings, data: dict) -> None:
+def write_page(settings: Settings, name: str, data: dict) -> None:
     repo = os.getenv("GITHUB_REPOSITORY")  # set by GitHub Actions
     template = (ROOT / "web" / "template.html").read_text(encoding="utf-8")
     page = render(template, settings.sources, data, f"https://github.com/{repo}" if repo else "")
-    write_text(settings.docs_dir / "index.html", page)
+    write_text(settings.docs_dir / name, page)
+
+
+def saved_editions(settings: Settings) -> list[dict]:
+    """Every published edition, newest first."""
+    paths = sorted(settings.data_dir.glob("????-??-??.json"), reverse=True)
+    return [json.loads(path.read_text(encoding="utf-8")) for path in paths]
+
+
+def write_latest(settings: Settings, runs: list[dict]) -> None:
+    """The front page: the newest edition, the run log, and a list of the editions before it."""
+    latest, *earlier = saved_editions(settings)
+    latest.pop("candidates")
+    editions = [
+        {"date": edition["date"], "title": edition["must"][0]["title"], "count": len(edition["must"])}
+        for edition in earlier
+        if (settings.docs_dir / f"{edition['date']}.html").exists()
+    ]
+    write_page(settings, "index.html", latest | {"runs": runs, "editions": editions})
 
 
 def record_run(context: Context, state: RunState, status: str) -> list[dict]:
@@ -66,7 +84,8 @@ def publish(state: RunState, runtime: Runtime[Context]):
     settings, draft = runtime.context.settings, state["draft"]
     runs = record_run(runtime.context, state, "published")
     write_json(settings.data_dir / f"{draft['date']}.json", draft | {"candidates": state["candidates"]})
-    write_page(settings, draft | {"runs": runs})
+    write_page(settings, f"{draft['date']}.html", draft | {"archived": True})
+    write_latest(settings, runs)
     titles = {
         norm_url(post["url"]): item["title"] for item in draft["must"] for post in [item, *item["also"]]
     }
@@ -77,8 +96,5 @@ def keep_previous(state: RunState, runtime: Runtime[Context]):
     settings = runtime.context.settings
     runs = record_run(runtime.context, state, "kept previous")
     write_json(settings.state_dir / "rejected.json", state["draft"])  # to debug what failed
-    editions = sorted(settings.data_dir.glob("????-??-??.json"))
-    if editions:
-        previous = json.loads(editions[-1].read_text(encoding="utf-8"))
-        previous.pop("candidates", None)
-        write_page(settings, previous | {"runs": runs})
+    if saved_editions(settings):
+        write_latest(settings, runs)
