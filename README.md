@@ -133,6 +133,8 @@ models answer, and `uv run python -m evals.run_evals e2` shows whether the check
 2. Settings, Pages: set **Source** to **GitHub Actions**.
 3. Actions tab: run **daily** once. After that it is scheduled for 06:00 IST.
 
+Every edition keeps its own page, such as `2026-12-28.html`, listed under **Past editions**.
+
 ## Status
 
 Tests, gate evals and the offline run pass. Real models have not been run yet, so writing and ranking
