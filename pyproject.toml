@@ -7,7 +7,6 @@ dependencies = [
     "feedparser>=6.0.14",
     "httpx>=0.29.0",
     "langchain>=1.6.0",
-    "langchain-google-genai>=4.6.0",
     "langchain-groq>=1.2.1",
     "langchain-openai>=1.8.11",
     "langfuse>=5.3.0",

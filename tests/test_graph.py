@@ -2,6 +2,7 @@
 
 import json
 from datetime import date, timedelta
+from types import SimpleNamespace
 
 import pytest
 
@@ -9,6 +10,8 @@ from brief.agents.check import agent as check
 from brief.agents.edit import agent as edit
 from brief.agents.write import agent as write
 from brief.memory import recent_picks, remember
+from brief.nodes.item import load
+from brief.state import Context
 
 
 def links(state):
@@ -123,3 +126,29 @@ def test_a_stopped_run_resumes_without_rewriting(offline, monkeypatch):
 
     monkeypatch.setattr(write, "ask", out_of_quota)  # the writers must not run again
     assert run("one", resume=True)["failures"] == []
+
+
+@pytest.mark.spec("B12")
+def test_the_checker_accepts_the_date_and_source_the_writer_was_given(offline, monkeypatch):
+    seen = {}
+
+    def spy(name, change):
+        def ask(context, role, schema, system, user, stub):
+            seen.setdefault(name, user)
+            return change(stub())
+
+        return ask
+
+    day = "5 December 2026"
+    monkeypatch.setattr(
+        write, "ask", spy("write", lambda d: d.model_copy(update={"blurb": f"Out on {day}."}))
+    )
+    monkeypatch.setattr(check, "ask", spy("check", lambda verdict: verdict))
+    post = {"title": "T", "summary": "", "source": "Sample Lab", "date": "2026-12-05", "url": "x"}
+    context = Context(offline[0], offline=True, fetch_page=lambda url, limit: None)
+    runtime = SimpleNamespace(context=context)
+    state = {"candidate": post, "lessons": []}
+    state |= load(state, runtime)
+    state |= write.node(state, runtime)
+    assert check.node(state, runtime)["feedback"] == []
+    assert all(f"Sample Lab, {day}" in seen[name] for name in ("write", "check"))

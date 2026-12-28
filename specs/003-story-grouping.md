@@ -59,6 +59,7 @@ flowchart LR
 | S5 | The ranker is shown the titles covered in the last 7 days |
 | S6 | The gate rejects an "also covered by" link that no feed supplied |
 | S7 | The writer and the checker see only the main post |
+| S8 | A pick is not lost when the model puts the fence mark in front of its ID |
 
 ## Eval
 
@@ -66,7 +67,7 @@ Tests prove the code. Whether the model groups well needs an eval with a real mo
 
 **E5 grouping**: 12 small sets of made-up posts. Six hold one event told twice. Six hold near misses, such as
 a release and a later incident, or two versions of one product.
-Target: at least 5 of 6 grouped, and no near miss merged.
+Target: at least 5 in 6 grouped, and no near miss merged.
 
 ## Not included
 

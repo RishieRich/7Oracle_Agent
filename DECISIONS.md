@@ -35,7 +35,7 @@
     opinions but no new claims about the post.
 22. **When an item fails, "why" becomes a fixed line.** It used to show the ranker's reason, which no model had checked,
     so the ranker no longer writes one.
-23. **Hugging Face, NVIDIA and Ollama share one OpenAI-compatible client**, instead of a package for each.
+23. **Gemini, Cloudflare, NVIDIA and Ollama share one OpenAI-compatible client**, instead of a package for each.
 24. **A role can have a backup model.** Free tiers run out, and a spare is better than a missed morning.
 25. **Ollama means local Ollama.** Its cloud docs say structured output is not supported there.
 26. **Models are grouped in suites, one file each**, picked by `BRIEF_MODELS`. Whole suites can be compared and
@@ -62,3 +62,11 @@
 40. **Outside text sits in a fence with a random mark.** A page could copy the checker's own headings before.
 41. **The E4 judge gives no score until it agrees with labelled lines.** An untested judge only looks like evidence.
 42. **The checker's model is also the E4 judge.** It is already from another family than the writer, and needs no new key.
+43. **A busy model is left quickly, and only the last one in line gets patience.** On the first real run the writer model was
+    overloaded, and six patient retries kept the run waiting for minutes with a working backup ready.
+44. **The checker and the writer read exactly the same text.** The writer also saw the post's date and source, so
+    the checker rejected true dates.
+45. **The ranker is a Gemini Flash-Lite model.** It is fast and does not use up Groq's limit of 100 requests a day. On grouping
+    it is no better than gpt-oss-20b, which is now its backup.
+46. **Lessons go in an agent's instructions, not in its message.** A page forged a "lessons" heading and the writer believed it.
+47. **Cloudflare replaces Hugging Face as the checker's backup,** because Hugging Face no longer has a free allowance that is of use.

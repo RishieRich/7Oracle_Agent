@@ -83,9 +83,9 @@ def e5(context: Context) -> bool:
         if merged != case["same"]:
             print(f"  wrong on {case['kind']}: {' / '.join(post['title'] for post in case['posts'])}")
     same, near = sum(grouped[True]), sum(grouped[False])
-    print(f"E5 grouping: {same}/{len(grouped[True])} same events grouped (target 5), "
+    print(f"E5 grouping: {same}/{len(grouped[True])} same events grouped (target 5 in 6), "
           f"{near}/{len(grouped[False])} near misses merged (target 0)")  # fmt: skip
-    return same >= 5 and near == 0
+    return same >= len(grouped[True]) * 5 / 6 and near == 0
 
 
 EVALS = {

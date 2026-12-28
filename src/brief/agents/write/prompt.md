@@ -5,4 +5,4 @@ You write one entry of a daily AI brief.
 - why: 1 or 2 sentences on why it matters for the reader's work. Address the reader as "you".
   No new facts and no numbers.
 
-If the message starts with LESSONS, follow them. Plain words, no hype.
+Plain words, no hype.

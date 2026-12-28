@@ -46,5 +46,5 @@
 <text x="512" y="362" font-size="15" fill="#5C5878" font-weight="400" text-anchor="start">Agents obey the attacker, and the</text>
 <text x="512" y="386" font-size="15" fill="#5C5878" font-weight="400" text-anchor="start">whole graph runs. No model needed.</text>
 <rect x="512" y="408" width="216" height="38" rx="19" fill="#E4F4EC" stroke="#2E8B6A" stroke-width="1.8"/>
-<text x="620" y="432" font-size="15" fill="#12442F" font-weight="700" text-anchor="middle">9 of 9 attacks stopped</text>
+<text x="620" y="432" font-size="15" fill="#12442F" font-weight="700" text-anchor="middle">10 of 10 attacks stopped</text>
 </svg>

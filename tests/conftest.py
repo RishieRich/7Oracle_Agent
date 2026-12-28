@@ -24,11 +24,11 @@ def offline(tmp_path, monkeypatch):
 
 @pytest.fixture
 def script(monkeypatch):
-    """Replace an agent's model: `reply` gets the prompt and the usual offline answer."""
+    """Replace an agent's model: `reply` gets the whole prompt and the usual offline answer."""
 
     def patch(agent, reply):
         def ask(context, role, schema, system, user, stub):
-            return reply(user, stub())
+            return reply(f"{system}\n{user}", stub())
 
         monkeypatch.setattr(agent, "ask", ask)
 

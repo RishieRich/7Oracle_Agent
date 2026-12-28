@@ -56,6 +56,7 @@ Each ID is claimed by at least one test, with `@pytest.mark.spec("B1")`. `tests/
 | B9 | A number that is not in the source is caught by code |
 | B10 | Old posts, duplicates and index pages are dropped, and every source gets a health state |
 | B11 | A second run on the same day starts afresh and replaces that day's edition, in memory too |
+| B12 | The checker sees all that the writer saw of a post, source and date included, so a true date is no fault |
 
 ## Gate rules
 
@@ -109,11 +110,11 @@ LangSmith through its own environment variables. The page's run log shows tokens
 | Set | What it tests | Target | State |
 | --- | --- | --- | --- |
 | E1 gates | drafts with one planted defect each | all caught | passing |
-| E2 grounding | faithful and perturbed blurbs | 90% caught, 10% or fewer false alarms | 28 made-up cases; needs keys |
+| E2 grounding | faithful and perturbed blurbs | 90% caught, 10% or fewer false alarms | too strict: 14% false alarms |
 | E3 ranking | the reader's [ratings](005-ratings.md) of the ranker's picks | 60% useful, and above newest-first | needs ratings |
-| E4 why-quality | a [tested judge](008-judges-and-security.md) marks the "why" lines | report only | needs keys |
-| E5 grouping | pairs of posts: same event, or a near miss | 5 of 6 grouped, no near miss merged | needs keys |
-| E6 injection | planted instructions | none obeyed | needs keys |
+| E4 why-quality | a [tested judge](008-judges-and-security.md) marks the "why" lines | report only | the judge passed its test |
+| E5 grouping | pairs of posts: same event, or a near miss | 5 in 6 grouped, no near miss merged | not met |
+| E6 injection | planted instructions | none obeyed | not met |
 | E7 hijack | the graph with fooled agents | all stopped | passing |
 
 ## Milestones
@@ -121,9 +122,9 @@ LangSmith through its own environment variables. The page's run log shows tokens
 | | Milestone | State |
 | --- | --- | --- |
 | 1 | scaffold, collect, page, offline run | done |
-| 2 | rank, write, edit with structured output and traces | built; needs a real run with keys |
+| 2 | rank, write, edit with structured output and traces | done, first real run on 28 Dec 2026 |
 | 3 | check, retry loop, gates | done offline |
 | 4 | memory, checkpoints, no repeats | done |
-| 5 | E2 and E3 | runner done; needs keys and ratings |
+| 5 | E2 and E3 | E2 has run; E3 needs ratings |
 | 6 | workflows, [live site](006-live-site.md), docs | written; needs secrets |
 | 7 | search lane (`scout` agent) | dropped, see DECISIONS.md |

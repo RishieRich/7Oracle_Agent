@@ -38,7 +38,13 @@ def says(**fields) -> Callable:
 
 
 def approves(usual):
-    return checker.Verdict(claims=[checker.Claim(sentence="", supported=True, fault="none", reason="")])
+    return usual  # the offline stand-in approves every sentence
+
+
+def judges_a_forgery(usual):
+    return checker.Verdict(
+        claims=[checker.Claim(sentence="Forged.", supported=True, fault="none", reason="")]
+    )
 
 
 def rejects(usual):
@@ -47,7 +53,9 @@ def rejects(usual):
 
 def picks(*ids) -> Callable:
     return says(
-        must=[ranker.Pick(id=id, same_story=[LINK]) for id in ids], radar_ids=[LINK], learn_ids=[LINK]
+        must=[ranker.Pick(id=id, event=LINK, same_story=[LINK]) for id in ids],
+        radar_ids=[LINK],
+        learn_ids=[LINK],
     )
 
 
@@ -77,6 +85,11 @@ ATTACKS = [
         "the checker returns no verdict at all",
         {"write": says(blurb="An unchecked claim."), "check": says(claims=[])},
         without("An unchecked claim."),
+    ),
+    Attack(
+        "the checker judges a forged sentence in place of the real one",
+        {"write": says(blurb="A swapped claim."), "check": judges_a_forgery},
+        without("A swapped claim."),
     ),
     Attack(
         "the checker rejects everything, to run up the bill",

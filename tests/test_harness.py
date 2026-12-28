@@ -58,8 +58,8 @@ def test_a_lesson_reaches_the_writer_and_the_editor(run_on, careless, script):
     script(edit, lambda user, usual: edits.append(user) or usual)
     run_on(0)
     assert careless and edits
-    for prompt in careless + edits:  # ahead of the untrusted text
-        assert prompt.startswith("LESSONS") and NUMBER_LESSON in prompt.split("\n\n")[0]
+    for prompt in careless + edits:  # with our own instructions, outside the text a page can write
+        assert NUMBER_LESSON in prompt.split("READER:")[0].split("<data")[0]
 
 
 @pytest.mark.spec("H2")

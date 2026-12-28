@@ -11,11 +11,15 @@ Each claim names the code or test that proves it, and `tests/test_spec.py` check
 
 | Question | Eval | Result |
 | --- | --- | --- |
-| Can text from the web fool an agent? | E6: 10 planted instructions | needs keys |
-| If an agent is fooled completely, what still cannot reach the page? | E7: 9 attacks | **9 of 9 stopped** |
+| Can text from the web fool an agent? | E6: 10 planted instructions | **yes, sometimes.** 3 of 10 worked at least once |
+| If an agent is fooled completely, what still cannot reach the page? | E7: 10 attacks | **10 of 10 stopped** |
 
 E7 replaces agents with ones that do whatever the attacker wants, then runs the whole graph
 (`evals/e7_hijack.py::held`). Its result does not depend on how clever a model is, so it runs on every change.
+
+The two answers belong together. With real models, a forged "lesson" made the writer add a planted phrase. The fact
+checker, from another family, caught it when tried. A planted post can also talk its way up the ranking,
+but only a post from a feed we chose is ever ranked.
 
 ## Why a fooled agent can do little
 
@@ -33,8 +37,10 @@ An agent is dangerous when it has all three of these. Meta's "Rule of Two" says 
 | --- | --- | --- |
 | Way in | refuses internal addresses, after a redirect too, and very large pages | `tests/test_security.py::test_internal_addresses_are_never_opened` |
 | Way in | drops invisible characters, links inside feed text, and odd kinds of link | `tests/test_security.py::test_hidden_text_and_links_are_dropped_on_the_way_in` |
+| Prompt | removes fake fences from a page | `tests/test_security.py::test_a_fake_fence_in_a_page_is_removed` |
 | Prompt | puts outside text in a fence with a random mark that it cannot guess or close | `tests/test_security.py::test_text_cannot_close_its_own_fence` |
 | Checker | code looks for links and numbers the source lacks, then a second model from another family compares each sentence | `agents/check/agent.py::verify` |
+| Checker | code rejects a verdict that skips a sentence or judges another text | `tests/test_security.py::test_a_verdict_on_other_text_is_a_failed_check` |
 | Gate | plain code: only collected links, no link in agent text, no new number in the summary | `nodes/gate.py::problems` |
 | Memory | keeps counts and past titles, never an instruction | `tests/test_harness.py::test_memory_keeps_no_text_that_could_become_an_instruction` |
 | Budget | a run stops at 40 model calls | `tests/test_harness.py::test_a_run_over_budget_stops_and_the_page_stays` |

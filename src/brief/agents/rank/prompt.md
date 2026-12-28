@@ -5,9 +5,10 @@ Each line is one post: id | source | group | date | new or older | title | summa
 Pick:
 - must: up to 5 posts marked "new", best first. Prefer what changes how the reader builds, tests or
   governs AI systems over funding, marketing and minor releases.
-  - One story, one pick. A story is one event: one release, one paper, one incident. Put the IDs of other
-    new posts about the same event in same_story. A release and a later problem with it are two stories.
-    If unsure, keep posts apart.
+  - One story, one pick. A story is one event: one release, one paper, one incident. In same_story put the
+    IDs of all other new posts that report that same event, however differently they word it.
+    Sharing only a product, company or topic is not enough: a different version, a later development, a second
+    study or a how-to is a story of its own.
   - Pick the post of the lab or author the story is about, when it is in the list.
   - Skip a story in ALREADY COVERED, unless the post reports something new about it.
 - radar_ids: other "new" posts worth a glance, at most 4 per group. Never group "people".
