@@ -52,3 +52,7 @@
     publish leftovers.
 34. **Vercel serves the page; GitHub Actions runs the agents.** It replaces GitHub Pages. The upload uses Vercel's own
     command, because its free plan can refuse deployments triggered by a bot's commit.
+35. **Lessons are written by a person; memory only switches them on and off.** A model that writes its own rules can be
+    fed one by a web page.
+36. **Memory is two steps in the graph**, `recall` and `learn`, instead of calls hidden inside other steps.
+37. **A run has a budget of model calls.** Every loop is bounded already; this catches a mistake in the wiring.

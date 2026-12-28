@@ -7,7 +7,6 @@ from textwrap import shorten
 from langgraph.runtime import Runtime
 
 from brief.config import now
-from brief.memory import recent_picks
 from brief.state import Context, RunState, ranked_items
 from brief.tools.facts import is_iso_date, norm_url, unsupported_numbers
 
@@ -138,7 +137,7 @@ def node(state: RunState, runtime: Runtime[Context]):
         draft,
         known_urls={c["url"] for c in state["candidates"]},
         site_urls={norm_url(s["site"]) for s in settings.sources},
-        recent=recent_picks(settings.memory_db, now().date(), settings.pipeline["no_repeat_days"]),
+        recent=state["covered"],
     )
     return {"draft": draft, "failures": failures}
 

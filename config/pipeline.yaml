@@ -3,6 +3,11 @@ people_window_days: 14    # essays from people stay eligible for "level up" long
 per_source: 8             # newest posts kept per source
 no_repeat_days: 7         # a must-read is not recommended again within this many days
 max_rewrites: 2           # writer retries after a failed fact check
+max_model_calls: 40       # a run stops here. The loops allow 37 at most, not counting retries of one call
+
+# Learning: a kind of fault seen this often in this many days puts its lesson in the prompts
+lesson_after: 3
+lesson_days: 14
 
 # Context budgets, sized for Groq's free limit of 8K tokens a minute
 rank_candidates: 50

@@ -25,6 +25,7 @@ class Settings:
     suite: str  # which file in config/models/ the models came from
     models: dict
     pipeline: dict
+    lessons: dict  # kind of fault -> what to tell the writer
     out: Path  # data/, docs/ and state/ are written under this folder
 
     @property
@@ -47,6 +48,11 @@ class Settings:
     def reader_text(self) -> str:
         skip = ", ".join(self.reader.get("skip") or []) or "nothing"
         return f"{self.reader['role']}. Interests: {', '.join(self.reader['interests'])}. Skip: {skip}."
+
+    def lesson_text(self, faults: list[str]) -> str:
+        """The prompt section for the lessons in use, or nothing."""
+        lines = "\n".join(f"- {self.lessons[fault]}" for fault in faults)
+        return f"LESSONS FROM EARLIER EDITIONS:\n{lines}\n\n" if faults else ""
 
 
 def load_env(path: Path = ROOT / ".env") -> None:
@@ -75,5 +81,6 @@ def load_settings(out: Path = ROOT) -> Settings:
         suite=suite,
         models=_read(f"models/{suite}.yaml"),
         pipeline=_read("pipeline.yaml"),
+        lessons=_read("lessons.yaml"),
         out=out,
     )

@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Read [constitution.md](constitution.md), then the specs in [specs/](specs/).
+Read [constitution.md](constitution.md), then the specs in [specs/](specs/). [HARNESS.md](HARNESS.md) explains how the parts fit.
 
 ## How a change is made
 
@@ -31,9 +31,9 @@ uv run python -m evals.run_evals e1    # gates; e2, e3 and e5 need keys
 | --- | --- |
 | `src/brief/graph.py` | wiring only |
 | `src/brief/agents/<name>/` | `agent.py` (schema, offline stub, node) and `prompt.md` |
-| `src/brief/nodes/` | code-only steps: collect, item, gate, publish |
+| `src/brief/nodes/` | code-only steps: memory, collect, item, gate, publish |
 | `src/brief/tools/` | feeds, pages, facts. No model calls here |
-| `config/` | sources, reader, pipeline budgets, and `models/` with one file per suite |
+| `config/` | sources, reader, lessons, pipeline budgets, and `models/` with one file per suite |
 | `assets/` | the README screenshot |
 | `web/template.html` | the page; data is injected at publish time |
 

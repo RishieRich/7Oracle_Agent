@@ -24,6 +24,7 @@ def run_brief(settings: Settings, run_id: str, *, resume: bool = False, **contex
         "run_name": "frontier-brief",
         "metadata": {"run_id": run_id, "langfuse_session_id": run_id},
     }
+    context.setdefault("max_calls", settings.pipeline["max_model_calls"])
     try:
         with SqliteSaver.from_conn_string(str(settings.state_dir / "checkpoints.sqlite")) as saver:
             start = None if resume else {"run_id": run_id}

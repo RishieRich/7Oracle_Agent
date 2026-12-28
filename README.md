@@ -29,8 +29,9 @@ This runs the whole graph on sample posts with stand-in models. Open `build/offl
 
 ```mermaid
 flowchart TD
-  collect[collect] --> rank([rank])
+  recall[recall] --> collect[collect] --> rank([rank])
   rank -- "one per must-read" --> load
+  rank -. "nothing new" .-> edit
   subgraph review ["review, in parallel"]
     load[load] --> write([write]) --> check([check])
     check -. "failed, max 2" .-> write
@@ -39,13 +40,14 @@ flowchart TD
   finish --> edit([edit]) --> proof([proof])
   proof -. "failed, max 2" .-> edit
   proof --> gate{gate}
-  gate -- pass --> publish[publish]
-  gate -- fail --> keep["keep the last good page"]
+  gate -- pass --> publish[publish] --> learn[learn]
+  gate -- fail --> keep_previous["keep the last good page"] --> learn
+  learn -. "memory, next morning" .-> recall
 
   classDef agent fill:#ede7f6,stroke:#5e35b1,color:#1f1147
   classDef code fill:#fff3e0,stroke:#ef6c00,color:#3e2000
   class rank,write,check,edit,proof agent
-  class collect,load,finish,gate,publish,keep code
+  class recall,collect,load,finish,gate,publish,keep_previous,learn code
 ```
 
 Purple steps ask a model. Orange steps are plain code. **Code owns the facts, agents own the judgment.**
@@ -59,12 +61,17 @@ Purple steps ask a model. Orange steps are plain code. **Code owns the facts, ag
 
 ## The engineering ideas
 
+The models are rented. The **harness** around them is what this project builds: what each agent sees, who
+checks it, what it remembers and when it stops. [HARNESS.md](HARNESS.md) explains it, with a proof for each claim.
+
 | Idea | What it means here | Where |
 | --- | --- | --- |
-| Context engineering | each agent gets the smallest slice it needs, within a token budget | `agents/`, `config/pipeline.yaml` |
-| State | typed graph state, a private state per must-read, a checkpoint after every step | `state.py`, `runner.py` |
+| Harness | guides before an agent acts, checks after; code first, then a second model | [HARNESS.md](HARNESS.md) |
+| Loops | a failed draft goes back with the exact problem, twice at most; a run has a call budget | `graph.py`, `llm.py` |
+| Learning | a fault that keeps coming back puts a lesson in the writer's prompt, until it stops | `nodes/memory.py`, `config/lessons.yaml` |
+| Graph | tests check its shape: nothing is published without the gate, and every loop has a check | `graph.py`, `tests/test_harness.py` |
 | Memory | it remembers stories, not only links, so old news does not return from another site | `memory.py` |
-| Bounded loops | a failed draft goes back with the exact problem, twice at most | `graph.py` |
+| Context | each agent gets the smallest slice it needs, within a token budget | `agents/`, `config/pipeline.yaml` |
 | Guardrails | agents return IDs, never links; code checks every number; the gate fails closed | `nodes/gate.py` |
 | Observability | one trace per run, one span per step, in Langfuse or LangSmith | `tracing.py` |
 
@@ -132,7 +139,7 @@ Every edition keeps its own page, such as `/2026-12-28.html`, listed under **Pas
 | Who it is for | `config/reader.yaml` |
 | Sources | `uv run python -m brief add-source --id x --name "X" --group others --site https://... --feed https://...` |
 | Window, budgets, retries | `config/pipeline.yaml` |
-| How an agent writes | its `prompt.md` |
+| How an agent writes | its `prompt.md`, and `config/lessons.yaml` |
 | Models | set `BRIEF_MODELS` to a suite in `config/models/` |
 
 | Suite | Runs on | Cost |
@@ -148,5 +155,5 @@ Tests hold every suite to the same rules, such as "the checker is never from the
 Tests, the gate eval and the offline run pass. No real model has been called yet, so writing and ranking
 quality are not measured. [HANDOFF.md](HANDOFF.md) lists what is verified and what is not.
 
-**Read more:** [Problem statement](problem_statement.md) · [Constitution](constitution.md) · [Specs](specs/) ·
+**Read more:** [Harness](HARNESS.md) · [Problem statement](problem_statement.md) · [Constitution](constitution.md) · [Specs](specs/) ·
 [Decisions](DECISIONS.md) · [Handoff](HANDOFF.md)

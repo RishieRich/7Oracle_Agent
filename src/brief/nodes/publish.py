@@ -3,14 +3,12 @@
 import json
 import os
 import time
-from datetime import date
+from collections import Counter
 
 from langgraph.runtime import Runtime
 
 from brief.config import ROOT, Settings, now
-from brief.memory import remember
 from brief.state import Context, RunState
-from brief.tools.facts import norm_url
 
 
 def write_text(path, text: str) -> None:
@@ -73,6 +71,8 @@ def record_run(context: Context, state: RunState, status: str) -> list[dict]:
         "tokens": sum(model["total_tokens"] for model in used),
         "rewrites": sum(i["rewrites"] for i in items) + max(state.get("edit_attempts", 0) - 1, 0),
         "thin": sum(item["thin"] for item in items),
+        "faults": dict(Counter(state.get("faults", []))),
+        "lessons": state["lessons"],
         "failures": state.get("failures", []),
     }
     runs = [run, *runs][:14]
@@ -86,10 +86,6 @@ def publish(state: RunState, runtime: Runtime[Context]):
     write_json(settings.data_dir / f"{draft['date']}.json", draft | {"candidates": state["candidates"]})
     write_page(settings, f"{draft['date']}.html", draft | {"archived": True})
     write_latest(settings, runs)
-    titles = {
-        norm_url(post["url"]): item["title"] for item in draft["must"] for post in [item, *item["also"]]
-    }
-    remember(settings.memory_db, titles, date.fromisoformat(draft["date"]))
 
 
 def keep_previous(state: RunState, runtime: Runtime[Context]):
