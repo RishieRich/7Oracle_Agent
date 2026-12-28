@@ -36,6 +36,8 @@ select = ["E", "F", "I", "B", "UP"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+addopts = "--strict-markers"
+markers = ["spec(id): the acceptance criterion in specs/ that this test proves"]
 
 [dependency-groups]
 dev = [

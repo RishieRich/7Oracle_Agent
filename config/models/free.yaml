@@ -1,11 +1,12 @@
-# One model per role. Python never names a model; change it here.
+# The default suite: free tiers of Gemini and Groq. One model per role.
+# To try others, copy this file and set BRIEF_MODELS to the new name. Rules: specs/002-model-suites.md
 #
 # provider   google_genai, groq, huggingface, nvidia or ollama (local). Keys go in .env.
 # backup     optional. Takes over when the main model fails after its retries, if its key is set.
 # others     any other setting is passed to the model.
 #
 # The checker and its backup must come from a different model family than the writer and its backup.
-# The model must support structured output (a JSON schema). Run `python -m brief doctor` after a change.
+# The model must support structured output (a JSON schema). `python -m brief doctor` proves it.
 # Free-tier IDs checked against the Google and Groq docs on 13 Dec 2026.
 
 fast:     # ranker

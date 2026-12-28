@@ -37,6 +37,23 @@ flowchart TD
 | gate | code | | everything | draft, failures | E1 |
 | publish | code | | draft | page, data, run log, memory | tests |
 
+## Acceptance criteria
+
+Each ID is claimed by at least one test, with `@pytest.mark.spec("B1")`. `tests/test_spec.py` fails if one is not.
+
+| ID | Criterion |
+| --- | --- |
+| B1 | A run publishes a page of up to five must-reads and one action that points at one of them |
+| B2 | A must-read is not picked again on the next run |
+| B3 | A blurb that fails its check is rewritten twice at most, then replaced by the source's own words |
+| B4 | A "why" with an unsupported claim is never published |
+| B5 | Editor text that fails its check is rewritten twice at most, then replaced by plain wording |
+| B6 | A draft that breaks a gate rule keeps the previous page and is logged |
+| B7 | A stopped run resumes without repeating finished work |
+| B8 | The gate catches every planted defect and passes a clean draft |
+| B9 | A number that is not in the source is caught by code |
+| B10 | Old posts, duplicates and index pages are dropped, and every source gets a health state |
+
 ## Gate rules
 
 1. One to five must-reads, each with title, link, source, lab, date, blurb and why.
@@ -62,9 +79,7 @@ wording that code writes.
 
 ## Models
 
-Each role has one model in `config/models.yaml`, and may have a `backup` that takes over when the first
-one fails after its retries. A backup whose key is not set is ignored. No checker, backup included, may
-share a model family with any writer.
+See [spec 002](002-model-suites.md).
 
 ## Memory
 

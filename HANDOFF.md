@@ -9,19 +9,20 @@ works on the live web. **No real model call has been made yet.**
 
 | What | How | Result |
 | --- | --- | --- |
-| Unit and graph tests | `pytest` | 24 passed |
+| Unit and graph tests | `pytest` | 37 passed |
 | Lint and format | `ruff check`, `ruff format --check` | clean |
 | Gate | `python -m evals.run_evals e1` | 12/12 |
 | Live feeds (13 Dec) | collect step on all 33 sources | 30 healthy, 3 quiet, 0 failed |
 | Live pages (13 Dec) | page reader on 6 sites | all readable |
 | Model and tracing code | real Groq, Gemini, Langfuse and LangSmith clients against a local mock, with a forced rate limit | passed |
+| Specs | `tests/test_spec.py`: every criterion has a test, every constitution proof exists | passed |
 | Backup models (28 Dec) | OpenAI-compatible client against a local mock, with the main model failing | passed |
 | The page | generated page opened in Chrome | all three tabs render |
 
 ## Not verified
 
 - Model IDs were checked against the providers' docs, not against a real account. Run `doctor` first.
-- Hugging Face, NVIDIA and Ollama have not been called for real.
+- Hugging Face, NVIDIA and Ollama have not been called for real, so the `local` and `nvidia` suites are unproven.
 - The checker's rule for advice is new and untuned. Watch for false alarms in E2.
 - Writing quality, ranking quality and the prompts are untuned. E2 and E3 have not been run.
 - The daily and evals workflows have not run with keys, and Pages has not been enabled.

@@ -31,6 +31,7 @@ def page(settings):
     return (settings.docs_dir / "index.html").read_text(encoding="utf-8")
 
 
+@pytest.mark.spec("B1")
 def test_a_run_publishes_a_page(offline):
     settings, run = offline
     state = run("one")
@@ -44,11 +45,13 @@ def test_a_run_publishes_a_page(offline):
     assert health["sample-broken"] == "failed"
 
 
+@pytest.mark.spec("B2")
 def test_a_second_run_repeats_no_must_read(offline):
     _, run = offline
     assert not links(run("one")) & links(run("two"))
 
 
+@pytest.mark.spec("B3")
 def test_a_bad_blurb_is_rewritten_twice_then_replaced(offline, monkeypatch):
     prompts = []
 
@@ -65,6 +68,7 @@ def test_a_bad_blurb_is_rewritten_twice_then_replaced(offline, monkeypatch):
         assert "999" not in item["blurb"]
 
 
+@pytest.mark.spec("B4")
 def test_an_unsupported_why_is_never_published(offline, monkeypatch):
     def reject_advice(context, role, schema, system, user, stub):
         bad = check.Claim(sentence="It is certified.", supported=False, reason="not in SOURCE")
@@ -80,6 +84,7 @@ def test_an_unsupported_why_is_never_published(offline, monkeypatch):
     assert all("certified" not in item["why"] and not item["checked"] for item in state["draft"]["must"])
 
 
+@pytest.mark.spec("B5")
 def test_bad_editor_text_is_rewritten_twice_then_replaced(offline, monkeypatch):
     prompts = []
 
@@ -93,6 +98,7 @@ def test_bad_editor_text_is_rewritten_twice_then_replaced(offline, monkeypatch):
     assert state["failures"] == [] and "999" not in state["draft"]["action"]["text"]
 
 
+@pytest.mark.spec("B6")
 def test_a_failed_gate_keeps_the_previous_page(offline, monkeypatch):
     settings, run = offline
     first = run("one")
@@ -108,6 +114,7 @@ def test_a_failed_gate_keeps_the_previous_page(offline, monkeypatch):
     assert [r["status"] for r in runs] == ["kept previous", "published"]
 
 
+@pytest.mark.spec("B7")
 def test_a_stopped_run_resumes_without_rewriting(offline, monkeypatch):
     _, run = offline
 

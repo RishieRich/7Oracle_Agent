@@ -4,6 +4,8 @@ import os
 import time
 from datetime import UTC, datetime, timedelta
 
+import pytest
+
 from brief.config import load_env, load_settings
 from brief.tools.facts import is_iso_date, norm_url, unsupported_numbers
 from brief.tools.feeds import collect
@@ -17,6 +19,7 @@ def entry(path: str, hours_ago: int) -> dict:
     return {"title": path, "link": f"https://example.com/{path}", "published_parsed": stamp}
 
 
+@pytest.mark.spec("B9")
 def test_numbers_must_come_from_the_source():
     source = "Version 2.1 scores 71% on 1,000 tasks."
     assert unsupported_numbers("2.1 reached 71 percent on 1000 tasks", source) == []
@@ -34,6 +37,7 @@ def test_trim_keeps_the_opening_and_the_numbers():
     assert trim(text, 100) == "Opening line.\nCosts fell 12% this year."
 
 
+@pytest.mark.spec("B10")
 def test_collect_applies_window_dedupe_and_health():
     sources = [
         {"id": "lab", "name": "Lab", "group": "others", "site": "https://example.com/blog",

@@ -2,6 +2,7 @@
 
 import json
 import os
+import sys
 from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -21,6 +22,7 @@ def now() -> datetime:
 class Settings:
     sources: list[dict]
     reader: dict
+    suite: str  # which file in config/models/ the models came from
     models: dict
     pipeline: dict
     out: Path  # data/, docs/ and state/ are written under this folder
@@ -59,11 +61,19 @@ def _read(name: str):
     return json.loads(text) if name.endswith(".json") else yaml.safe_load(text)
 
 
+def suites() -> list[str]:
+    return sorted(path.stem for path in (ROOT / "config" / "models").glob("*.yaml"))
+
+
 def load_settings(out: Path = ROOT) -> Settings:
+    suite = os.getenv("BRIEF_MODELS") or "free"
+    if suite not in suites():
+        sys.exit(f"BRIEF_MODELS is '{suite}'. Choose one of: {', '.join(suites())}")
     return Settings(
         sources=_read("sources.json"),
         reader=_read("reader.yaml"),
-        models=_read("models.yaml"),
+        suite=suite,
+        models=_read(f"models/{suite}.yaml"),
         pipeline=_read("pipeline.yaml"),
         out=out,
     )

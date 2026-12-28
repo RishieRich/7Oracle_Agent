@@ -17,11 +17,13 @@ def no_keys(monkeypatch):
         monkeypatch.delenv(name, raising=False)
 
 
+@pytest.mark.spec("M5")
 def test_only_main_models_need_a_key():
     local = {"provider": "ollama", "model": "any"}
     assert llm.missing_keys({"a": MAIN | {"backup": BACKUP}, "b": local}) == ["GROQ_API_KEY"]
 
 
+@pytest.mark.spec("M5")
 def test_a_backup_without_a_key_is_ignored(monkeypatch):
     spec = MAIN | {"backup": BACKUP}
     assert llm.usable(spec) == [spec]
@@ -36,6 +38,7 @@ def test_compatible_providers_get_their_own_address(provider, monkeypatch):
     assert llm.chat({"provider": provider, "model": "any"}).openai_api_base == llm.OPENAI_COMPATIBLE[provider]
 
 
+@pytest.mark.spec("M6")
 def test_the_backup_answers_when_the_main_model_fails(monkeypatch):
     class Fake:
         def __init__(self, spec):

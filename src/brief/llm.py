@@ -36,12 +36,18 @@ def usable(spec: dict) -> list[dict]:
 
 def chat(spec: dict):
     provider = spec["provider"]
-    options = {k: v for k, v in spec.items() if k not in ("provider", "model", "backup")}
+    options = {"max_retries": 6, "timeout": 90}
+    options |= {k: v for k, v in spec.items() if k not in ("provider", "model", "backup")}
     if provider in OPENAI_COMPATIBLE:
         key = next(filter(None, map(os.getenv, KEYS.get(provider, ()))), "not-needed")
         options |= {"base_url": OPENAI_COMPATIBLE[provider], "api_key": key}
         provider = "openai"
-    return init_chat_model(spec["model"], model_provider=provider, max_retries=6, timeout=90, **options)
+    return init_chat_model(spec["model"], model_provider=provider, **options)
+
+
+def structured(spec: dict, schema):
+    """A model whose reply is parsed into `schema`."""
+    return chat(spec).with_structured_output(schema, method="json_schema")
 
 
 def ask(context, role: str, schema, system: str, user: str, stub):
@@ -51,7 +57,7 @@ def ask(context, role: str, schema, system: str, user: str, stub):
     if context.offline:
         return stub()
     model, *backups = [
-        chat(spec).with_structured_output(schema, method="json_schema").with_retry(stop_after_attempt=3)
+        structured(spec, schema).with_retry(stop_after_attempt=3)
         for spec in usable(context.settings.models[role])
     ]
     return model.with_fallbacks(backups).invoke(

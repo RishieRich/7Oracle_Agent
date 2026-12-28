@@ -1,0 +1,21 @@
+# Everything on your own machine through Ollama. No keys, nothing leaves it. Not for the GitHub run.
+#   ollama pull gemma4:e4b && ollama pull gpt-oss:20b
+# Start Ollama with OLLAMA_CONTEXT_LENGTH=16384, or it may cut off the ranker's long prompt.
+# Names checked against Ollama's library and docs on 28 Dec 2026. Not yet run.
+
+fast:
+  provider: ollama
+  model: gpt-oss:20b
+  temperature: 0.2
+  timeout: 600
+
+writer:
+  provider: ollama
+  model: gemma4:e4b
+  timeout: 600
+
+checker:
+  provider: ollama
+  model: gpt-oss:20b
+  temperature: 0
+  timeout: 600

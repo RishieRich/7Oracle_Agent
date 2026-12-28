@@ -82,6 +82,18 @@ flowchart LR
   run -- "after publishing" --> picks
 ```
 
+## How it is built
+
+**Spec, then a failing test, then code.** Each criterion in [specs/](specs/) has an ID, and a test claims it:
+
+```python
+@pytest.mark.spec("B6")  # "A draft that breaks a gate rule keeps the previous page and is logged"
+def test_a_failed_gate_keeps_the_previous_page(offline, monkeypatch):
+```
+
+The build fails if a criterion has no test, or if a rule in the [constitution](constitution.md) names a
+proof that does not exist.
+
 ## Real run
 
 1. Copy `.env.example` to `.env`. Add `GEMINI_API_KEY` and `GROQ_API_KEY`; both have free tiers.
@@ -96,21 +108,24 @@ To see traces, add the `LANGFUSE_*` or `LANGSMITH_*` values to `.env`.
 | To change | Edit |
 | --- | --- |
 | Who it is for | `config/reader.yaml` |
-| Models | `config/models.yaml` |
+| Models | `BRIEF_MODELS`, and the files in `config/models/` |
 | Window, budgets, retries | `config/pipeline.yaml` |
 | How an agent writes | its `prompt.md` |
 | Sources | `uv run python -m brief add-source --id x --name "X" --group others --site https://... --feed https://...` |
 
-**Trying another model** is a config change. Groq, Gemini, Hugging Face, NVIDIA and local Ollama are wired
-in, and each role can have a `backup`:
+### Model suites
 
-```yaml
-checker:
-  provider: ollama        # or groq, google_genai, huggingface, nvidia
-  model: <model name>     # must support structured output
-```
+A suite names one model per role. Set `BRIEF_MODELS` in `.env` to switch.
 
-Then run `doctor`, and `uv run python -m evals.run_evals e2` to see if the new checker is good enough.
+| Suite | Runs on | Cost |
+| --- | --- | --- |
+| `free` (default) | Gemini and Groq | free tiers |
+| `nvidia` | Nemotron on NVIDIA, checked by Groq | see your NVIDIA account |
+| `local` | Ollama on your own machine | none, and no keys |
+
+To add one, copy a file in `config/models/`. Hugging Face is wired in too. The tests hold every
+suite to the same rules, such as "the checker is never from the writer's family". Then `doctor` proves the
+models answer, and `uv run python -m evals.run_evals e2` shows whether the checker is good enough.
 
 ## Run it every morning
 
@@ -125,5 +140,5 @@ quality are not measured. [HANDOFF.md](HANDOFF.md) lists what is verified and wh
 
 ## Documents
 
-[Problem statement](problem_statement.md) · [Constitution](constitution.md) · [Spec](specs/001-daily-brief.md) ·
+[Problem statement](problem_statement.md) · [Constitution](constitution.md) · [Specs](specs/) ·
 [Decisions](DECISIONS.md) · [Handoff](HANDOFF.md)

@@ -68,6 +68,7 @@ def main() -> None:
     needs_models = "e2" in wanted or ("e3" in wanted and (ROOT / "evals" / "e3_labels.json").exists())
     if needs_models and (missing := missing_keys(context.settings.models)):
         sys.exit(f"Missing {', '.join(missing)}. Only e1 runs without keys.")
+    print(f"models: {context.settings.suite}")
     passed = [{"e1": e1, "e2": e2, "e3": e3}[name](context) for name in wanted]
     sys.exit(0 if all(passed) else 1)
 

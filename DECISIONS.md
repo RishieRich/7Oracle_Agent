@@ -37,3 +37,7 @@
 23. **Hugging Face, NVIDIA and Ollama share one OpenAI-compatible client**, instead of a package for each.
 24. **A role can have a backup model.** Free tiers run out, and a spare is better than a missed morning.
 25. **Ollama means local Ollama.** Its cloud docs say structured output is not supported there.
+26. **Models are grouped in suites, one file each**, picked by `BRIEF_MODELS`. Whole suites can be compared and
+    tested, which loose settings cannot. An environment variable works the same for runs, evals and GitHub.
+27. **Specs are linked to tests by ID**, with a pytest marker and one small test, instead of a spec framework.
+28. **`doctor` asks for structured output**, because a model can answer "OK" and still fail every real call.

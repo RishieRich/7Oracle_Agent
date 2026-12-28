@@ -46,6 +46,7 @@ def record_run(context: Context, state: RunState, status: str) -> list[dict]:
     run = {
         "at": now().strftime("%d %b %Y, %H:%M IST"),
         "status": status,
+        "models": context.settings.suite,
         "feeds_ok": sum(h["status"] != "failed" for h in health),
         "feeds_total": len(health),
         "feeds_fresh": sum(h["status"] in ("ok", "partial") for h in health),
