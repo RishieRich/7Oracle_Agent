@@ -94,6 +94,7 @@ ol.five>li.is-read::before{color:var(--done)}
 .why{margin:0 0 .75rem;padding:.15rem 0 .15rem .9rem;border-left:3px solid var(--sun)}
 .why b{font:650 .95rem/1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--sun-ink)}
 .checked{font-size:.8rem;color:var(--done);margin:0 0 .5rem}
+.also{font-size:.88rem;color:var(--muted);margin:0 0 .7rem}
 .thin{font-size:.84rem;color:var(--muted);font-style:italic;margin:0 0 .5rem}
 .readbtn{appearance:none;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer;
   font:600 .86rem/1 "Bricolage Grotesque",system-ui,sans-serif;padding:.5rem .85rem;border-radius:999px;display:inline-flex;align-items:center;gap:.45rem;transition:all .25s}
@@ -375,6 +376,11 @@ footer strong{color:var(--ink)}
     if (it.blurb) body.appendChild(el("p", "blurb", it.blurb));
     if (it.checked) body.appendChild(el("p", "checked", "✓ Checked by a second model"));
     if (it.why) { var w = el("p", "why"); w.appendChild(el("b", null, "Why it matters to you. ")); w.appendChild(document.createTextNode(it.why)); body.appendChild(w); }
+    if (it.also && it.also.length) {
+      var also = el("p", "also", "Also covered by: ");
+      it.also.forEach(function (post, n) { if (n) also.appendChild(document.createTextNode(", ")); var a = link(post.url, post.source); a.title = post.title; also.appendChild(a); });
+      body.appendChild(also);
+    }
     var btn = el("button", "readbtn"); btn.type = "button"; btn.innerHTML = CHECK; var lbl = el("span", null, ""); btn.appendChild(lbl);
     function paint() { var on = read.indexOf(i) > -1; btn.setAttribute("aria-pressed", on ? "true" : "false"); lbl.textContent = on ? "Read" : "Mark as read"; li.classList.toggle("is-read", on); }
     btn.addEventListener("click", function () {

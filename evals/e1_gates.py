@@ -1,4 +1,4 @@
-"""E1: twelve drafts with one planted defect each. The gate must catch each one, for the right reason."""
+"""E1: drafts with one planted defect each. The gate must catch each one, for the right reason."""
 
 from copy import deepcopy
 
@@ -34,6 +34,7 @@ RECENT = {norm_url(url(9))}
 DEFECTS = [
     ("index page link", "index page", lambda d: d["radar"][0]["items"][0].update(url=SITE)),
     ("invented link", "not collected", lambda d: d["must"][0].update(url=f"{SITE}/made-up")),
+    ("invented also link", "not collected", lambda d: d["must"][0].update(also=[item(10)])),
     ("repeated pick", "repeats a recent pick", lambda d: d["must"][1].update(url=url(9))),
     ("vague date", "not YYYY-MM-DD", lambda d: d["learn"].append({"url": url(3), "date": "late Nov"})),
     ("http link", "not an https link", lambda d: d["must"][1].update(url="http://example.com/blog/post-2")),

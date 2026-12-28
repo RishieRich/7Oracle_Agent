@@ -38,7 +38,7 @@ Purple steps ask a model. Orange steps are plain code. **Code owns the facts, ag
 
 | Agent | Job | Sees only | Default model |
 | --- | --- | --- | --- |
-| rank | choose the must-reads | one line per post | gpt-oss-20b on Groq |
+| rank | choose the must-reads, one per story | one line per post | gpt-oss-20b on Groq |
 | write | blurb, and why it matters | one post | Gemini Flash |
 | check, proof | find unsupported claims | the source and the text | gpt-oss-120b on Groq |
 | edit | summary and one thing to try | the finished items | Gemini Flash |
@@ -62,7 +62,7 @@ This runs the whole graph on sample posts with stand-in models. Open `build/offl
 | --- | --- | --- |
 | Context engineering | each agent gets the smallest slice it needs, within a token budget | `agents/`, `config/pipeline.yaml` |
 | State management | typed graph state, a private state per must-read, a checkpoint after every step | `state.py`, `runner.py` |
-| Memory | recent picks are stored, so nothing is recommended twice in a week | `memory.py` |
+| Memory | it remembers stories, not only links, so old news does not return from another site | `memory.py` |
 | Bounded loops | a failed draft goes back with the exact problem, twice at most | `graph.py` |
 | Guardrails | agents return IDs, never links; code checks every number; the gate fails closed | `nodes/gate.py` |
 | Evals | planted defects for the gate, planted errors for the checker | `evals/` |
@@ -75,7 +75,7 @@ Paths without a folder are in `src/brief/`. `graph.py` is the best place to star
 ```mermaid
 flowchart LR
   profile["Reader profile<br/>config/reader.yaml"] --> run
-  picks[("Recent picks<br/>memory.sqlite")] --> run
+  picks[("Recent stories<br/>memory.sqlite")] --> run
   run["Run state<br/>one run"] --> item["Item state<br/>one must-read"]
   item --> run
   run -- "after every step" --> cp[("Checkpoints<br/>resume a stopped run")]

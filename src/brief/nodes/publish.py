@@ -67,8 +67,10 @@ def publish(state: RunState, runtime: Runtime[Context]):
     runs = record_run(runtime.context, state, "published")
     write_json(settings.data_dir / f"{draft['date']}.json", draft | {"candidates": state["candidates"]})
     write_page(settings, draft | {"runs": runs})
-    picked = [norm_url(item["url"]) for item in draft["must"]]
-    remember(settings.memory_db, picked, date.fromisoformat(draft["date"]))
+    titles = {
+        norm_url(post["url"]): item["title"] for item in draft["must"] for post in [item, *item["also"]]
+    }
+    remember(settings.memory_db, titles, date.fromisoformat(draft["date"]))
 
 
 def keep_previous(state: RunState, runtime: Runtime[Context]):

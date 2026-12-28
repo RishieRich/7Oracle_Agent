@@ -27,7 +27,7 @@ flowchart TD
 | Step | Kind | Model role | Reads | Writes | Checked by |
 | --- | --- | --- | --- | --- | --- |
 | collect | code | | sources.json | candidates, health | unit tests |
-| rank | agent | fast | one line per post, reader | up to 5 must IDs, radar IDs, learn IDs | schema, `sanitize` |
+| rank | agent | fast | one line per post, recent story titles, reader | up to 5 stories, radar IDs, learn IDs | schema, `sanitize` |
 | load | code | | one post | page text, or a "thin" note | |
 | write | agent | writer | one post's text, reader | blurb, why | check |
 | check | code + agent | checker | the same text, reader, blurb, why | problems | numbers in code, sentences by model |
@@ -59,7 +59,7 @@ Each ID is claimed by at least one test, with `@pytest.mark.spec("B1")`. `tests/
 1. One to five must-reads, each with title, link, source, lab, date, blurb and why.
 2. Every link is one a feed supplied, is https, and is not a source's index page.
 3. Every date is `YYYY-MM-DD`.
-4. No must-read repeats a pick from the last 7 days.
+4. No must-read repeats a link from the last 7 days.
 5. Every must-read passed the check or is marked thin.
 6. Lab keys and health states are known values.
 7. The action points at one of the must-reads.
@@ -87,7 +87,7 @@ See [spec 002](002-model-suites.md).
 | --- | --- | --- |
 | Run state | `state.py`, in memory | what the graph is working on |
 | Checkpoints | `state/checkpoints.sqlite` (not committed) | state after each step, for `--resume` |
-| Long term | `state/memory.sqlite` (committed by the daily run) | recent picks |
+| Long term | `state/memory.sqlite` (committed by the daily run) | recent stories: title and every link |
 | Profile | `config/reader.yaml` | role, interests, topics to skip |
 
 ## Context budgets
@@ -104,10 +104,11 @@ LangSmith through its own environment variables. The page's run log shows tokens
 
 | Set | What it tests | Target | State |
 | --- | --- | --- | --- |
-| E1 gates | 12 drafts with one planted defect each | 12/12 | passing |
+| E1 gates | drafts with one planted defect each | all caught | passing |
 | E2 grounding | faithful and perturbed blurbs | 90% caught, 10% or fewer false alarms | 16 synthetic cases; extend with real posts |
 | E3 ranking | precision@5 against the reader's picks | 0.6 and above newest-first | needs labels |
 | E4 why-quality | judge agrees with reader ratings | report only | not built |
+| E5 grouping | pairs of posts: same event, or a near miss | 5 of 6 grouped, no near miss merged | needs keys |
 
 ## Milestones
 

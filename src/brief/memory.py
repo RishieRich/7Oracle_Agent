@@ -1,4 +1,4 @@
-"""Long-term memory: what was already recommended. SQLite, because lookups are exact."""
+"""Long-term memory: the stories already recommended. SQLite, because lookups are exact."""
 
 import sqlite3
 from contextlib import closing
@@ -9,16 +9,21 @@ from pathlib import Path
 def _open(path: Path) -> sqlite3.Connection:
     path.parent.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(path)
-    db.execute("CREATE TABLE IF NOT EXISTS picks (url TEXT PRIMARY KEY, day TEXT NOT NULL)")
+    db.execute(
+        "CREATE TABLE IF NOT EXISTS covered (url TEXT PRIMARY KEY, title TEXT NOT NULL, day TEXT NOT NULL)"
+    )
     return db
 
 
-def recent_picks(path: Path, today: date, days: int) -> set[str]:
+def recent_picks(path: Path, today: date, days: int) -> dict[str, str]:
+    """Every link of every recent story, with the story's title."""
     since = (today - timedelta(days=days)).isoformat()
     with closing(_open(path)) as db:
-        return {url for (url,) in db.execute("SELECT url FROM picks WHERE day > ?", (since,))}
+        return dict(db.execute("SELECT url, title FROM covered WHERE day > ? ORDER BY day", (since,)))
 
 
-def remember(path: Path, urls: list[str], today: date) -> None:
+def remember(path: Path, titles: dict[str, str], today: date) -> None:
+    """Store {link: story title}."""
+    rows = [(url, title, today.isoformat()) for url, title in titles.items()]
     with closing(_open(path)) as db, db:
-        db.executemany("INSERT OR REPLACE INTO picks VALUES (?, ?)", [(u, today.isoformat()) for u in urls])
+        db.executemany("INSERT OR REPLACE INTO covered VALUES (?, ?, ?)", rows)

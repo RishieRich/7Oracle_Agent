@@ -1,6 +1,7 @@
 """Ranker. Sees one compact line per post and returns IDs; code turns IDs back into links."""
 
 from collections import Counter
+from collections.abc import Container, Iterable
 from pathlib import Path
 
 from langgraph.runtime import Runtime
@@ -15,13 +16,18 @@ from brief.tools.facts import norm_url
 PROMPT = (Path(__file__).parent / "prompt.md").read_text(encoding="utf-8")
 
 
+class Pick(BaseModel):
+    id: str
+    same_story: list[str] = Field(description="IDs of other new posts about the same event")
+
+
 class Ranking(BaseModel):
-    must_ids: list[str] = Field(description="Up to 5, best first")
+    must: list[Pick] = Field(description="Up to 5, best first")
     radar_ids: list[str] = Field(description="Other new posts worth a glance")
     learn_ids: list[str] = Field(description="Up to 5 posts from group people")
 
 
-def eligible(candidates: list[dict], recent: set[str], rules: dict) -> list[dict]:
+def eligible(candidates: list[dict], recent: Container[str], rules: dict) -> list[dict]:
     """The ranker never sees recent picks, so it cannot repeat one. Capped to fit the budget."""
     pool = [c for c in candidates if norm_url(c["url"]) not in recent]
     new = [c for c in pool if c["fresh"]][: rules["rank_candidates"]]
@@ -34,7 +40,7 @@ def newest_first(pool: list[dict]) -> Ranking:
     must = [c for c in pool if c["fresh"]][:5]
     rest = [c for c in pool if c not in must]
     return Ranking(
-        must_ids=[c["id"] for c in must],
+        must=[Pick(id=c["id"], same_story=[]) for c in must],
         radar_ids=[c["id"] for c in rest if c["group"] != "people"],
         learn_ids=[c["id"] for c in rest if c["group"] == "people"],
     )
@@ -57,22 +63,30 @@ def sanitize(ranking: Ranking, pool: list[dict]) -> dict:
         per_lab[c["group"]] += ok
         return ok
 
-    must = take(ranking.must_ids, lambda c: c["fresh"], 5)
+    def is_new(c):
+        return c["fresh"]
+
+    also = {}  # main ID -> the other posts of its story
+    for pick in ranking.must:
+        if len(also) < 5 and take([pick.id], is_new, 1):
+            also[pick.id] = take(pick.same_story, is_new, len(pool))
     learn = take(ranking.learn_ids, lambda c: c["group"] == "people", 5)
     radar = take(ranking.radar_ids, radar_has_room, len(pool))
-    return {"must_ids": must, "radar_ids": radar, "learn_ids": learn}
+    return {"must_ids": list(also), "also_ids": also, "radar_ids": radar, "learn_ids": learn}
 
 
-def choose(context: Context, pool: list[dict]) -> dict:
+def choose(context: Context, pool: list[dict], covered: Iterable[str] = ()) -> dict:
+    """`covered` holds the titles of recent stories, so that they are not picked again from another site."""
     if not pool:
-        return {"must_ids": [], "radar_ids": [], "learn_ids": []}
+        return {"must_ids": [], "also_ids": {}, "radar_ids": [], "learn_ids": []}
     limit = context.settings.pipeline["rank_summary_chars"]
     lines = "\n".join(
         f"{c['id']} | {c['source']} | {c['group']} | {c['date']} | {'new' if c['fresh'] else 'older'}"
         f" | {c['title']} | {c['summary'][:limit]}"
         for c in pool
     )
-    user = f"READER: {context.settings.reader_text}\n\nPOSTS:\n{lines}"
+    titles = "\n".join(f"- {title}" for title in covered) or "(none)"
+    user = f"READER: {context.settings.reader_text}\n\nALREADY COVERED:\n{titles}\n\nPOSTS:\n{lines}"
     ranking = ask(context, "fast", Ranking, PROMPT, user, stub=lambda: newest_first(pool))
     return sanitize(ranking, pool)
 
@@ -81,4 +95,5 @@ def node(state: RunState, runtime: Runtime[Context]):
     settings = runtime.context.settings
     rules = settings.pipeline
     recent = recent_picks(settings.memory_db, now().date(), rules["no_repeat_days"])
-    return {"picks": choose(runtime.context, eligible(state["candidates"], recent, rules))}
+    pool = eligible(state["candidates"], recent, rules)
+    return {"picks": choose(runtime.context, pool, covered=dict.fromkeys(recent.values()))}

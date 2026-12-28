@@ -43,3 +43,4 @@
 27. **Specs are linked to tests by ID**, with a pytest marker and one small test, instead of a spec framework.
 28. **`doctor` asks for structured output**, because a model can answer "OK" and still fail every real call.
 29. **Lint limits how complex a function can be**, so code that does two jobs fails the build.
+30. **The ranker groups stories, not a separate agent.** It already reads every post, so grouping costs no extra call.
