@@ -71,3 +71,10 @@ def test_the_backup_answers_when_the_main_model_fails(monkeypatch):
     settings.models = {"fast": MAIN | {"backup": BACKUP}}
     assert llm.ask(Context(settings), "fast", dict, "system", "user", stub=None) == "spare"
     assert calls == ["main", "spare"] and tries["main"] < tries["spare"]  # quick to give up, then patient
+
+
+@pytest.mark.spec("M6")
+def test_a_model_with_a_backup_gets_less_time(monkeypatch):
+    monkeypatch.setenv("NVIDIA_API_KEY", "x")
+    first, last = (llm.chat({"provider": "nvidia", "model": "any"}, retries) for retries in (0, 5))
+    assert first.request_timeout < last.request_timeout

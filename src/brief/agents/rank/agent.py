@@ -67,10 +67,15 @@ def sanitize(ranking: Ranking, pool: list[dict]) -> dict:
     def is_new(c):
         return c["fresh"]
 
+    def can_lead(c):
+        return c["fresh"] and not c.get("digest")
+
     also = {}  # main ID -> the other posts of its story
     for pick in ranking.must:
-        if len(also) < 5 and (main := take([pick.id], is_new, 1)):
+        if len(also) < 5 and (main := take([pick.id], can_lead, 1)):
             also[main[0]] = take(pick.same_story, is_new, len(pool))
+    if not also:  # a quiet day: the best new post named elsewhere leads, so the page still updates
+        also = {i: [] for i in take([*ranking.learn_ids, *ranking.radar_ids], can_lead, 1)}
     learn = take(ranking.learn_ids, lambda c: c["group"] == "people", 5)
     radar = take(ranking.radar_ids, radar_has_room, len(pool))
     return {"must_ids": list(also), "also_ids": also, "radar_ids": radar, "learn_ids": learn}

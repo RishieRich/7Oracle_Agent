@@ -4,7 +4,9 @@ Each line is one post: id | source | group | date | new or older | title | summa
 
 Pick:
 - must: up to 5 posts marked "new", best first. Prefer what changes how the reader builds, tests or
-  governs AI systems over funding, marketing and minor releases.
+  governs AI systems over funding, marketing and minor releases. Posts from group "people" count too.
+  A digest that only lists headlines belongs in radar_ids. Never leave must empty when there is a new post
+  from any other source.
   - One story, one pick. A story is one event: one release, one paper, one incident. In same_story put the
     IDs of all other new posts that report that same event, however differently they word it.
     Sharing only a product, company or topic is not enough: a different version, a later development, a second

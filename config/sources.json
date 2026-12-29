@@ -17,7 +17,7 @@
   {"id": "ollama", "name": "Ollama", "group": "others", "site": "https://ollama.com/blog", "feeds": ["https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_ollama.xml"], "stale_days": 45},
   {"id": "goodfire", "name": "Goodfire", "group": "others", "site": "https://www.goodfire.com/research", "feeds": ["https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_goodfire.xml"], "stale_days": 45},
   {"id": "transluce", "name": "Transluce", "group": "others", "site": "https://transluce.org", "feeds": ["https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_transluce.xml"], "stale_days": 45},
-  {"id": "tldr-ai", "name": "TLDR AI (daily)", "group": "others", "site": "https://tldr.tech/ai", "feeds": ["https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/refs/heads/main/feeds/tldr-ai.xml"], "stale_days": 4},
+  {"id": "tldr-ai", "name": "TLDR AI (daily)", "group": "others", "digest": true, "site": "https://tldr.tech/ai", "feeds": ["https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/refs/heads/main/feeds/tldr-ai.xml"], "stale_days": 4},
   {"id": "deepmind", "name": "Google DeepMind", "group": "google", "site": "https://deepmind.google/blog/", "feeds": ["https://deepmind.google/blog/rss.xml"], "stale_days": 30},
   {"id": "google-research", "name": "Google Research", "group": "google", "site": "https://research.google/blog/", "feeds": ["https://research.google/blog/rss/"], "stale_days": 30},
   {"id": "nvidia", "name": "NVIDIA Technical Blog", "group": "nvidia", "site": "https://developer.nvidia.com/blog/", "feeds": ["https://developer.nvidia.com/blog/feed/"], "stale_days": 14},

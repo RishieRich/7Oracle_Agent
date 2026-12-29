@@ -57,6 +57,9 @@ Each ID is claimed by at least one test, with `@pytest.mark.spec("B1")`. `tests/
 | B10 | Old posts, duplicates and index pages are dropped, and every source gets a health state |
 | B11 | A second run on the same day starts afresh and replaces that day's edition, in memory too |
 | B12 | The checker sees all that the writer saw of a post, source and date included, so a true date is no fault |
+| B13 | A "level up" preview does not repeat the title, and ends with a full sentence when one fits |
+| B14 | On a quiet day, when the ranker names no must-read, its best new post becomes one, so the page still updates |
+| B15 | A source marked `digest` never supplies a must-read: it only lists other sites' headlines |
 
 ## Gate rules
 
