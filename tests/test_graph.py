@@ -10,6 +10,7 @@ from brief.agents.check import agent as check
 from brief.agents.edit import agent as edit
 from brief.agents.write import agent as write
 from brief.memory import recent_picks, remember
+from brief.nodes.gate import preview
 from brief.nodes.item import load
 from brief.state import Context
 
@@ -152,3 +153,14 @@ def test_the_checker_accepts_the_date_and_source_the_writer_was_given(offline, m
     state |= write.node(state, runtime)
     assert check.node(state, runtime)["feedback"] == []
     assert all(f"Sample Lab, {day}" in seen[name] for name in ("write", "check"))
+
+
+@pytest.mark.spec("B13")
+def test_a_preview_drops_the_title_and_ends_with_a_sentence():
+    summary = (
+        "Endings A review of agentic engineering in 2.0 terms. There is a lot to think about " + "x " * 99
+    )
+    assert preview("Endings", summary) == "A review of agentic engineering in 2.0 terms."
+    assert preview("Endings", "Endings are hard. " + "word " * 60) == "Endings are hard."
+    assert preview("T", "no sentence ends here " * 20).endswith("…")
+    assert preview("T", "A short summary") == "A short summary"

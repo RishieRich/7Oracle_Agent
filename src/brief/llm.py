@@ -53,7 +53,8 @@ def usable(spec: dict) -> list[dict]:
 
 def chat(spec: dict, retries: int):
     provider = spec["provider"]
-    options = {"max_retries": retries, "timeout": 60}
+    # with no retries a backup is waiting, so do not wait long either
+    options = {"max_retries": retries, "timeout": 60 if retries else 25}
     options |= {k: v for k, v in spec.items() if k not in ("provider", "model", "backup")}
     if provider in OPENAI_COMPATIBLE:
         key = os.environ[KEYS[provider][0]] if provider in KEYS else "not-needed"
@@ -79,7 +80,7 @@ def ask(context, role: str, schema, system: str, user: str, stub):
         structured(spec, schema, retries).with_retry(
             retry_if_exception_type=(ValueError,), stop_after_attempt=3
         )
-        for spec, retries in zip(specs, [1] * (len(specs) - 1) + [5], strict=True)
+        for spec, retries in zip(specs, [0] * (len(specs) - 1) + [5], strict=True)
     ]
     return model.with_fallbacks(backups).invoke(
         [("system", system + RULES), ("human", user + REMINDER)],

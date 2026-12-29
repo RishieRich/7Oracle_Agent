@@ -106,3 +106,19 @@ def test_a_mark_in_front_of_an_id_does_not_lose_the_pick():
     pool = [post("c1"), post("c2"), post("c3")]
     picks = rank.sanitize(ranking(("4d14cd9b-c1", ["4d14cd9b_c2"]), radar=["4d14cd9b c3"]), pool)
     assert picks["also_ids"] == {"c1": ["c2"]} and picks["radar_ids"] == ["c3"]
+
+
+@pytest.mark.spec("B14")
+def test_a_quiet_day_still_gets_a_must_read():
+    pool = [post("c1", "people", fresh=False), post("c2", "people"), post("c3")]
+    picks = rank.sanitize(ranking(radar=["c3"], learn=["c1", "c2"]), pool)
+    assert picks["must_ids"] == ["c2"]  # the first new one named, and it is not shown twice
+    assert picks["learn_ids"] == ["c1"] and picks["radar_ids"] == ["c3"]
+    assert rank.sanitize(ranking(learn=["c1"]), pool)["must_ids"] == []  # nothing new was named
+
+
+@pytest.mark.spec("B15")
+def test_a_digest_never_leads():
+    pool = [post("c1") | {"digest": True}, post("c2", "people")]
+    picks = rank.sanitize(ranking(("c1", []), radar=["c1"], learn=["c2"]), pool)
+    assert picks["must_ids"] == ["c2"] and picks["radar_ids"] == ["c1"]

@@ -1,5 +1,6 @@
 """Code node: assemble the edition, then refuse it if any rule is broken."""
 
+import re
 from collections.abc import Container, Iterator
 from datetime import date
 from textwrap import shorten
@@ -20,6 +21,15 @@ LABS = {
 }
 HEALTH_STATES = {"ok", "partial", "quiet", "failed"}
 REQUIRED = ("title", "url", "source", "lab", "date", "blurb", "why")
+
+
+def preview(title: str, summary: str, limit: int = 200) -> str:
+    """The start of a summary: without the title some feeds repeat, and whole sentences when they fit."""
+    text = re.sub(rf"^{re.escape(title)}\s+(?=[A-Z])", "", " ".join(summary.split()))
+    if len(text) <= limit:
+        return text
+    whole = re.match(r".*[.!?](?=\s)", text[: limit + 1])
+    return whole[0] if whole else shorten(text, limit, placeholder=" …")
 
 
 def covers(dates: list[str]) -> str:
@@ -57,7 +67,7 @@ def assemble(state: RunState) -> dict:
     learn = []
     for post in (posts[i] for i in picks["learn_ids"]):
         initials = "".join(word[0] for word in post["source"].split("(")[0].split()[:2]).upper()
-        blurb = shorten(post["summary"], 160, placeholder=" …")
+        blurb = preview(post["title"], post["summary"])
         learn.append(link(post) | {"who": post["source"], "initials": initials, "blurb": blurb})
 
     action, index = {}, editorial.get("must_index", -1)

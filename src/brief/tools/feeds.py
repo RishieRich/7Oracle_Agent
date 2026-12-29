@@ -65,6 +65,7 @@ def _new_posts(source: dict, dated: list, now: datetime, window: int, rules: dic
         seen.add(key)
         post = {
             "source_id": source["id"],
+            "digest": source.get("digest", False),  # a list of other sites' headlines
             "source": source["name"],
             "group": source["group"],
             "title": title,
