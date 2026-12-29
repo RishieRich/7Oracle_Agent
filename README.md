@@ -10,6 +10,8 @@ Nothing an agent writes reaches the page until it has been checked.
 ![LangGraph](https://img.shields.io/badge/built%20with-LangGraph-5E35B1)
 ![Free model tiers](https://img.shields.io/badge/runs%20on-free%20model%20tiers-2E8B6A)
 
+**[Read a real edition](https://7oracle-agent.vercel.app)**
+
 [Try it](#try-it-in-a-minute) · [How it works](#how-it-works) · [The agents](#the-agents) · [Loops](#loops-that-learn) · [Practices](#engineering-practices) · [Evals](#evals-who-judges-whom) · [Security](#security-built-to-be-attacked) · [Go live](#put-it-online)
 
 <img src="assets/brief.png" alt="The published page: the date over a sunrise, tabs for sources, the run log and past editions, and the first must-read" width="820">
@@ -223,8 +225,9 @@ web/           the page template
 
 ## Status
 
-It works with real models: two real editions were made on 28 Dec 2026, from 32 of the 33 sources. The fact checker is still
-too strict and story grouping is weak. It has not yet run on its daily schedule. [HANDOFF.md](HANDOFF.md) lists what is verified and what is not.
+It works with real models: three real editions were made on 28 Dec 2026, from 32 of the 33 sources. The fact checker is still
+too strict and story grouping is weak. The [live page](https://7oracle-agent.vercel.app)
+was uploaded by hand: the daily schedule has not run yet. [HANDOFF.md](HANDOFF.md) lists what is verified and what is not.
 
 **Read more:** [Harness](HARNESS.md) · [Evals](evals/README.md) · [Security](SECURITY.md) · [Problem statement](problem_statement.md) · [Constitution](constitution.md) ·
 [Specs](specs/) · [Decisions](DECISIONS.md) · [Handoff](HANDOFF.md)

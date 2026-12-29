@@ -2,8 +2,9 @@
 
 ## Delivered
 
-The full pipeline is built and works with real models. Two real editions were made on 28 Dec 2026, on a
-development machine. **It has not yet run on its daily schedule, and nothing is online yet.**
+The full pipeline is built and works with real models. Three real editions were made on 28 Dec 2026, on a
+development machine. The third is online at https://7oracle-agent.vercel.app: 2 of 2 must-reads passed the fact check, with no
+rewrites, in 88 seconds. **It has not yet run on its daily schedule.**
 
 | | First edition | Second, after the fixes |
 | --- | --- | --- |
@@ -29,6 +30,7 @@ It was the same day with different picks and a different checker, so this is a s
 | Specs | `tests/test_spec.py`: every criterion has a test, every constitution proof exists | passed |
 | Backup models (28 Dec) | OpenAI-compatible client against a local mock, with the main model failing | passed |
 | The page | opened in Chromium: tabs, past editions, ratings, phone width | passed |
+| Vercel upload (29 Dec) | the workflow's own command, run by hand; the page opens without a login | passed |
 | Daily workflow | its save and upload steps run locally, with a stand-in for Vercel's command | passed |
 
 ## Not verified
@@ -44,7 +46,7 @@ It was the same day with different picks and a different checker, so this is a s
 - The labels for E2, E4 and E5 were drafted by a coding agent: a person should check them. In E2, look at "fair advice":
   the source says "plans to restart" and the summary says "will resume", so the checker may be right.
 - Whether lessons lower the number of faults over several days.
-- The daily and evals workflows have not run with keys, and nothing has been uploaded to Vercel yet. Vercel's free plan
+- The daily and evals workflows have not run with keys. Vercel's free plan
   can refuse deployments tied to a bot's commit. The upload should avoid that; the first one will show.
 - Saving ratings through GitHub: the link is tested, the commit is not. GitHub documents the file name in it, not the
   content, so the page also copies the ratings to paste.
@@ -59,7 +61,7 @@ It was the same day with different picks and a different checker, so this is a s
 
 1. Add the Cloudflare account ID and prove the checker's backup with `doctor`.
 2. Make the fact checker less strict about fair paraphrases, and measure it with E2.
-3. Put it online: the steps are in the [README](README.md#put-it-online).
+3. Add the GitHub secrets and run **daily** once: see the [README](README.md#put-it-online).
 4. Improve story grouping (E5).
 5. Check the eval labels, then replace the made-up cases with real posts.
 6. Rate the posts for a week with the buttons on the page, for E3.
