@@ -70,3 +70,8 @@
     it is no better than gpt-oss-20b, which is now its backup.
 46. **Lessons go in an agent's instructions, not in its message.** A page forged a "lessons" heading and the writer believed it.
 47. **Cloudflare replaces Hugging Face as the checker's backup,** because Hugging Face no longer has a free allowance that is of use.
+48. **The page shows kinds of fault, never the rejected draft.** The draft would be the better story, but it is exactly
+    the text that failed the check.
+49. **"Behind the scenes" is built from what each step recorded,** not written by a model. A model's account of its own
+    work would need a fact checker too.
+50. **Models are recorded from their replies, not from the settings.** The backup often does the work.

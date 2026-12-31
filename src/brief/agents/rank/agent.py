@@ -101,4 +101,5 @@ def choose(context: Context, pool: list[dict], covered: Iterable[str] = ()) -> d
 def node(state: RunState, runtime: Runtime[Context]):
     covered = state["covered"]
     pool = eligible(state["candidates"], covered, runtime.context.settings.pipeline)
-    return {"picks": choose(runtime.context, pool, covered=dict.fromkeys(covered.values()))}
+    picks = choose(runtime.context, pool, covered=dict.fromkeys(covered.values()))
+    return {"picks": picks, "ranked": len(pool)}

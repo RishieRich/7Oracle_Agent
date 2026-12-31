@@ -16,19 +16,19 @@
 <style>
 :root{
   --bg:#F6F4FB; --tint:#EDE9F7; --ink:#1D1A3A; --muted:#5C5878; --rule:#DCD6EC;
-  --sun:#F7A440; --num:#D9821A; --sun-ink:#8A4B00; --link:#3B3AA8; --visited:#6D4B9C; --done:#2E8B6A;
+  --sun:#F7A440; --num:#D9821A; --sun-ink:#8A4B00; --link:#3B3AA8; --visited:#6D4B9C; --done:#2E8B6A; --back:#B5452C;
   --sky-a:#1C1847; --sky-b:#3A2A7A; --sky-c:#8E4F9E; --sky-d:#F09A6A;
   --lab-anthropic:#D9861F; --lab-claude:#D94E7A; --lab-openai:#1E9A8F; --lab-google:#3F6FE0;
   --lab-nvidia:#5E9E2F; --lab-others:#7E5CE0; color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#110F25; --tint:#1A1735; --ink:#ECEAF7; --muted:#A7A3C4; --rule:#2B2850;
-  --sun:#FFB45C; --num:#FFB45C; --sun-ink:#FFCB8A; --link:#A9A8FF; --visited:#CDB2F5; --done:#5FD3A6;
+  --sun:#FFB45C; --num:#FFB45C; --sun-ink:#FFCB8A; --link:#A9A8FF; --visited:#CDB2F5; --done:#5FD3A6; --back:#FF9A7D;
   --lab-anthropic:#F2A64A; --lab-claude:#FF7FA3; --lab-openai:#49C9BD; --lab-google:#7FA2FF;
   --lab-nvidia:#93D35F; --lab-others:#AE95FF; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#110F25; --tint:#1A1735; --ink:#ECEAF7; --muted:#A7A3C4; --rule:#2B2850;
-  --sun:#FFB45C; --num:#FFB45C; --sun-ink:#FFCB8A; --link:#A9A8FF; --visited:#CDB2F5; --done:#5FD3A6;
+  --sun:#FFB45C; --num:#FFB45C; --sun-ink:#FFCB8A; --link:#A9A8FF; --visited:#CDB2F5; --done:#5FD3A6; --back:#FF9A7D;
   --lab-anthropic:#F2A64A; --lab-claude:#FF7FA3; --lab-openai:#49C9BD; --lab-google:#7FA2FF;
   --lab-nvidia:#93D35F; --lab-others:#AE95FF; color-scheme:dark}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -155,7 +155,7 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--rule);font:
 footer strong{color:var(--ink)}
 
 /* ---------- Tabs ---------- */
-.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:1.6rem 0 1.8rem;padding:.3rem;border-radius:999px;background:var(--tint);width:max-content;max-width:100%}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:1.6rem 0 1.8rem;padding:.3rem;border-radius:1.5rem;background:var(--tint);width:max-content;max-width:100%}
 .tabs button{appearance:none;border:0;background:transparent;color:var(--muted);cursor:pointer;font:650 .95rem/1 "Bricolage Grotesque",system-ui,sans-serif;padding:.65rem 1rem;border-radius:999px;transition:background .25s,color .25s}
 .tabs button[aria-selected="true"]{background:var(--bg);color:var(--ink);box-shadow:0 1px 0 var(--rule)}
 .tabs .count{display:inline-block;margin-left:.35rem;font-weight:700;color:var(--num)}
@@ -214,7 +214,41 @@ footer strong{color:var(--ink)}
 .runs .what{font:500 .85rem/1.4 "Bricolage Grotesque",system-ui,sans-serif;color:var(--muted)}
 .runs .score{font:800 1.3rem/1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--done);align-self:center}
 
+/* ---------- Behind the scenes ---------- */
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.1rem;margin:0 0 1.6rem;font:500 .85rem/1.3 "Bricolage Grotesque",system-ui,sans-serif;color:var(--muted)}
+.key i{display:inline-block;width:.8rem;height:.8rem;border-radius:4px;margin-right:.4rem;vertical-align:-.08rem;border:1.5px solid var(--rule)}
+.key i.ai{background:color-mix(in srgb,var(--sun) 30%,var(--bg));border-color:var(--sun)}
+.key .readbtn{margin-left:auto}
+.path{--wire:color-mix(in srgb,var(--muted) 45%,var(--bg));font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.step{appearance:none;display:block;position:relative;width:100%;max-width:27rem;margin:0 auto;padding:.7rem .95rem;text-align:left;cursor:pointer;
+  color:var(--ink);background:var(--bg);border:1.5px solid var(--rule);border-radius:14px;font:500 .9rem/1.4 "Bricolage Grotesque",system-ui,sans-serif;transition:opacity .3s,box-shadow .3s}
+.step.ai{background:color-mix(in srgb,var(--sun) 13%,var(--bg));border-color:color-mix(in srgb,var(--sun) 65%,var(--bg))}
+.step b{display:block;font-weight:700;font-size:1.02rem}
+.step small{display:block;color:var(--muted);font-size:.78rem;overflow-wrap:anywhere}
+.step .mark{font-weight:700;color:var(--done)}
+.step.back .mark{color:var(--back)}
+.step.back{border-color:var(--back);border-style:dashed}
+.step.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 75%,transparent)}
+.path.playing .step:not(.seen){opacity:.22}
+.wire{width:1.5px;height:1.3rem;margin:0 auto;background:var(--wire)}
+.fan{display:block;width:100%;height:2.6rem}
+.fan path{fill:none;stroke:var(--wire);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.lanes{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.lane-col{display:flex;flex-direction:column;align-items:center;padding:0 .2rem;min-width:0}
+.lane-col .num{font:800 1.5rem/1.1 "Bricolage Grotesque",system-ui,sans-serif;font-stretch:75%;color:var(--num)}
+.lane-col .wire{height:.8rem}
+.lane-col .wire:last-child{flex:1}
+.lane-col .step{max-width:8.5rem;padding:.45rem .25rem;text-align:center;border-radius:11px;font-size:.78rem;line-height:1.25}
+.lane-col .step b{font-size:.84rem}
+.now{position:sticky;bottom:.8rem;z-index:3;margin:1.6rem 0 0;padding:.8rem 1rem;border-radius:14px;background:var(--ink);color:var(--bg);font:500 .95rem/1.45 "Bricolage Grotesque",system-ui,sans-serif;min-height:4.4rem}
+.now b{display:block;font-weight:700}
+.tale{list-style:none;margin:0;padding:0}
+.tale li{display:grid;grid-template-columns:2rem 1fr;gap:0 .6rem;padding:.9rem 0;border-top:1px solid var(--rule)}
+.tale .num{font:800 1.5rem/1.1 "Bricolage Grotesque",system-ui,sans-serif;font-stretch:75%;color:var(--num)}
+.tale p{margin:.2rem 0 0;font-size:.95rem;line-height:1.5}
+
 @media (max-width:560px){
+  .lane-col .step{font-size:.68rem}.lane-col .step b{font-size:.7rem}
   ol.five>li{grid-template-columns:2.4rem 1fr}
   ol.five>li::before{font-size:2.3rem}
   .sun{right:-6%}
@@ -257,6 +291,7 @@ footer strong{color:var(--ink)}
 <main class="wrap">
   <nav class="tabs" role="tablist" aria-label="Brief sections">
     <button role="tab" id="tab-today" aria-controls="view-today" data-view="today">Today</button>
+    <button role="tab" id="tab-how" aria-controls="view-how" data-view="how" hidden>Behind the scenes</button>
     <button role="tab" id="tab-sources" aria-controls="view-sources" data-view="sources">Sources &amp; health<span class="count" id="tabcount"></span></button>
     <button role="tab" id="tab-runs" aria-controls="view-runs" data-view="runs">Run log</button>
     <button role="tab" id="tab-past" aria-controls="view-past" data-view="past">Past editions</button>
@@ -295,6 +330,15 @@ footer strong{color:var(--ink)}
   </div>
 
     </div>
+
+  <div class="view" id="view-how" role="tabpanel" aria-labelledby="tab-how" hidden>
+    <h2>Behind the scenes<small>The path this edition took, from agent to agent. Tap a step to see what happened there.</small></h2>
+    <div class="key"><span><i class="ai"></i>AI agent</span><span><i></i>Plain code</span><button class="readbtn" id="replay" type="button">▶ Replay the run</button></div>
+    <div class="path" id="path"></div>
+    <div class="now" id="now" role="status"></div>
+    <h2>Story by story</h2>
+    <ol class="tale" id="tale"></ol>
+  </div>
 
   <div class="view" id="view-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
     <h2>Sources &amp; health<small id="healthsub"></small></h2>
@@ -423,7 +467,11 @@ footer strong{color:var(--ink)}
     var h3 = el("h3"); h3.appendChild(link(it.url, it.title)); body.appendChild(h3);
     if (it.thin) body.appendChild(el("p", "thin", it.note || "Based on limited text."));
     if (it.blurb) body.appendChild(el("p", "blurb", it.blurb));
-    if (it.checked) body.appendChild(el("p", "checked", "✓ Checked by a second model"));
+    if (it.checked) {
+      var ok = el("p", "checked", "✓ Checked by a second model. ");
+      if (data.trail) { var how = el("a", null, "See how"); how.href = "#how"; ok.appendChild(how); }
+      body.appendChild(ok);
+    }
     if (it.why) { var w = el("p", "why"); w.appendChild(el("b", null, "Why it matters to you. ")); w.appendChild(document.createTextNode(it.why)); body.appendChild(w); }
     if (it.also && it.also.length) {
       var also = el("p", "also", "Also covered by: ");
@@ -628,8 +676,134 @@ footer strong{color:var(--ink)}
   });
   if (!editions.length) past.appendChild(el("li", "sdetail", "This is the first edition. Earlier ones will be listed here."));
 
-  // ---------- Tabs (hash routing: #today, #sources, #runs, #past) ----------
-  var views = ["today", "sources", "runs", "past"], animated = {};
+  // ---------- Behind the scenes: drawn from what the run recorded ----------
+  var FAULTS = {
+    number: "a number was not in the source",
+    added: "it added something the source does not say",
+    stretched: "it claimed more than the source says",
+    attribution: "it credited the wrong person or lab",
+    other: "a sentence could not be confirmed"
+  };
+  function plural(n, one, many) { return n.toLocaleString("en-GB") + " " + (n === 1 ? one : many || one + "s"); }
+  function reasons(kinds) { return kinds.map(function (k) { return FAULTS[k] || FAULTS.other; }).join(", and "); }
+  function drafts(checks, write, check, last) {  // each draft and its check, in order
+    var steps = [];
+    checks.forEach(function (kinds, n) {
+      steps.push({ who: write.who, role: write.role, mark: "Draft " + (n + 1), say: n ? "Rewrote it to fix what the checker found." : write.say });
+      steps.push(kinds.length
+        ? { who: "Checker", role: check, back: true, mark: "✗ failed", say: "Rejected draft " + (n + 1) + ", because " + reasons(kinds) + "." }
+        : { who: "Checker", role: check, mark: "✓ passed", say: "Compared every sentence with the " + (check === "proof" ? "stories" : "source") + ". No fault found." });
+    });
+    if (checks.length && checks[checks.length - 1].length) steps.push(last);
+    return steps;
+  }
+  function drawPath(trail) {
+    var path = document.getElementById("path"), now = document.getElementById("now"), frames = [], timer;
+    var models = trail.models || {}, answered = (data.health.sources || []).filter(function (s) { return s.status !== "failed"; }).length;
+    var stories = must.filter(function (it) { return Array.isArray(it.checks); });
+    function tell(title, text) { now.textContent = ""; now.appendChild(el("b", null, title)); now.appendChild(document.createTextNode(text)); }
+    function light(nodes) {
+      path.querySelectorAll(".on").forEach(function (n) { n.classList.remove("on"); });
+      nodes.forEach(function (n) { n.classList.add("on", "seen"); });
+    }
+    function stop() { clearTimeout(timer); path.classList.remove("playing"); }
+    function node(step, where, small) {
+      var b = el("button", "step" + (step.role ? " ai" : "") + (step.back ? " back" : "")); b.type = "button";
+      b.appendChild(el("b", null, step.who));
+      if (step.mark) b.appendChild(el("span", /^[✓✗]/.test(step.mark) ? "mark" : null, step.mark));
+      if (!small) {
+        b.appendChild(el("span", null, (step.mark ? ". " : "") + step.say));
+        if ((models[step.role] || []).length) b.appendChild(el("small", null, models[step.role].join(", ")));
+      }
+      var title = step.who + (step.story ? ", story " + step.story : "");
+      if (small) b.setAttribute("aria-label", title + ": " + (step.mark || step.say));
+      b.addEventListener("click", function () {
+        stop(); light([b]);
+        tell(title, step.say + (small && (models[step.role] || []).length ? " Model: " + models[step.role].join(", ") + "." : ""));
+      });
+      where.appendChild(b); return b;
+    }
+    function spine(step) {
+      if (path.children.length && !path.lastChild.matches(".fan")) path.appendChild(el("div", "wire"));
+      frames.push({ nodes: [node(step, path)], title: step.who, say: step.say });
+    }
+    function fan(out) {  // one line becomes many, or many become one
+      var ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg"), n = stories.length;
+      svg.setAttribute("class", "fan"); svg.setAttribute("viewBox", "0 0 100 40"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("aria-hidden", "true");
+      stories.forEach(function (_, i) {
+        var x = (i + 0.5) * 100 / n, a = out ? 50 : x, b = out ? x : 50, line = document.createElementNS(ns, "path");
+        line.setAttribute("d", "M" + a + " 0C" + a + " 20 " + b + " 20 " + b + " 40"); svg.appendChild(line);
+      });
+      path.appendChild(svg);
+    }
+
+    var lessons = trail.lessons || [];
+    spine({ who: "Memory", say: (trail.recalled ? "Recalled " + plural(trail.recalled, "recent story", "recent stories") + ", so nothing repeats. " : "No recent stories to avoid. ") +
+      (lessons.length ? "Gave the writer " + plural(lessons.length, "lesson") + " from past mistakes." : "No past mistake needed a lesson.") });
+    spine({ who: "Collector", say: answered + " of " + plural(data.health.sources.length, "source") + " answered. Found " + plural(trail.posts, "post") + ", " + trail.new + " of them new." });
+    spine({ who: "Ranker", role: "rank", say: "Compared " + plural(trail.ranked, "post") + " and picked the " + plural(stories.length, "story", "stories") + " most worth your time." });
+
+    fan(true);
+    var lanes = el("div", "lanes"), columns = stories.map(function (it, i) {
+      var steps = [{ who: "Page", mark: it.words ? plural(it.words, "word") : "no page", say: it.words ? "Opened the post and read " + plural(it.words, "word") + "." : (it.note || "The page could not be read.") }]
+        .concat(drafts(it.checks, { who: "Writer", role: "write", say: "Wrote a short summary and why it matters." }, "check",
+          { who: "Fallback", mark: "source text", say: "No draft passed, so the page shows the source’s own words." }));
+      var col = el("div", "lane-col"); col.appendChild(el("span", "num", String(i + 1)));
+      var made = steps.map(function (step) { step.story = i + 1; var b = node(step, col, true); col.appendChild(el("div", "wire")); return { step: step, b: b }; });
+      lanes.appendChild(col); return made;
+    });
+    path.appendChild(lanes);
+    function opened() {
+      var n = stories.filter(function (it) { return it.words; }).length;
+      return "Opened and read " + n + " of " + stories.length + " posts." + (n < stories.length ? " The rest rely on the source’s own description." : "");
+    }
+    for (var row = 0; columns.some(function (c) { return c[row]; }); row++) {
+      var cells = columns.map(function (c) { return c[row]; }).filter(Boolean);
+      var news = cells.filter(function (c) { return c.step.back || c.step.who === "Fallback"; });
+      var first = cells[0].step, many = cells.length > 1, same = cells.every(function (c) { return c.step.who === first.who; });
+      frames.push({
+        nodes: cells.map(function (c) { return c.b; }),
+        title: (same ? first.who : "Finishing the last stories") + (many ? ", " + cells.length + " stories side by side" : ", story " + first.story),
+        say: !many ? first.say : row === 0 ? opened() : !news.length ? first.say
+          : news.map(function (c) { return "Story " + c.step.story + ": " + c.step.say; }).join(" ")
+      });
+    }
+    fan(false);
+
+    drafts(trail.checks || [], { who: "Editor", role: "edit", say: "Wrote the opening lines and the thing to try, from the finished stories only." }, "proof",
+      { who: "Fallback", say: "No draft passed, so the opening lines are plain wording made by code." }).forEach(spine);
+    spine({ who: "Gate", say: "Checked the links, dates, numbers and repeats. One broken rule would have kept the last good page up." });
+    spine({ who: "Published", say: "✓ " + (data.updated || "") });
+
+    tell("What happened here?", "Press Replay, or tap any step.");
+    var calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    document.getElementById("replay").addEventListener("click", function () {
+      stop(); path.querySelectorAll(".seen").forEach(function (n) { n.classList.remove("seen"); });
+      path.classList.add("playing");
+      (function next(i) {
+        if (i === frames.length) { stop(); return; }
+        light(frames[i].nodes); tell(frames[i].title, frames[i].say);
+        frames[i].nodes[0].scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
+        timer = setTimeout(function () { next(i + 1); }, 1700);
+      })(0);
+    });
+
+    var tale = document.getElementById("tale");
+    stories.forEach(function (it, i) {
+      var li = el("li"), box = el("div"), n = it.checks.length, passed = !it.checks[n - 1].length;
+      box.appendChild(link(it.url, it.title));
+      var found = it.checks.filter(function (k) { return k.length; }).map(function (k, d) { return "Draft " + (d + 1) + " failed, because " + reasons(k) + "."; });
+      found.push(passed ? (n === 1 ? "The first draft passed the check." : "Draft " + n + " passed the check.") : "The page shows the source’s own words instead.");
+      box.appendChild(el("p", null, found.join(" ")));
+      li.appendChild(el("span", "num", String(i + 1))); li.appendChild(box); tale.appendChild(li);
+    });
+  }
+  if (data.trail) { document.getElementById("tab-how").hidden = false; drawPath(data.trail); }
+
+  // ---------- Tabs (hash routing: #today, #how, #sources, #runs, #past) ----------
+  var views = ["today", "how", "sources", "runs", "past"], animated = {};
+  if (data.archived) views = ["today", "how"];  // a past page shows its own edition only
+  if (!data.trail) views.splice(1, 1);
   function show(name) {
     if (views.indexOf(name) < 0) name = "today";
     views.forEach(function (v) {
@@ -647,15 +821,14 @@ footer strong{color:var(--ink)}
   Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) {
     b.addEventListener("click", function () { var v = b.getAttribute("data-view"); if (location.hash !== "#" + v) location.hash = v; else show(v); });
   });
-  if (data.archived) {  // a past page shows its own edition only
-    document.querySelector(".tabs").hidden = true;
+  if (data.archived) {
+    ["sources", "runs", "past"].forEach(function (v) { document.getElementById("tab-" + v).hidden = true; });
+    document.querySelector(".tabs").hidden = !data.trail;
     document.getElementById("healthpill").hidden = true;
     document.getElementById("latest").hidden = false;
-    show("today");
-  } else {
-    window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
-    show(location.hash.slice(1));
   }
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
+  show(location.hash.slice(1));
 
   // Footer, code link, saving ratings and add-source
   var repo = typeof cfg.repo_url === "string" && cfg.repo_url.indexOf("https://github.com/") === 0 ? cfg.repo_url : "";

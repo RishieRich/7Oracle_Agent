@@ -1,13 +1,13 @@
 """Code nodes: the first and the last step of a run. `recall` loads what earlier days left behind,
 `learn` stores what today adds. The daily loop is closed here, by memory."""
 
-from collections import Counter
 from datetime import date
 
 from langgraph.runtime import Runtime
 
 from brief import memory
 from brief.config import now
+from brief.nodes.trail import first_faults
 from brief.state import Context, RunState
 from brief.tools.facts import norm_url
 
@@ -26,7 +26,7 @@ def learn(state: RunState, runtime: Runtime[Context]):
     """A rejected edition teaches too: its faults are stored, its stories are not."""
     settings, draft = runtime.context.settings, state["draft"]
     today = date.fromisoformat(draft["date"])
-    memory.remember_faults(settings.memory_db, Counter(state.get("faults", [])), today)
+    memory.remember_faults(settings.memory_db, first_faults(state), today)
     if not state["failures"]:
         titles = {norm_url(p["url"]): item["title"] for item in draft["must"] for p in [item, *item["also"]]}
         memory.remember(settings.memory_db, titles, today)
