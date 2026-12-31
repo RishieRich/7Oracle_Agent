@@ -19,7 +19,7 @@ def load(state: ItemState, runtime: Runtime[Context]):
     # the writer and the checker both work from this text, so a true date or source is never a fault
     origin = f"{post['source']}, {day.day} {day:%B %Y}"
     text = "\n".join(filter(None, [origin, post["title"], post["summary"], page]))
-    return {"source_text": text, "limit_note": note}
+    return {"source_text": text, "limit_note": note, "words": len((page or "").split())}
 
 
 def finish(state: ItemState):
@@ -40,5 +40,7 @@ def finish(state: ItemState):
         "thin": bool(note),
         "note": note,
         "rewrites": state["attempts"] - 1,
+        "words": state["words"],
+        "checks": state["checks"],
     }
     return {"items": [item]}

@@ -70,15 +70,15 @@ def problem(fault: str, fix: str) -> dict:
     return {"fault": fault, "fix": fix}
 
 
-def kinds(feedback: list[dict], attempt: int) -> list[str]:
-    """What memory learns from a check: each kind once, and first drafts only."""
-    return sorted({p["fault"] for p in feedback}) if attempt == 1 else []
+def kinds(feedback: list[dict]) -> list[str]:
+    """What is kept of a check: each kind of fault once, and none of the words."""
+    return sorted({p["fault"] for p in feedback})
 
 
 def node(state: ItemState, runtime: Runtime[Context]):
     draft = state["draft"]
     feedback = verify(runtime.context, state["source_text"], draft["blurb"], draft["why"])
-    return {"feedback": feedback, "faults": kinds(feedback, state["attempts"])}
+    return {"feedback": feedback, "checks": [kinds(feedback)]}
 
 
 def route(state: ItemState, runtime: Runtime[Context]) -> str:

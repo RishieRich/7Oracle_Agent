@@ -8,10 +8,9 @@ from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from typing import Annotated, TypedDict
 
-from langchain_core.callbacks import UsageMetadataCallbackHandler
-
 from brief.config import Settings
 from brief.tools import feeds, pages
+from brief.tracing import Usage
 
 
 class RunState(TypedDict, total=False):
@@ -23,7 +22,8 @@ class RunState(TypedDict, total=False):
     health: list[dict]
     picks: dict
     items: Annotated[list[dict], operator.add]  # one per must-read, appended by the fan-out
-    faults: Annotated[list[str], operator.add]  # kinds of fault in first drafts, from every check
+    ranked: int  # posts the ranker read
+    checks: Annotated[list[list[str]], operator.add]  # kinds of fault in each editor's draft, in order
     editorial: dict
     edit_feedback: list[dict]
     edit_attempts: int
@@ -37,17 +37,17 @@ class ItemState(TypedDict, total=False):
     candidate: dict
     lessons: list[str]
     source_text: str
+    words: int  # read from the post's page
     limit_note: str
     draft: dict
     feedback: list[dict]  # from the checker: {"fault": kind, "fix": what is wrong}
     attempts: int
+    checks: Annotated[list[list[str]], operator.add]  # kinds of fault in each draft, in order
     items: Annotated[list[dict], operator.add]
-    faults: Annotated[list[str], operator.add]
 
 
 class ItemOutput(TypedDict):
     items: Annotated[list[dict], operator.add]
-    faults: Annotated[list[str], operator.add]
 
 
 class BudgetSpent(RuntimeError):
@@ -62,7 +62,7 @@ class Context:
     offline: bool = False
     fetch_feed: Callable = feeds.get
     fetch_page: Callable = pages.fetch_text
-    usage: UsageMetadataCallbackHandler | None = None
+    usage: Usage | None = None
     started: float = field(default_factory=time.time)
     max_calls: int | None = None  # evals have no limit
     calls: Iterator[int] = field(default_factory=lambda: itertools.count(1))

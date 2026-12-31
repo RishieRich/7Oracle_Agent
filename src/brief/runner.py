@@ -1,6 +1,5 @@
 """One run: build the context, attach tracing, and checkpoint every step."""
 
-from langchain_core.callbacks import UsageMetadataCallbackHandler
 from langgraph.checkpoint.sqlite import SqliteSaver
 
 from brief import tracing
@@ -16,7 +15,7 @@ def new_run_id() -> str:
 def run_brief(settings: Settings, run_id: str, *, resume: bool = False, **context) -> dict:
     """Returns the final state. `resume` continues a stopped run from its last checkpoint."""
     settings.state_dir.mkdir(parents=True, exist_ok=True)
-    usage = UsageMetadataCallbackHandler()
+    usage = tracing.Usage()
     config = {
         "configurable": {"thread_id": run_id},
         "callbacks": [usage, *tracing.callbacks()],

@@ -5,12 +5,12 @@ import os
 import re
 import time
 from base64 import b64encode
-from collections import Counter
 from hashlib import sha256
 
 from langgraph.runtime import Runtime
 
 from brief.config import ROOT, Settings, now
+from brief.nodes.trail import first_faults, trail
 from brief.state import Context, RunState
 
 
@@ -78,7 +78,7 @@ def record_run(context: Context, state: RunState, status: str) -> list[dict]:
         "tokens": sum(model["total_tokens"] for model in used),
         "rewrites": sum(i["rewrites"] for i in items) + max(state.get("edit_attempts", 0) - 1, 0),
         "thin": sum(item["thin"] for item in items),
-        "faults": dict(Counter(state.get("faults", []))),
+        "faults": dict(first_faults(state)),
         "lessons": state["lessons"],
         "failures": state.get("failures", []),
     }
@@ -88,7 +88,8 @@ def record_run(context: Context, state: RunState, status: str) -> list[dict]:
 
 
 def publish(state: RunState, runtime: Runtime[Context]):
-    settings, draft = runtime.context.settings, state["draft"]
+    settings = runtime.context.settings
+    draft = state["draft"] | {"trail": trail(state, runtime.context.usage)}
     runs = record_run(runtime.context, state, "published")
     write_json(settings.data_dir / f"{draft['date']}.json", draft | {"candidates": state["candidates"]})
     write_page(settings, f"{draft['date']}.html", draft | {"archived": True})

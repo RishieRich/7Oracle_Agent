@@ -14,7 +14,7 @@ Nothing an agent writes reaches the page until it has been checked.
 
 [Try it](#try-it-in-a-minute) · [How it works](#how-it-works) · [The agents](#the-agents) · [Loops](#loops-that-learn) · [Practices](#engineering-practices) · [Evals](#evals-who-judges-whom) · [Security](#security-built-to-be-attacked) · [Go live](#put-it-online)
 
-<img src="assets/brief.png" alt="The published page: the date over a sunrise, tabs for sources, the run log and past editions, and the first must-read" width="820">
+<img src="assets/brief.png" alt="The published page: the date over a sunrise, tabs, and the first must-read" width="820">
 
 *A sample edition, made offline from sample posts.*
 
@@ -29,6 +29,7 @@ Every morning it reads 33 AI sources and publishes one page:
 - **One entry per story**, with links to everyone else who covered it
 - **No repeats for a week**, unless there is real news
 - **Every past edition**, on its own page
+- **A look behind the scenes:** the path that edition took from agent to agent, with a replay
 - **An open run log:** which sources failed, which mistakes were caught, how many tokens it used
 
 If an edition breaks a rule, it is not published and the last good page stays up.
@@ -60,6 +61,11 @@ This runs the whole system on sample posts with stand-in models. Open `build/off
 number, and has the last word.
 
 ![The flow of a morning: recall and collect, then rank, then one review per story with a write and check loop, then edit and proof, then the gate, which publishes or keeps the last good page, then learn, which feeds the next morning](assets/flow.svg)
+
+Every edition shows the path it really took, in its **Behind the scenes** tab. Press Replay and the steps light up in order.
+In this sample two stories had drafts that failed the check, and one ended with the source's own words:
+
+<img src="assets/behind.png" alt="The path of one edition: memory, collector and ranker, then a column per story with its drafts and checks, some failed and rewritten, then the editor, the gate and the published page" width="620">
 
 <details>
 <summary>The exact graph, as LangGraph compiles it</summary>
@@ -215,7 +221,7 @@ If a run stops part way, it prints a `--resume` command that continues from the 
 ```text
 src/brief/     graph.py is the whole system on one page
   agents/      rank, write, check, edit: each has its code and its prompt
-  nodes/       the steps that are plain code: memory, collect, item, gate, publish
+  nodes/       the steps that are plain code: memory, collect, item, gate, trail, publish
   tools/       feeds, pages and fact checks, with no model calls
 config/        sources, reader, lessons, budgets, model suites
 specs/         what each part must do, written before the code

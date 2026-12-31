@@ -61,10 +61,10 @@ def proof(state: RunState, runtime: Runtime[Context]):
         return {"edit_feedback": []}
     advice = "\n".join(filter(None, [text["action_title"], text["action_text"], text["thought"]]))
     feedback = verify(runtime.context, as_text(items), text["summary"], advice)
-    learned = {"faults": kinds(feedback, state["edit_attempts"])}
+    checks = {"checks": [kinds(feedback)]}
     if feedback and state["edit_attempts"] > runtime.context.settings.pipeline["max_rewrites"]:
-        return {"editorial": plain(items).model_dump(), "edit_feedback": []} | learned
-    return {"edit_feedback": feedback} | learned
+        return {"editorial": plain(items).model_dump(), "edit_feedback": []} | checks
+    return {"edit_feedback": feedback} | checks
 
 
 def route(state: RunState) -> str:

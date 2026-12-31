@@ -32,7 +32,7 @@ uv run python -m evals.run_evals e1 e7 # these need no keys; the others do
 | --- | --- |
 | `src/brief/graph.py` | wiring only |
 | `src/brief/agents/<name>/` | `agent.py` (schema, offline stub, node) and `prompt.md` |
-| `src/brief/nodes/` | code-only steps: memory, collect, item, gate, publish |
+| `src/brief/nodes/` | code-only steps: memory, collect, item, gate, trail, publish |
 | `src/brief/tools/` | web (the only way out), feeds, pages, facts. No model calls here |
 | `config/` | sources, reader, lessons, pipeline budgets, and `models/` with one file per suite |
 | `assets/` | the README screenshot and pictures. The pictures are SVG: edit their text by hand |
