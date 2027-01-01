@@ -1,0 +1,892 @@
+{
+ "date": "2027-01-01",
+ "updated": "01 Jan 2027, 12:55 IST",
+ "summary": "xAI has launched a beta of Grok 5, which according to xAI matches or exceeds competing frontier systems on internal benchmarks, while Hugging Face announced Agentic Resource Discovery 1.0 to connect agents directly to external public data sources.",
+ "thought": "True comprehension grows when we shift from hoarding static information to mastering targeted inquiry.",
+ "covers": "30–31 Dec",
+ "must": [
+  {
+   "id": "c008",
+   "title": "Introducing Grok 5",
+   "url": "https://spacexsi.com/news/grok-5",
+   "source": "xAI",
+   "date": "2026-12-31",
+   "lab": "others",
+   "blurb": "xAI has launched a beta of Grok 5, a 1.8 trillion parameter looped transformer model trained on 100 trillion tokens for engineering, coding, and knowledge tasks. According to xAI, the model matches or exceeds competing frontier systems on internal SpaceX and Tesla benchmarks while costing less on enterprise document tasks than models such as Claude Fable 5.2.",
+   "why": "As you architect enterprise agent systems around Claude, this release provides another frontier alternative to evaluate for document analysis and complex reasoning workloads. Monitoring its reported cost efficiencies and agent orchestration methods can help inform your multi-model governance and routing strategies.",
+   "checked": true,
+   "thin": false,
+   "note": "",
+   "rewrites": 0,
+   "words": 1210,
+   "checks": [
+    []
+   ],
+   "also": [
+    {
+     "title": "[AINews] Grok 5 beats Neon, puts SpaceXSI back on the frontier: #3 overall, #1 in knowledge work and AI research",
+     "url": "https://latent.space/p/ainews-grok-5/",
+     "date": "2027-01-01",
+     "source": "Latent Space"
+    },
+    {
+     "title": "Grok 5 and River-1-Base",
+     "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+     "date": "2027-01-01",
+     "source": "Simon Willison"
+    },
+    {
+     "title": "Grok 5 beta 🤖, Anthropic prioritizes security 🔒, Qwen-Image-3.5 🎨",
+     "url": "https://tldr.tech/ai/2026-12-31",
+     "date": "2026-12-31",
+     "source": "TLDR AI (daily)"
+    }
+   ]
+  },
+  {
+   "id": "c019",
+   "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+   "url": "https://huggingface.co/blog/agentic-resource-discovery",
+   "source": "Hugging Face",
+   "date": "2026-12-30",
+   "lab": "others",
+   "blurb": "Hugging Face announced Agentic Resource Discovery 1.0 and the Open Knowledge Format, pairing them with Banyan to index over 125,000 public variables from sources like the SEC and the World Bank. Instead of storing entire datasets, the protocol shares structured variable definitions and query instructions so agents can pull live data directly from original publishers.",
+   "why": "You can apply this architecture to federate private enterprise warehouse catalogs with external data without bloating your agent context windows. It also helps you enforce dataset governance and access permissions while letting agents pinpoint the exact variables they need.",
+   "checked": true,
+   "thin": false,
+   "note": "",
+   "rewrites": 1,
+   "words": 1168,
+   "checks": [
+    [
+     "added"
+    ],
+    []
+   ],
+   "also": []
+  }
+ ],
+ "action": {
+  "title": "Test Agentic Variable Querying",
+  "text": "Provide your agent with structured variable definitions and query instructions from the Open Knowledge Format, and see whether it retrieves live data directly from original publishers without loading entire datasets into context.",
+  "url": "https://huggingface.co/blog/agentic-resource-discovery"
+ },
+ "radar": [
+  {
+   "lab": "others",
+   "name": "Across the field",
+   "items": [
+    {
+     "title": "Gemini code stolen 🔓, pass@k effectiveness 🧠, predictions for 2027 🔮",
+     "url": "https://tldr.tech/ai/2026-12-30",
+     "date": "2026-12-30"
+    }
+   ]
+  }
+ ],
+ "learn": [
+  {
+   "title": "The State of LLMs 2026: What Changed, What Worked, and What’s Next",
+   "url": "https://magazine.sebastianraschka.com/p/the-state-of-llms-2026",
+   "date": "2026-12-31",
+   "who": "Sebastian Raschka",
+   "initials": "SR",
+   "blurb": "A (Mostly) Technical Recap of 2026’s AI Highlights and My Predictions for 2027"
+  },
+  {
+   "title": "How AI Agents are Transforming Healthcare | Dhruv Parthasarathy, Commure",
+   "url": "https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/",
+   "date": "2026-12-31",
+   "who": "Latent Space",
+   "initials": "LS",
+   "blurb": "Why General Catalyst bought a $515M hospital system as a test bed, how AI agents are taking over healthcare billing, and why insurance companies are fighting back with agents of their own"
+  },
+  {
+   "title": "2026 Interconnects year in review",
+   "url": "https://www.interconnects.ai/p/2026-interconnects-year-in-review",
+   "date": "2026-12-30",
+   "who": "Interconnects (Nathan Lambert)",
+   "initials": "I",
+   "blurb": "Four years writing every week about AI."
+  }
+ ],
+ "health": {
+  "run_at": "01 Jan 2027, 12:55 IST",
+  "window_days": 2,
+  "sources": [
+   {
+    "id": "anthropic-news",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 2,
+    "mirrors_total": 2,
+    "latest": "2026-12-21",
+    "new": 0,
+    "entries": 376,
+    "complete_pct": 100,
+    "seconds": 0.2
+   },
+   {
+    "id": "anthropic-research",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 2,
+    "mirrors_total": 2,
+    "latest": "2026-12-23",
+    "new": 0,
+    "entries": 291,
+    "complete_pct": 100,
+    "seconds": 0.1
+   },
+   {
+    "id": "anthropic-engineering",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2026-11-25",
+    "new": 0,
+    "entries": 30,
+    "complete_pct": 100,
+    "seconds": 0.1
+   },
+   {
+    "id": "anthropic-red",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2026-12-22",
+    "new": 0,
+    "entries": 44,
+    "complete_pct": 100,
+    "seconds": 0.1
+   },
+   {
+    "id": "claude-articles",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 2,
+    "mirrors_total": 2,
+    "latest": "2026-12-21",
+    "new": 0,
+    "entries": 407,
+    "complete_pct": 100,
+    "seconds": 0.3
+   },
+   {
+    "id": "claude-changelog",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2026-12-22",
+    "new": 0,
+    "entries": 392,
+    "complete_pct": 100,
+    "seconds": 0.3
+   },
+   {
+    "id": "openai",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2026-12-30",
+    "new": 1,
+    "entries": 1545,
+    "complete_pct": 100,
+    "seconds": 0.7
+   },
+   {
+    "id": "google-ai",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2026-12-22",
+    "new": 0,
+    "entries": 10,
+    "complete_pct": 100,
+    "seconds": 0.1
+   },
+   {
+    "id": "meta-ai",
+    "status": "quiet",
+    "detail": "no posts in 158 days",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2026-07-27",
+    "new": 0,
+    "entries": 88,
+    "complete_pct": 100,
+    "seconds": 0.3
+   },
+   {
+    "id": "xai",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 2,
+    "mirrors_total": 2,
+    "latest": "2026-12-31",
+    "new": 1,
+    "entries": 123,
+    "complete_pct": 100,
+    "seconds": 0.3
+   },
+   {
+    "id": "mistral",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 2,
+    "mirrors_total": 2,
+    "latest": "2026-12-22",
+    "new": 0,
+    "entries": 203,
+    "complete_pct": 100,
+    "seconds": 0.2
+   },
+   {
+    "id": "cohere",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 2,
+    "mirrors_total": 2,
+    "latest": "2026-12-23",
+    "new": 0,
+    "entries": 454,
+    "complete_pct": 100,
+    "seconds": 0.3
+   },
+   {
+    "id": "ai2",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2026-12-31",
+    "new": 2,
+    "entries": 9,
+    "complete_pct": 100,
+    "seconds": 0.2
+   },
+   {
+    "id": "cursor",
+    "status": "quiet",
+    "detail": "no posts in 48 days",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2026-11-13",
+    "new": 0,
+    "entries": 30,
+    "complete_pct": 100,
+    "seconds": 0.1
+   },
+   {
+    "id": "perplexity",
+    "status": "quiet",
+    "detail": "no posts in 86 days",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2026-10-07",
+    "new": 0,
+    "entries": 191,
+    "complete_pct": 100,
+    "seconds": 0.2
+   },
+   {
+    "id": "ollama",
+    "status": "quiet",
+    "detail": "no posts in 46 days",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2026-11-16",
+    "new": 0,
+    "entries": 64,
+    "complete_pct": 100,
+    "seconds": 0.2
+   },
+   {
+    "id": "goodfire",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2026-12-23",
+    "new": 0,
+    "entries": 53,
+    "complete_pct": 100,
+    "seconds": 0.2
+   },
+   {
+    "id": "transluce",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2026-12-18",
+    "new": 0,
+    "entries": 43,
+    "complete_pct": 100,
+    "seconds": 0.1
+   },
+   {
+    "id": "tldr-ai",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2026-12-31",
+    "new": 2,
+    "entries": 20,
+    "complete_pct": 100,
+    "seconds": 0.2
+   },
+   {
+    "id": "deepmind",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2026-12-27",
+    "new": 0,
+    "entries": 100,
+    "complete_pct": 100,
+    "seconds": 0.3
+   },
+   {
+    "id": "google-research",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2026-12-23",
+    "new": 0,
+    "entries": 100,
+    "complete_pct": 100,
+    "seconds": 0.5
+   },
+   {
+    "id": "nvidia",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2026-12-18",
+    "new": 0,
+    "entries": 100,
+    "complete_pct": 100,
+    "seconds": 0.8
+   },
+   {
+    "id": "huggingface",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2026-12-30",
+    "new": 1,
+    "entries": 100,
+    "complete_pct": 100,
+    "seconds": 0.3
+   },
+   {
+    "id": "msr",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2026-12-14",
+    "new": 0,
+    "entries": 10,
+    "complete_pct": 100,
+    "seconds": 0.3
+   },
+   {
+    "id": "raschka",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2026-12-31",
+    "new": 1,
+    "entries": 20,
+    "complete_pct": 100,
+    "seconds": 0.3
+   },
+   {
+    "id": "karpathy",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2026-10-31",
+    "new": 0,
+    "entries": 10,
+    "complete_pct": 100,
+    "seconds": 0.3
+   },
+   {
+    "id": "willison",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2027-01-01",
+    "new": 7,
+    "entries": 30,
+    "complete_pct": 100,
+    "seconds": 0.2
+   },
+   {
+    "id": "lilianweng",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2026-07-04",
+    "new": 0,
+    "entries": 53,
+    "complete_pct": 100,
+    "seconds": 0.2
+   },
+   {
+    "id": "latent-space",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2027-01-01",
+    "new": 6,
+    "entries": 20,
+    "complete_pct": 100,
+    "seconds": 0.4
+   },
+   {
+    "id": "interconnects",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2026-12-30",
+    "new": 1,
+    "entries": 20,
+    "complete_pct": 100,
+    "seconds": 0.2
+   },
+   {
+    "id": "import-ai",
+    "status": "quiet",
+    "detail": "no posts in 24 days",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2026-12-07",
+    "new": 0,
+    "entries": 10,
+    "complete_pct": 100,
+    "seconds": 0.2
+   },
+   {
+    "id": "hamel",
+    "status": "ok",
+    "detail": "",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2026-12-17",
+    "new": 0,
+    "entries": 20,
+    "complete_pct": 100,
+    "seconds": 0.1
+   },
+   {
+    "id": "chip-huyen",
+    "status": "quiet",
+    "detail": "no posts in 715 days",
+    "mirrors_ok": 1,
+    "mirrors_total": 1,
+    "latest": "2025-01-16",
+    "new": 0,
+    "entries": 10,
+    "complete_pct": 100,
+    "seconds": 0.2
+   }
+  ]
+ },
+ "trail": {
+  "recalled": 5,
+  "lessons": [],
+  "posts": 29,
+  "new": 22,
+  "ranked": 24,
+  "checks": [
+   []
+  ],
+  "models": {
+   "rank": [
+    "gemini-3.5-flash-lite"
+   ],
+   "write": [
+    "gemini-3.8-flash"
+   ],
+   "check": [
+    "openai/gpt-oss-120b"
+   ],
+   "edit": [
+    "gemini-3.8-flash"
+   ],
+   "proof": [
+    "openai/gpt-oss-120b"
+   ]
+  }
+ },
+ "candidates": [
+  {
+   "id": "c001",
+   "source_id": "latent-space",
+   "digest": false,
+   "source": "Latent Space",
+   "group": "people",
+   "title": "[AINews] Grok 5 beats Neon, puts SpaceXSI back on the frontier: #3 overall, #1 in knowledge work and AI research",
+   "url": "https://latent.space/p/ainews-grok-5/",
+   "date": "2027-01-01",
+   "summary": "December 31, 2026 — Grok 5 takes #1 on FrontierRSI. Would it still win if we dropped the four tasks Claude refused?",
+   "fresh": true
+  },
+  {
+   "id": "c002",
+   "source_id": "willison",
+   "digest": false,
+   "source": "Simon Willison",
+   "group": "people",
+   "title": "Quoting Ben Collins",
+   "url": "https://simonwillison.net/2027/Jan/1/ben-collins/",
+   "date": "2027-01-01",
+   "summary": "The best New Years Resolution I ever had was the year when I vowed if an article, song, joke, painting, TV show, movie, or anything moved me in some new or real way, I'd make a real effort to reach out to that person and let them know it made my life better. Many responded. It always made their day.",
+   "fresh": true
+  },
+  {
+   "id": "c003",
+   "source_id": "willison",
+   "digest": false,
+   "source": "Simon Willison",
+   "group": "people",
+   "title": "unkernel",
+   "url": "https://simonwillison.net/2026/Dec/31/unkernel/",
+   "date": "2027-01-01",
+   "summary": "unkernel unkernel describes itself as \"a real Linux kernel, compiled to WebAssembly\". It's a new project from Pooya Parsa , who has serious open source credentials as maintainer/creator of Nitro , H3 , and UnJS . I've previously experimented with v86 for running Linux in WebAssembly, but that projec",
+   "fresh": true
+  },
+  {
+   "id": "c004",
+   "source_id": "willison",
+   "digest": false,
+   "source": "Simon Willison",
+   "group": "people",
+   "title": "Grok 5 and River-1-Base",
+   "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+   "date": "2027-01-01",
+   "summary": "It's the last day of 2026 and two separate labs are rushing out one last model. SpaceX Super Intelligence (they embraced the \"SI\" embarrassment by renaming from SpaceXSI earlier this year - the name switched in their Terms of Service on October 12th ) just announced Grok 5 . Their internal benchmark",
+   "fresh": true
+  },
+  {
+   "id": "c005",
+   "source_id": "latent-space",
+   "digest": false,
+   "source": "Latent Space",
+   "group": "people",
+   "title": "Creating Luck and Latent Space ft Gergely Orosz and 2026 Greatest Hits (Year in Review)",
+   "url": "https://latent.space/p/2026-recap/",
+   "date": "2027-01-01",
+   "summary": "I spent a year tweeting about JavaScript, TypeScript and React. Crickets. Then I watched JSConf Iceland from home, wrote up Dan Abramov’s React Suspense demo and Dan shared it. Was that luck? Gergely Orosz (@GergelyOrosz) (",
+   "fresh": true
+  },
+  {
+   "id": "c006",
+   "source_id": "raschka",
+   "digest": false,
+   "source": "Sebastian Raschka",
+   "group": "people",
+   "title": "The State of LLMs 2026: What Changed, What Worked, and What’s Next",
+   "url": "https://magazine.sebastianraschka.com/p/the-state-of-llms-2026",
+   "date": "2026-12-31",
+   "summary": "A (Mostly) Technical Recap of 2026’s AI Highlights and My Predictions for 2027",
+   "fresh": true
+  },
+  {
+   "id": "c007",
+   "source_id": "latent-space",
+   "digest": false,
+   "source": "Latent Space",
+   "group": "people",
+   "title": "[AINews] Alibaba ships the #3 Image model (and the #1 TTS model): Qwen Image 3.5 and Qwen Audio 4... but no longer open",
+   "url": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/",
+   "date": "2026-12-31",
+   "summary": "December 30, 2026 — Qwen Image 3.5 and Audio 4 TTS",
+   "fresh": true
+  },
+  {
+   "id": "c008",
+   "source_id": "xai",
+   "digest": false,
+   "source": "xAI",
+   "group": "others",
+   "title": "Introducing Grok 5",
+   "url": "https://spacexsi.com/news/grok-5",
+   "date": "2026-12-31",
+   "summary": "Our new frontier model for coding and knowledge work.",
+   "fresh": true
+  },
+  {
+   "id": "c009",
+   "source_id": "ai2",
+   "digest": false,
+   "source": "Ai2",
+   "group": "others",
+   "title": "Introducing Vernier, our new model that learns how the land shapes surface weather at high resolutions",
+   "url": "https://allenai.org/blog/weather-downscaling",
+   "date": "2026-12-31",
+   "summary": "Vernier increases the resolution of NOAA’s operational forecasts 30-fold, using OlmoEarth embeddings and terrain,…",
+   "fresh": true
+  },
+  {
+   "id": "c010",
+   "source_id": "ai2",
+   "digest": false,
+   "source": "Ai2",
+   "group": "others",
+   "title": "Training the next Olmo with Google Cloud TPUs",
+   "url": "https://allenai.org/blog/google-cloud-neurips",
+   "date": "2026-12-31",
+   "summary": "At NeurIPS, we’re sharing early results from our research collaboration with Google Cloud and fresh insights from…",
+   "fresh": true
+  },
+  {
+   "id": "c011",
+   "source_id": "tldr-ai",
+   "digest": true,
+   "source": "TLDR AI (daily)",
+   "group": "others",
+   "title": "Grok 5 beta 🤖, Anthropic prioritizes security 🔒, Qwen-Image-3.5 🎨",
+   "url": "https://tldr.tech/ai/2026-12-31",
+   "date": "2026-12-31",
+   "summary": "",
+   "fresh": true
+  },
+  {
+   "id": "c012",
+   "source_id": "latent-space",
+   "digest": false,
+   "source": "Latent Space",
+   "group": "people",
+   "title": "How AI Agents are Transforming Healthcare | Dhruv Parthasarathy, Commure",
+   "url": "https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/",
+   "date": "2026-12-31",
+   "summary": "Why General Catalyst bought a $515M hospital system as a test bed, how AI agents are taking over healthcare billing, and why insurance companies are fighting back with agents of their own",
+   "fresh": true
+  },
+  {
+   "id": "c013",
+   "source_id": "willison",
+   "digest": false,
+   "source": "Simon Willison",
+   "group": "people",
+   "title": "Quoting Helen Toner",
+   "url": "https://simonwillison.net/2026/Dec/30/helen-toner/",
+   "date": "2026-12-30",
+   "summary": "If Google's model weights were not stolen, they should make that crystal clear immediately. The current announcement makes it sound like the weights might indeed have been taken, which would be the first known case of this happening to a leading AI company. — Helen Toner , responding to Google's fru",
+   "fresh": true
+  },
+  {
+   "id": "c014",
+   "source_id": "latent-space",
+   "digest": false,
+   "source": "Latent Space",
+   "group": "people",
+   "title": "[AINews] AI Engineer Europe: the Major Themes of 2027",
+   "url": "https://latent.space/p/ainews-gemini-4-breach/",
+   "date": "2026-12-30",
+   "summary": "December 29, 2026 — CFP closes tomorrow!",
+   "fresh": true
+  },
+  {
+   "id": "c015",
+   "source_id": "willison",
+   "digest": false,
+   "source": "Simon Willison",
+   "group": "people",
+   "title": "Jarvis",
+   "url": "https://simonwillison.net/2026/Dec/30/jarvis/",
+   "date": "2026-12-30",
+   "summary": "Using OpenAI's Skydive to voice control Bambu Studio on my Mac, describing a simple 3D object out loud which it then models and sends to the printer , is the most Tony Stark Jarvis experience I've ever had. Tags: generative-ai , openai , 3d-printing , ai , llms",
+   "fresh": true
+  },
+  {
+   "id": "c016",
+   "source_id": "willison",
+   "digest": false,
+   "source": "Simon Willison",
+   "group": "people",
+   "title": "Quoting Amos Wenger",
+   "url": "https://simonwillison.net/2026/Dec/30/amos-wenger/",
+   "date": "2026-12-30",
+   "summary": "I did enjoy writing code by hand, just like I enjoyed arguing over the merits of zero-based indexing over one-based indexing, in my twenties. Your mileage may vary: you’re entitled to your own deeply held convictions no matter your age. For me, it feels like I’ve graduated to a new level of agency. ",
+   "fresh": true
+  },
+  {
+   "id": "c017",
+   "source_id": "openai",
+   "digest": false,
+   "source": "OpenAI News",
+   "group": "openai",
+   "title": "OpenAI for Developers in 2025",
+   "url": "https://developers.openai.com/blog/openai-for-developers-2025",
+   "date": "2026-12-30",
+   "summary": "A year-end roundup of the biggest model, API, and platform shifts for building production-grade agents.",
+   "fresh": true
+  },
+  {
+   "id": "c018",
+   "source_id": "tldr-ai",
+   "digest": true,
+   "source": "TLDR AI (daily)",
+   "group": "others",
+   "title": "Gemini code stolen 🔓, pass@k effectiveness 🧠, predictions for 2027 🔮",
+   "url": "https://tldr.tech/ai/2026-12-30",
+   "date": "2026-12-30",
+   "summary": "",
+   "fresh": true
+  },
+  {
+   "id": "c019",
+   "source_id": "huggingface",
+   "digest": false,
+   "source": "Hugging Face",
+   "group": "others",
+   "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+   "url": "https://huggingface.co/blog/agentic-resource-discovery",
+   "date": "2026-12-30",
+   "summary": "",
+   "fresh": true
+  },
+  {
+   "id": "c020",
+   "source_id": "latent-space",
+   "digest": false,
+   "source": "Latent Space",
+   "group": "people",
+   "title": "The Future of Computing Is a Conversation — Kwindla Hultman Kramer, Deepgram",
+   "url": "https://latent.space/p/dailygram/",
+   "date": "2026-12-30",
+   "summary": "You ask a conference concierge which talk to go to next. It finds the right session and gives you the right room number. How long did you spend listening to dead air? Kwindla Hultman Kramer, co-founder of Daily and Head of Open Source at Deepgram, bui...",
+   "fresh": true
+  },
+  {
+   "id": "c021",
+   "source_id": "interconnects",
+   "digest": false,
+   "source": "Interconnects (Nathan Lambert)",
+   "group": "people",
+   "title": "2026 Interconnects year in review",
+   "url": "https://www.interconnects.ai/p/2026-interconnects-year-in-review",
+   "date": "2026-12-30",
+   "summary": "Four years writing every week about AI.",
+   "fresh": true
+  },
+  {
+   "id": "c022",
+   "source_id": "willison",
+   "digest": false,
+   "source": "Simon Willison",
+   "group": "people",
+   "title": "Datasette video advent calendar retrospective",
+   "url": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
+   "date": "2026-12-30",
+   "summary": "From December 1st to 25th I published a short daily video illustrating one of the features that we added to the Datasette ecosystem of tools over the course of 2026. I recorded 22 of these videos and Alex Garcia made the other 3. Here's a retrospective on the Datasette advent calendar project. Proje",
+   "fresh": true
+  },
+  {
+   "id": "c023",
+   "source_id": "latent-space",
+   "digest": false,
+   "source": "Latent Space",
+   "group": "people",
+   "title": "[AINews] #DeClaude — Developer sentiment toward Anthropic hits a new low... as $ANT passes $2 Trillion",
+   "url": "https://latent.space/p/ainews-declaude/",
+   "date": "2026-12-29",
+   "summary": "December 28, 2026 — Gergely Orosz uninstalls Claude Desktop. Three of the top four stories on Hacker News were about Anthropic.",
+   "fresh": false
+  },
+  {
+   "id": "c024",
+   "source_id": "latent-space",
+   "digest": false,
+   "source": "Latent Space",
+   "group": "people",
+   "title": "AI Media in 2026: The Rise of AI Entertainment and Interactive Worlds",
+   "url": "https://latent.space/p/ai-media-2026/",
+   "date": "2026-12-28",
+   "summary": "In 2026, AI songs went viral and AI microdramas topped viewing charts, while video models generated worlds you can explore in real time.",
+   "fresh": false
+  },
+  {
+   "id": "c025",
+   "source_id": "willison",
+   "digest": false,
+   "source": "Simon Willison",
+   "group": "people",
+   "title": "Publishing Git repos with a static site generator",
+   "url": "https://simonwillison.net/2026/Dec/27/git-repos-static/",
+   "date": "2026-12-27",
+   "summary": "Publishing Git repos with a static site generator Lovely piece of work by Alex Chan, who migrated their public projects from GitHub to their own static hosting by taking advantage of Git's \" dumb protocol \", which supports serving a read-only copy of a repository using static file served over HTTP. ",
+   "fresh": false
+  },
+  {
+   "id": "c026",
+   "source_id": "raschka",
+   "digest": false,
+   "source": "Sebastian Raschka",
+   "group": "people",
+   "title": "Is It Still Worth Learning to Code in the Age of AI?",
+   "url": "https://magazine.sebastianraschka.com/p/is-it-still-worth-learning-to-code-60925b42",
+   "date": "2026-12-22",
+   "summary": "I was recently a guest at a book club that was reading my book Build a Reasoning Model (From Scratch). One of the readers asked me, “Is it still worth learning to code?”",
+   "fresh": false
+  },
+  {
+   "id": "c027",
+   "source_id": "raschka",
+   "digest": false,
+   "source": "Sebastian Raschka",
+   "group": "people",
+   "title": "Looped Transformers, Qwen4 on the DGX Spark, and the Open-Weight Gap",
+   "url": "https://magazine.sebastianraschka.com/p/looped-transformers-qwen4-on-the-c1d704e3",
+   "date": "2026-12-22",
+   "summary": "Hi, I’m Sebastian Raschka.",
+   "fresh": false
+  },
+  {
+   "id": "c028",
+   "source_id": "interconnects",
+   "digest": false,
+   "source": "Interconnects (Nathan Lambert)",
+   "group": "people",
+   "title": "Anthropic’s guardrails against open science will rapidly increase AI risk",
+   "url": "https://www.interconnects.ai/p/anthropics-guardrails-against-open",
+   "date": "2026-12-19",
+   "summary": "Dear Anthropic: Knowledge in your hands isn’t safer than knowledge in ours. Safety is a problem you cannot solve on your own.",
+   "fresh": false
+  },
+  {
+   "id": "c029",
+   "source_id": "raschka",
+   "digest": false,
+   "source": "Sebastian Raschka",
+   "group": "people",
+   "title": "Looped Transformers, Qwen4 on the DGX Spark, and the Open-Weight Gap",
+   "url": "https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4",
+   "date": "2026-12-19",
+   "summary": "December 2026 LLM Research Roundup",
+   "fresh": false
+  }
+ ]
+}

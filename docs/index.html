@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mQuuO05xFX8bNby7cPRCvYPKML6AdreJEElEUICasJs='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ozsIfV/2dV0A/vevWcMRz1BOqurDBt6AbkZLwyYUAbI='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Frontier AI brief</title>
 <meta name="description" content="A daily AI brief: five ranked must-reads, one thing to try, and a lab radar.">
@@ -16,19 +16,19 @@
 <style>
 :root{
   --bg:#F6F4FB; --tint:#EDE9F7; --ink:#1D1A3A; --muted:#5C5878; --rule:#DCD6EC;
-  --sun:#F7A440; --num:#D9821A; --sun-ink:#8A4B00; --link:#3B3AA8; --visited:#6D4B9C; --done:#2E8B6A;
+  --sun:#F7A440; --num:#D9821A; --sun-ink:#8A4B00; --link:#3B3AA8; --visited:#6D4B9C; --done:#2E8B6A; --back:#B5452C;
   --sky-a:#1C1847; --sky-b:#3A2A7A; --sky-c:#8E4F9E; --sky-d:#F09A6A;
   --lab-anthropic:#D9861F; --lab-claude:#D94E7A; --lab-openai:#1E9A8F; --lab-google:#3F6FE0;
   --lab-nvidia:#5E9E2F; --lab-others:#7E5CE0; color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#110F25; --tint:#1A1735; --ink:#ECEAF7; --muted:#A7A3C4; --rule:#2B2850;
-  --sun:#FFB45C; --num:#FFB45C; --sun-ink:#FFCB8A; --link:#A9A8FF; --visited:#CDB2F5; --done:#5FD3A6;
+  --sun:#FFB45C; --num:#FFB45C; --sun-ink:#FFCB8A; --link:#A9A8FF; --visited:#CDB2F5; --done:#5FD3A6; --back:#FF9A7D;
   --lab-anthropic:#F2A64A; --lab-claude:#FF7FA3; --lab-openai:#49C9BD; --lab-google:#7FA2FF;
   --lab-nvidia:#93D35F; --lab-others:#AE95FF; color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#110F25; --tint:#1A1735; --ink:#ECEAF7; --muted:#A7A3C4; --rule:#2B2850;
-  --sun:#FFB45C; --num:#FFB45C; --sun-ink:#FFCB8A; --link:#A9A8FF; --visited:#CDB2F5; --done:#5FD3A6;
+  --sun:#FFB45C; --num:#FFB45C; --sun-ink:#FFCB8A; --link:#A9A8FF; --visited:#CDB2F5; --done:#5FD3A6; --back:#FF9A7D;
   --lab-anthropic:#F2A64A; --lab-claude:#FF7FA3; --lab-openai:#49C9BD; --lab-google:#7FA2FF;
   --lab-nvidia:#93D35F; --lab-others:#AE95FF; color-scheme:dark}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -155,7 +155,7 @@ footer{margin-top:3rem;padding-top:1.2rem;border-top:1px solid var(--rule);font:
 footer strong{color:var(--ink)}
 
 /* ---------- Tabs ---------- */
-.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:1.6rem 0 1.8rem;padding:.3rem;border-radius:999px;background:var(--tint);width:max-content;max-width:100%}
+.tabs{display:flex;gap:.4rem;flex-wrap:wrap;margin:1.6rem 0 1.8rem;padding:.3rem;border-radius:1.5rem;background:var(--tint);width:max-content;max-width:100%}
 .tabs button{appearance:none;border:0;background:transparent;color:var(--muted);cursor:pointer;font:650 .95rem/1 "Bricolage Grotesque",system-ui,sans-serif;padding:.65rem 1rem;border-radius:999px;transition:background .25s,color .25s}
 .tabs button[aria-selected="true"]{background:var(--bg);color:var(--ink);box-shadow:0 1px 0 var(--rule)}
 .tabs .count{display:inline-block;margin-left:.35rem;font-weight:700;color:var(--num)}
@@ -214,7 +214,41 @@ footer strong{color:var(--ink)}
 .runs .what{font:500 .85rem/1.4 "Bricolage Grotesque",system-ui,sans-serif;color:var(--muted)}
 .runs .score{font:800 1.3rem/1 "Bricolage Grotesque",system-ui,sans-serif;color:var(--done);align-self:center}
 
+/* ---------- Behind the scenes ---------- */
+.key{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.1rem;margin:0 0 1.6rem;font:500 .85rem/1.3 "Bricolage Grotesque",system-ui,sans-serif;color:var(--muted)}
+.key i{display:inline-block;width:.8rem;height:.8rem;border-radius:4px;margin-right:.4rem;vertical-align:-.08rem;border:1.5px solid var(--rule)}
+.key i.ai{background:color-mix(in srgb,var(--sun) 30%,var(--bg));border-color:var(--sun)}
+.key .readbtn{margin-left:auto}
+.path{--wire:color-mix(in srgb,var(--muted) 45%,var(--bg));font-family:"Bricolage Grotesque",system-ui,sans-serif}
+.step{appearance:none;display:block;position:relative;width:100%;max-width:27rem;margin:0 auto;padding:.7rem .95rem;text-align:left;cursor:pointer;
+  color:var(--ink);background:var(--bg);border:1.5px solid var(--rule);border-radius:14px;font:500 .9rem/1.4 "Bricolage Grotesque",system-ui,sans-serif;transition:opacity .3s,box-shadow .3s}
+.step.ai{background:color-mix(in srgb,var(--sun) 13%,var(--bg));border-color:color-mix(in srgb,var(--sun) 65%,var(--bg))}
+.step b{display:block;font-weight:700;font-size:1.02rem}
+.step small{display:block;color:var(--muted);font-size:.78rem;overflow-wrap:anywhere}
+.step .mark{font-weight:700;color:var(--done)}
+.step.back .mark{color:var(--back)}
+.step.back{border-color:var(--back);border-style:dashed}
+.step.on{box-shadow:0 0 0 3px color-mix(in srgb,var(--sun) 75%,transparent)}
+.path.playing .step:not(.seen){opacity:.22}
+.wire{width:1.5px;height:1.3rem;margin:0 auto;background:var(--wire)}
+.fan{display:block;width:100%;height:2.6rem}
+.fan path{fill:none;stroke:var(--wire);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.lanes{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+.lane-col{display:flex;flex-direction:column;align-items:center;padding:0 .2rem;min-width:0}
+.lane-col .num{font:800 1.5rem/1.1 "Bricolage Grotesque",system-ui,sans-serif;font-stretch:75%;color:var(--num)}
+.lane-col .wire{height:.8rem}
+.lane-col .wire:last-child{flex:1}
+.lane-col .step{max-width:8.5rem;padding:.45rem .25rem;text-align:center;border-radius:11px;font-size:.78rem;line-height:1.25}
+.lane-col .step b{font-size:.84rem}
+.now{position:sticky;bottom:.8rem;z-index:3;margin:1.6rem 0 0;padding:.8rem 1rem;border-radius:14px;background:var(--ink);color:var(--bg);font:500 .95rem/1.45 "Bricolage Grotesque",system-ui,sans-serif;min-height:4.4rem}
+.now b{display:block;font-weight:700}
+.tale{list-style:none;margin:0;padding:0}
+.tale li{display:grid;grid-template-columns:2rem 1fr;gap:0 .6rem;padding:.9rem 0;border-top:1px solid var(--rule)}
+.tale .num{font:800 1.5rem/1.1 "Bricolage Grotesque",system-ui,sans-serif;font-stretch:75%;color:var(--num)}
+.tale p{margin:.2rem 0 0;font-size:.95rem;line-height:1.5}
+
 @media (max-width:560px){
+  .lane-col .step{font-size:.68rem}.lane-col .step b{font-size:.7rem}
   ol.five>li{grid-template-columns:2.4rem 1fr}
   ol.five>li::before{font-size:2.3rem}
   .sun{right:-6%}
@@ -257,6 +291,7 @@ footer strong{color:var(--ink)}
 <main class="wrap">
   <nav class="tabs" role="tablist" aria-label="Brief sections">
     <button role="tab" id="tab-today" aria-controls="view-today" data-view="today">Today</button>
+    <button role="tab" id="tab-how" aria-controls="view-how" data-view="how" hidden>Behind the scenes</button>
     <button role="tab" id="tab-sources" aria-controls="view-sources" data-view="sources">Sources &amp; health<span class="count" id="tabcount"></span></button>
     <button role="tab" id="tab-runs" aria-controls="view-runs" data-view="runs">Run log</button>
     <button role="tab" id="tab-past" aria-controls="view-past" data-view="past">Past editions</button>
@@ -296,6 +331,15 @@ footer strong{color:var(--ink)}
 
     </div>
 
+  <div class="view" id="view-how" role="tabpanel" aria-labelledby="tab-how" hidden>
+    <h2>Behind the scenes<small>The path this edition took, from agent to agent. Tap a step to see what happened there.</small></h2>
+    <div class="key"><span><i class="ai"></i>AI agent</span><span><i></i>Plain code</span><button class="readbtn" id="replay" type="button">▶ Replay the run</button></div>
+    <div class="path" id="path"></div>
+    <div class="now" id="now" role="status"></div>
+    <h2>Story by story</h2>
+    <ol class="tale" id="tale"></ol>
+  </div>
+
   <div class="view" id="view-sources" role="tabpanel" aria-labelledby="tab-sources" hidden>
     <h2>Sources &amp; health<small id="healthsub"></small></h2>
     <div class="kpis" id="kpis"></div>
@@ -331,7 +375,7 @@ footer strong{color:var(--ink)}
 
 <script type="application/json" id="brief-config">{"sources": [{"id": "anthropic-news", "name": "Anthropic News", "group": "anthropic", "site": "https://www.anthropic.com/news", "feeds": ["https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/refs/heads/main/feeds/anthropic-news.xml", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_news.xml"], "stale_days": 30}, {"id": "anthropic-research", "name": "Anthropic Research", "group": "anthropic", "site": "https://www.anthropic.com/research", "feeds": ["https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/refs/heads/main/feeds/anthropic-research.xml", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_research.xml"], "stale_days": 30}, {"id": "anthropic-engineering", "name": "Anthropic Engineering", "group": "anthropic", "site": "https://www.anthropic.com/engineering", "feeds": ["https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_engineering.xml"], "stale_days": 45}, {"id": "anthropic-red", "name": "Anthropic Frontier Red Team", "group": "anthropic", "site": "https://red.anthropic.com", "feeds": ["https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_anthropic_red.xml"], "stale_days": 45}, {"id": "claude-articles", "name": "Claude articles", "group": "claude", "site": "https://claude.com/resources/articles", "feeds": ["https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/refs/heads/main/feeds/claude-news.xml", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_claude.xml"], "stale_days": 30}, {"id": "claude-changelog", "name": "Claude changelog", "group": "claude", "site": "https://claude.com/changelog", "feeds": ["https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_claude_changelog.xml"], "stale_days": 30}, {"id": "openai", "name": "OpenAI News", "group": "openai", "site": "https://openai.com/news/", "feeds": ["https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_openai_main.xml"], "stale_days": 30}, {"id": "google-ai", "name": "Google Developers (AI)", "group": "google", "site": "https://developers.googleblog.com/", "feeds": ["https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_google_ai.xml"], "stale_days": 30}, {"id": "meta-ai", "name": "Meta AI", "group": "others", "site": "https://ai.meta.com/blog/", "feeds": ["https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_meta_ai.xml"], "stale_days": 60}, {"id": "xai", "name": "xAI", "group": "others", "site": "https://x.ai/news", "feeds": ["https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/refs/heads/main/feeds/spacex-ai-news.xml", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_xainews.xml"], "stale_days": 60}, {"id": "mistral", "name": "Mistral AI", "group": "others", "site": "https://mistral.ai/news", "feeds": ["https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/refs/heads/main/feeds/mistral-news.xml", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_mistral.xml"], "stale_days": 30}, {"id": "cohere", "name": "Cohere", "group": "others", "site": "https://cohere.com/blog", "feeds": ["https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/refs/heads/main/feeds/cohere-blog.xml", "https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_cohere.xml"], "stale_days": 30}, {"id": "ai2", "name": "Ai2", "group": "others", "site": "https://allenai.org/news", "feeds": ["https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/refs/heads/main/feeds/allenai-news.xml"], "stale_days": 30}, {"id": "cursor", "name": "Cursor", "group": "others", "site": "https://cursor.com/blog", "feeds": ["https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_cursor.xml"], "stale_days": 45}, {"id": "perplexity", "name": "Perplexity", "group": "others", "site": "https://www.perplexity.ai/hub", "feeds": ["https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_perplexity_hub.xml"], "stale_days": 60}, {"id": "ollama", "name": "Ollama", "group": "others", "site": "https://ollama.com/blog", "feeds": ["https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_ollama.xml"], "stale_days": 45}, {"id": "goodfire", "name": "Goodfire", "group": "others", "site": "https://www.goodfire.com/research", "feeds": ["https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_goodfire.xml"], "stale_days": 45}, {"id": "transluce", "name": "Transluce", "group": "others", "site": "https://transluce.org", "feeds": ["https://raw.githubusercontent.com/Olshansk/rss-feeds/main/feeds/feed_transluce.xml"], "stale_days": 45}, {"id": "tldr-ai", "name": "TLDR AI (daily)", "group": "others", "digest": true, "site": "https://tldr.tech/ai", "feeds": ["https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/refs/heads/main/feeds/tldr-ai.xml"], "stale_days": 4}, {"id": "deepmind", "name": "Google DeepMind", "group": "google", "site": "https://deepmind.google/blog/", "feeds": ["https://deepmind.google/blog/rss.xml"], "stale_days": 30}, {"id": "google-research", "name": "Google Research", "group": "google", "site": "https://research.google/blog/", "feeds": ["https://research.google/blog/rss/"], "stale_days": 30}, {"id": "nvidia", "name": "NVIDIA Technical Blog", "group": "nvidia", "site": "https://developer.nvidia.com/blog/", "feeds": ["https://developer.nvidia.com/blog/feed/"], "stale_days": 14}, {"id": "huggingface", "name": "Hugging Face", "group": "others", "site": "https://huggingface.co/blog", "feeds": ["https://huggingface.co/blog/feed.xml"], "stale_days": 14}, {"id": "msr", "name": "Microsoft Research", "group": "others", "site": "https://www.microsoft.com/en-us/research/blog/", "feeds": ["https://www.microsoft.com/en-us/research/feed/"], "stale_days": 30}, {"id": "raschka", "name": "Sebastian Raschka", "group": "people", "site": "https://sebastianraschka.com/blog/", "feeds": ["https://magazine.sebastianraschka.com/feed"], "stale_days": 45}, {"id": "karpathy", "name": "Andrej Karpathy", "group": "people", "site": "https://karpathy.ai/", "feeds": ["https://karpathy.bearblog.dev/feed/"], "stale_days": 90}, {"id": "willison", "name": "Simon Willison", "group": "people", "site": "https://simonwillison.net/", "feeds": ["https://simonwillison.net/atom/everything/"], "stale_days": 7}, {"id": "lilianweng", "name": "Lilian Weng", "group": "people", "site": "https://lilianweng.github.io/", "feeds": ["https://lilianweng.github.io/index.xml"], "stale_days": 200}, {"id": "latent-space", "name": "Latent Space", "group": "people", "site": "https://www.latent.space/", "feeds": ["https://www.latent.space/feed"], "stale_days": 14}, {"id": "interconnects", "name": "Interconnects (Nathan Lambert)", "group": "people", "site": "https://www.interconnects.ai/", "feeds": ["https://www.interconnects.ai/feed"], "stale_days": 21}, {"id": "import-ai", "name": "Import AI (Jack Clark)", "group": "people", "site": "https://jack-clark.net/", "feeds": ["https://jack-clark.net/feed/"], "stale_days": 14}, {"id": "hamel", "name": "Hamel Husain", "group": "people", "site": "https://hamel.dev/", "feeds": ["https://hamel.dev/index.xml"], "stale_days": 90}, {"id": "chip-huyen", "name": "Chip Huyen", "group": "people", "site": "https://huyenchip.com/blog/", "feeds": ["https://huyenchip.com/feed.xml"], "stale_days": 400}], "repo_url": "https://github.com/RishieRich/7Oracle_Agent"}</script>
 
-<script type="application/json" id="brief-data">{"date": "2026-12-31", "updated": "31 Dec 2026, 12:30 IST", "summary": "Ai2 shared early results from training its new mixture-of-experts model on Google Cloud TPUs, targeting an early 2027 release. Meanwhile, Anthropic removed broad Zero-Data-Retention guarantees on Opus 5.6 and added device fingerprinting systems to Claude Desktop.", "thought": "Understanding policy shifts helps us navigate compliance safely.", "covers": "31 Dec", "must": [{"id": "c003", "title": "Training the next Olmo with Google Cloud TPUs", "url": "https://allenai.org/blog/google-cloud-neurips", "source": "Ai2", "date": "2026-12-31", "lab": "others", "blurb": "Ai2 shared early results from a research collaboration with Google Cloud to train the next version of Olmo on Cloud TPUs. The new mixture-of-experts model has 72.6 billion total parameters and 4.1 billion active parameters per token, and Ai2 targets an early 2027 release for the model.", "why": "As you architect enterprise AI systems, tracking innovations in open-source frontier models and alternative hardware stacks helps you evaluate infrastructure performance and efficiency. Understanding how open training recipes scale across different hardware provides valuable architectural insights for your own deployments.", "checked": true, "thin": false, "note": "", "rewrites": 0, "also": []}, {"id": "c001", "title": "[AINews] Alibaba ships the #3 Image model (and the #1 TTS model): Qwen Image 3.5 and Qwen Audio 4... but no longer open", "url": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/", "source": "Latent Space", "date": "2026-12-31", "lab": "others", "blurb": "Anthropic removed broad Zero-Data-Retention guarantees on Opus 5.6 and added device fingerprinting systems to Claude Desktop. Meanwhile, developers criticized the company for issuing AI-research prompt bans and a refund dispute.", "why": "These privacy changes and data retention policy shifts directly impact how you handle enterprise compliance, data governance, and secure agent architectures when deploying frontier models.", "checked": true, "thin": false, "note": "", "rewrites": 0, "also": []}], "action": {"title": "Review privacy policies", "text": "Check the updated privacy terms for Claude Desktop and see whether your organization's data retention requirements are still met.", "url": "https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/"}, "radar": [{"lab": "openai", "name": "OpenAI", "items": [{"title": "How to make your 3D worlds sound better", "url": "https://developers.openai.com/blog/how-to-make-your-3d-worlds-sound-better", "date": "2026-12-29"}]}, {"lab": "others", "name": "Across the field", "items": [{"title": "Gemini code stolen 🔓, pass@k effectiveness 🧠, predictions for 2027 🔮", "url": "https://tldr.tech/ai/2026-12-30", "date": "2026-12-30"}]}], "learn": [{"title": "Quoting Helen Toner", "url": "https://simonwillison.net/2026/Dec/30/helen-toner/", "date": "2026-12-30", "who": "Simon Willison", "initials": "SW", "blurb": "If Google's model weights were not stolen, they should make that crystal clear immediately."}, {"title": "[AINews] AI Engineer Europe: the Major Themes of 2027", "url": "https://latent.space/p/ainews-gemini-4-breach/", "date": "2026-12-30", "who": "Latent Space", "initials": "LS", "blurb": "December 29, 2026 — CFP closes tomorrow!"}, {"title": "The Future of Computing Is a Conversation — Kwindla Hultman Kramer, Deepgram", "url": "https://latent.space/p/dailygram/", "date": "2026-12-30", "who": "Latent Space", "initials": "LS", "blurb": "You ask a conference concierge which talk to go to next. It finds the right session and gives you the right room number. How long did you spend listening to dead air?"}, {"title": "2026 Interconnects year in review", "url": "https://www.interconnects.ai/p/2026-interconnects-year-in-review", "date": "2026-12-30", "who": "Interconnects (Nathan Lambert)", "initials": "I", "blurb": "Four years writing every week about AI."}, {"title": "Datasette video advent calendar retrospective", "url": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/", "date": "2026-12-30", "who": "Simon Willison", "initials": "SW", "blurb": "From December 1st to 25th I published a short daily video illustrating one of the features that we added to the Datasette ecosystem of tools over the course of 2026."}], "health": {"run_at": "31 Dec 2026, 12:30 IST", "window_days": 2, "sources": [{"id": "anthropic-news", "status": "ok", "detail": "", "mirrors_ok": 2, "mirrors_total": 2, "latest": "2026-12-21", "new": 0, "entries": 376, "complete_pct": 100, "seconds": 0.1}, {"id": "anthropic-research", "status": "ok", "detail": "", "mirrors_ok": 2, "mirrors_total": 2, "latest": "2026-12-23", "new": 0, "entries": 291, "complete_pct": 100, "seconds": 0.1}, {"id": "anthropic-engineering", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-11-25", "new": 0, "entries": 30, "complete_pct": 100, "seconds": 0.1}, {"id": "anthropic-red", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-22", "new": 0, "entries": 44, "complete_pct": 100, "seconds": 0.1}, {"id": "claude-articles", "status": "ok", "detail": "", "mirrors_ok": 2, "mirrors_total": 2, "latest": "2026-12-21", "new": 0, "entries": 407, "complete_pct": 100, "seconds": 0.3}, {"id": "claude-changelog", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-22", "new": 0, "entries": 392, "complete_pct": 100, "seconds": 0.3}, {"id": "openai", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-30", "new": 2, "entries": 1545, "complete_pct": 100, "seconds": 0.7}, {"id": "google-ai", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-22", "new": 0, "entries": 10, "complete_pct": 100, "seconds": 0.1}, {"id": "meta-ai", "status": "quiet", "detail": "no posts in 157 days", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-07-27", "new": 0, "entries": 88, "complete_pct": 100, "seconds": 0.2}, {"id": "xai", "status": "quiet", "detail": "no posts in 70 days", "mirrors_ok": 2, "mirrors_total": 2, "latest": "2026-10-22", "new": 0, "entries": 122, "complete_pct": 100, "seconds": 0.3}, {"id": "mistral", "status": "ok", "detail": "", "mirrors_ok": 2, "mirrors_total": 2, "latest": "2026-12-22", "new": 0, "entries": 203, "complete_pct": 100, "seconds": 0.2}, {"id": "cohere", "status": "ok", "detail": "", "mirrors_ok": 2, "mirrors_total": 2, "latest": "2026-12-23", "new": 0, "entries": 454, "complete_pct": 100, "seconds": 0.5}, {"id": "ai2", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-31", "new": 2, "entries": 9, "complete_pct": 100, "seconds": 0.1}, {"id": "cursor", "status": "quiet", "detail": "no posts in 47 days", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-11-13", "new": 0, "entries": 30, "complete_pct": 100, "seconds": 0.1}, {"id": "perplexity", "status": "quiet", "detail": "no posts in 85 days", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-10-07", "new": 0, "entries": 191, "complete_pct": 100, "seconds": 0.2}, {"id": "ollama", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-11-16", "new": 0, "entries": 64, "complete_pct": 100, "seconds": 0.2}, {"id": "goodfire", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-23", "new": 0, "entries": 53, "complete_pct": 100, "seconds": 0.2}, {"id": "transluce", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-18", "new": 0, "entries": 43, "complete_pct": 100, "seconds": 0.3}, {"id": "tldr-ai", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-30", "new": 2, "entries": 20, "complete_pct": 100, "seconds": 0.2}, {"id": "deepmind", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-27", "new": 0, "entries": 100, "complete_pct": 100, "seconds": 0.4}, {"id": "google-research", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-23", "new": 0, "entries": 100, "complete_pct": 100, "seconds": 0.9}, {"id": "nvidia", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-18", "new": 0, "entries": 100, "complete_pct": 100, "seconds": 0.5}, {"id": "huggingface", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-21", "new": 0, "entries": 100, "complete_pct": 100, "seconds": 0.2}, {"id": "msr", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-14", "new": 0, "entries": 10, "complete_pct": 100, "seconds": 0.2}, {"id": "raschka", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-22", "new": 0, "entries": 20, "complete_pct": 100, "seconds": 0.3}, {"id": "karpathy", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-10-31", "new": 0, "entries": 10, "complete_pct": 100, "seconds": 0.2}, {"id": "willison", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-30", "new": 4, "entries": 30, "complete_pct": 100, "seconds": 0.1}, {"id": "lilianweng", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-07-04", "new": 0, "entries": 53, "complete_pct": 100, "seconds": 0.1}, {"id": "latent-space", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-31", "new": 5, "entries": 20, "complete_pct": 100, "seconds": 0.3}, {"id": "interconnects", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-30", "new": 1, "entries": 20, "complete_pct": 100, "seconds": 0.2}, {"id": "import-ai", "status": "quiet", "detail": "no posts in 23 days", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-07", "new": 0, "entries": 10, "complete_pct": 100, "seconds": 0.1}, {"id": "hamel", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-17", "new": 0, "entries": 20, "complete_pct": 100, "seconds": 0.2}, {"id": "chip-huyen", "status": "quiet", "detail": "no posts in 714 days", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2025-01-16", "new": 0, "entries": 10, "complete_pct": 100, "seconds": 0.1}]}, "runs": [{"at": "31 Dec 2026, 12:30 IST", "status": "published", "models": "free", "feeds_ok": 33, "feeds_total": 33, "feeds_fresh": 27, "posts": 16, "seconds": 44, "tokens": 15988, "rewrites": 0, "thin": 0, "faults": {}, "lessons": [], "failures": []}, {"at": "30 Dec 2026, 12:28 IST", "status": "published", "models": "free", "feeds_ok": 33, "feeds_total": 33, "feeds_fresh": 27, "posts": 13, "seconds": 72, "tokens": 25187, "rewrites": 1, "thin": 0, "faults": {"stretched": 1}, "lessons": [], "failures": []}], "editions": [{"date": "2026-12-30", "title": "[AINews] #DeClaude — Developer sentiment toward Anthropic hits a new low... as $ANT passes $2 Trillion", "count": 3}]}</script>
+<script type="application/json" id="brief-data">{"date": "2027-01-01", "updated": "01 Jan 2027, 12:55 IST", "summary": "xAI has launched a beta of Grok 5, which according to xAI matches or exceeds competing frontier systems on internal benchmarks, while Hugging Face announced Agentic Resource Discovery 1.0 to connect agents directly to external public data sources.", "thought": "True comprehension grows when we shift from hoarding static information to mastering targeted inquiry.", "covers": "30–31 Dec", "must": [{"id": "c008", "title": "Introducing Grok 5", "url": "https://spacexsi.com/news/grok-5", "source": "xAI", "date": "2026-12-31", "lab": "others", "blurb": "xAI has launched a beta of Grok 5, a 1.8 trillion parameter looped transformer model trained on 100 trillion tokens for engineering, coding, and knowledge tasks. According to xAI, the model matches or exceeds competing frontier systems on internal SpaceX and Tesla benchmarks while costing less on enterprise document tasks than models such as Claude Fable 5.2.", "why": "As you architect enterprise agent systems around Claude, this release provides another frontier alternative to evaluate for document analysis and complex reasoning workloads. Monitoring its reported cost efficiencies and agent orchestration methods can help inform your multi-model governance and routing strategies.", "checked": true, "thin": false, "note": "", "rewrites": 0, "words": 1210, "checks": [[]], "also": [{"title": "[AINews] Grok 5 beats Neon, puts SpaceXSI back on the frontier: #3 overall, #1 in knowledge work and AI research", "url": "https://latent.space/p/ainews-grok-5/", "date": "2027-01-01", "source": "Latent Space"}, {"title": "Grok 5 and River-1-Base", "url": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/", "date": "2027-01-01", "source": "Simon Willison"}, {"title": "Grok 5 beta 🤖, Anthropic prioritizes security 🔒, Qwen-Image-3.5 🎨", "url": "https://tldr.tech/ai/2026-12-31", "date": "2026-12-31", "source": "TLDR AI (daily)"}]}, {"id": "c019", "title": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data", "url": "https://huggingface.co/blog/agentic-resource-discovery", "source": "Hugging Face", "date": "2026-12-30", "lab": "others", "blurb": "Hugging Face announced Agentic Resource Discovery 1.0 and the Open Knowledge Format, pairing them with Banyan to index over 125,000 public variables from sources like the SEC and the World Bank. Instead of storing entire datasets, the protocol shares structured variable definitions and query instructions so agents can pull live data directly from original publishers.", "why": "You can apply this architecture to federate private enterprise warehouse catalogs with external data without bloating your agent context windows. It also helps you enforce dataset governance and access permissions while letting agents pinpoint the exact variables they need.", "checked": true, "thin": false, "note": "", "rewrites": 1, "words": 1168, "checks": [["added"], []], "also": []}], "action": {"title": "Test Agentic Variable Querying", "text": "Provide your agent with structured variable definitions and query instructions from the Open Knowledge Format, and see whether it retrieves live data directly from original publishers without loading entire datasets into context.", "url": "https://huggingface.co/blog/agentic-resource-discovery"}, "radar": [{"lab": "others", "name": "Across the field", "items": [{"title": "Gemini code stolen 🔓, pass@k effectiveness 🧠, predictions for 2027 🔮", "url": "https://tldr.tech/ai/2026-12-30", "date": "2026-12-30"}]}], "learn": [{"title": "The State of LLMs 2026: What Changed, What Worked, and What’s Next", "url": "https://magazine.sebastianraschka.com/p/the-state-of-llms-2026", "date": "2026-12-31", "who": "Sebastian Raschka", "initials": "SR", "blurb": "A (Mostly) Technical Recap of 2026’s AI Highlights and My Predictions for 2027"}, {"title": "How AI Agents are Transforming Healthcare | Dhruv Parthasarathy, Commure", "url": "https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/", "date": "2026-12-31", "who": "Latent Space", "initials": "LS", "blurb": "Why General Catalyst bought a $515M hospital system as a test bed, how AI agents are taking over healthcare billing, and why insurance companies are fighting back with agents of their own"}, {"title": "2026 Interconnects year in review", "url": "https://www.interconnects.ai/p/2026-interconnects-year-in-review", "date": "2026-12-30", "who": "Interconnects (Nathan Lambert)", "initials": "I", "blurb": "Four years writing every week about AI."}], "health": {"run_at": "01 Jan 2027, 12:55 IST", "window_days": 2, "sources": [{"id": "anthropic-news", "status": "ok", "detail": "", "mirrors_ok": 2, "mirrors_total": 2, "latest": "2026-12-21", "new": 0, "entries": 376, "complete_pct": 100, "seconds": 0.2}, {"id": "anthropic-research", "status": "ok", "detail": "", "mirrors_ok": 2, "mirrors_total": 2, "latest": "2026-12-23", "new": 0, "entries": 291, "complete_pct": 100, "seconds": 0.1}, {"id": "anthropic-engineering", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-11-25", "new": 0, "entries": 30, "complete_pct": 100, "seconds": 0.1}, {"id": "anthropic-red", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-22", "new": 0, "entries": 44, "complete_pct": 100, "seconds": 0.1}, {"id": "claude-articles", "status": "ok", "detail": "", "mirrors_ok": 2, "mirrors_total": 2, "latest": "2026-12-21", "new": 0, "entries": 407, "complete_pct": 100, "seconds": 0.3}, {"id": "claude-changelog", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-22", "new": 0, "entries": 392, "complete_pct": 100, "seconds": 0.3}, {"id": "openai", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-30", "new": 1, "entries": 1545, "complete_pct": 100, "seconds": 0.7}, {"id": "google-ai", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-22", "new": 0, "entries": 10, "complete_pct": 100, "seconds": 0.1}, {"id": "meta-ai", "status": "quiet", "detail": "no posts in 158 days", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-07-27", "new": 0, "entries": 88, "complete_pct": 100, "seconds": 0.3}, {"id": "xai", "status": "ok", "detail": "", "mirrors_ok": 2, "mirrors_total": 2, "latest": "2026-12-31", "new": 1, "entries": 123, "complete_pct": 100, "seconds": 0.3}, {"id": "mistral", "status": "ok", "detail": "", "mirrors_ok": 2, "mirrors_total": 2, "latest": "2026-12-22", "new": 0, "entries": 203, "complete_pct": 100, "seconds": 0.2}, {"id": "cohere", "status": "ok", "detail": "", "mirrors_ok": 2, "mirrors_total": 2, "latest": "2026-12-23", "new": 0, "entries": 454, "complete_pct": 100, "seconds": 0.3}, {"id": "ai2", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-31", "new": 2, "entries": 9, "complete_pct": 100, "seconds": 0.2}, {"id": "cursor", "status": "quiet", "detail": "no posts in 48 days", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-11-13", "new": 0, "entries": 30, "complete_pct": 100, "seconds": 0.1}, {"id": "perplexity", "status": "quiet", "detail": "no posts in 86 days", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-10-07", "new": 0, "entries": 191, "complete_pct": 100, "seconds": 0.2}, {"id": "ollama", "status": "quiet", "detail": "no posts in 46 days", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-11-16", "new": 0, "entries": 64, "complete_pct": 100, "seconds": 0.2}, {"id": "goodfire", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-23", "new": 0, "entries": 53, "complete_pct": 100, "seconds": 0.2}, {"id": "transluce", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-18", "new": 0, "entries": 43, "complete_pct": 100, "seconds": 0.1}, {"id": "tldr-ai", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-31", "new": 2, "entries": 20, "complete_pct": 100, "seconds": 0.2}, {"id": "deepmind", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-27", "new": 0, "entries": 100, "complete_pct": 100, "seconds": 0.3}, {"id": "google-research", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-23", "new": 0, "entries": 100, "complete_pct": 100, "seconds": 0.5}, {"id": "nvidia", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-18", "new": 0, "entries": 100, "complete_pct": 100, "seconds": 0.8}, {"id": "huggingface", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-30", "new": 1, "entries": 100, "complete_pct": 100, "seconds": 0.3}, {"id": "msr", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-14", "new": 0, "entries": 10, "complete_pct": 100, "seconds": 0.3}, {"id": "raschka", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-31", "new": 1, "entries": 20, "complete_pct": 100, "seconds": 0.3}, {"id": "karpathy", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-10-31", "new": 0, "entries": 10, "complete_pct": 100, "seconds": 0.3}, {"id": "willison", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2027-01-01", "new": 7, "entries": 30, "complete_pct": 100, "seconds": 0.2}, {"id": "lilianweng", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-07-04", "new": 0, "entries": 53, "complete_pct": 100, "seconds": 0.2}, {"id": "latent-space", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2027-01-01", "new": 6, "entries": 20, "complete_pct": 100, "seconds": 0.4}, {"id": "interconnects", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-30", "new": 1, "entries": 20, "complete_pct": 100, "seconds": 0.2}, {"id": "import-ai", "status": "quiet", "detail": "no posts in 24 days", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-07", "new": 0, "entries": 10, "complete_pct": 100, "seconds": 0.2}, {"id": "hamel", "status": "ok", "detail": "", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2026-12-17", "new": 0, "entries": 20, "complete_pct": 100, "seconds": 0.1}, {"id": "chip-huyen", "status": "quiet", "detail": "no posts in 715 days", "mirrors_ok": 1, "mirrors_total": 1, "latest": "2025-01-16", "new": 0, "entries": 10, "complete_pct": 100, "seconds": 0.2}]}, "trail": {"recalled": 5, "lessons": [], "posts": 29, "new": 22, "ranked": 24, "checks": [[]], "models": {"rank": ["gemini-3.5-flash-lite"], "write": ["gemini-3.8-flash"], "check": ["openai/gpt-oss-120b"], "edit": ["gemini-3.8-flash"], "proof": ["openai/gpt-oss-120b"]}}, "runs": [{"at": "01 Jan 2027, 12:55 IST", "status": "published", "models": "free", "feeds_ok": 33, "feeds_total": 33, "feeds_fresh": 27, "posts": 22, "seconds": 59, "tokens": 27340, "rewrites": 1, "thin": 0, "faults": {"added": 1}, "lessons": [], "failures": []}, {"at": "31 Dec 2026, 12:30 IST", "status": "published", "models": "free", "feeds_ok": 33, "feeds_total": 33, "feeds_fresh": 27, "posts": 16, "seconds": 44, "tokens": 15988, "rewrites": 0, "thin": 0, "faults": {}, "lessons": [], "failures": []}, {"at": "30 Dec 2026, 12:28 IST", "status": "published", "models": "free", "feeds_ok": 33, "feeds_total": 33, "feeds_fresh": 27, "posts": 13, "seconds": 72, "tokens": 25187, "rewrites": 1, "thin": 0, "faults": {"stretched": 1}, "lessons": [], "failures": []}], "editions": [{"date": "2026-12-31", "title": "Training the next Olmo with Google Cloud TPUs", "count": 2}, {"date": "2026-12-30", "title": "[AINews] #DeClaude — Developer sentiment toward Anthropic hits a new low... as $ANT passes $2 Trillion", "count": 3}]}</script>
 
 <script>
 (function () {
@@ -423,7 +467,11 @@ footer strong{color:var(--ink)}
     var h3 = el("h3"); h3.appendChild(link(it.url, it.title)); body.appendChild(h3);
     if (it.thin) body.appendChild(el("p", "thin", it.note || "Based on limited text."));
     if (it.blurb) body.appendChild(el("p", "blurb", it.blurb));
-    if (it.checked) body.appendChild(el("p", "checked", "✓ Checked by a second model"));
+    if (it.checked) {
+      var ok = el("p", "checked", "✓ Checked by a second model. ");
+      if (data.trail) { var how = el("a", null, "See how"); how.href = "#how"; ok.appendChild(how); }
+      body.appendChild(ok);
+    }
     if (it.why) { var w = el("p", "why"); w.appendChild(el("b", null, "Why it matters to you. ")); w.appendChild(document.createTextNode(it.why)); body.appendChild(w); }
     if (it.also && it.also.length) {
       var also = el("p", "also", "Also covered by: ");
@@ -628,8 +676,134 @@ footer strong{color:var(--ink)}
   });
   if (!editions.length) past.appendChild(el("li", "sdetail", "This is the first edition. Earlier ones will be listed here."));
 
-  // ---------- Tabs (hash routing: #today, #sources, #runs, #past) ----------
-  var views = ["today", "sources", "runs", "past"], animated = {};
+  // ---------- Behind the scenes: drawn from what the run recorded ----------
+  var FAULTS = {
+    number: "a number was not in the source",
+    added: "it added something the source does not say",
+    stretched: "it claimed more than the source says",
+    attribution: "it credited the wrong person or lab",
+    other: "a sentence could not be confirmed"
+  };
+  function plural(n, one, many) { return n.toLocaleString("en-GB") + " " + (n === 1 ? one : many || one + "s"); }
+  function reasons(kinds) { return kinds.map(function (k) { return FAULTS[k] || FAULTS.other; }).join(", and "); }
+  function drafts(checks, write, check, last) {  // each draft and its check, in order
+    var steps = [];
+    checks.forEach(function (kinds, n) {
+      steps.push({ who: write.who, role: write.role, mark: "Draft " + (n + 1), say: n ? "Rewrote it to fix what the checker found." : write.say });
+      steps.push(kinds.length
+        ? { who: "Checker", role: check, back: true, mark: "✗ failed", say: "Rejected draft " + (n + 1) + ", because " + reasons(kinds) + "." }
+        : { who: "Checker", role: check, mark: "✓ passed", say: "Compared every sentence with the " + (check === "proof" ? "stories" : "source") + ". No fault found." });
+    });
+    if (checks.length && checks[checks.length - 1].length) steps.push(last);
+    return steps;
+  }
+  function drawPath(trail) {
+    var path = document.getElementById("path"), now = document.getElementById("now"), frames = [], timer;
+    var models = trail.models || {}, answered = (data.health.sources || []).filter(function (s) { return s.status !== "failed"; }).length;
+    var stories = must.filter(function (it) { return Array.isArray(it.checks); });
+    function tell(title, text) { now.textContent = ""; now.appendChild(el("b", null, title)); now.appendChild(document.createTextNode(text)); }
+    function light(nodes) {
+      path.querySelectorAll(".on").forEach(function (n) { n.classList.remove("on"); });
+      nodes.forEach(function (n) { n.classList.add("on", "seen"); });
+    }
+    function stop() { clearTimeout(timer); path.classList.remove("playing"); }
+    function node(step, where, small) {
+      var b = el("button", "step" + (step.role ? " ai" : "") + (step.back ? " back" : "")); b.type = "button";
+      b.appendChild(el("b", null, step.who));
+      if (step.mark) b.appendChild(el("span", /^[✓✗]/.test(step.mark) ? "mark" : null, step.mark));
+      if (!small) {
+        b.appendChild(el("span", null, (step.mark ? ". " : "") + step.say));
+        if ((models[step.role] || []).length) b.appendChild(el("small", null, models[step.role].join(", ")));
+      }
+      var title = step.who + (step.story ? ", story " + step.story : "");
+      if (small) b.setAttribute("aria-label", title + ": " + (step.mark || step.say));
+      b.addEventListener("click", function () {
+        stop(); light([b]);
+        tell(title, step.say + (small && (models[step.role] || []).length ? " Model: " + models[step.role].join(", ") + "." : ""));
+      });
+      where.appendChild(b); return b;
+    }
+    function spine(step) {
+      if (path.children.length && !path.lastChild.matches(".fan")) path.appendChild(el("div", "wire"));
+      frames.push({ nodes: [node(step, path)], title: step.who, say: step.say });
+    }
+    function fan(out) {  // one line becomes many, or many become one
+      var ns = "http://www.w3.org/2000/svg", svg = document.createElementNS(ns, "svg"), n = stories.length;
+      svg.setAttribute("class", "fan"); svg.setAttribute("viewBox", "0 0 100 40"); svg.setAttribute("preserveAspectRatio", "none"); svg.setAttribute("aria-hidden", "true");
+      stories.forEach(function (_, i) {
+        var x = (i + 0.5) * 100 / n, a = out ? 50 : x, b = out ? x : 50, line = document.createElementNS(ns, "path");
+        line.setAttribute("d", "M" + a + " 0C" + a + " 20 " + b + " 20 " + b + " 40"); svg.appendChild(line);
+      });
+      path.appendChild(svg);
+    }
+
+    var lessons = trail.lessons || [];
+    spine({ who: "Memory", say: (trail.recalled ? "Recalled " + plural(trail.recalled, "recent story", "recent stories") + ", so nothing repeats. " : "No recent stories to avoid. ") +
+      (lessons.length ? "Gave the writer " + plural(lessons.length, "lesson") + " from past mistakes." : "No past mistake needed a lesson.") });
+    spine({ who: "Collector", say: answered + " of " + plural(data.health.sources.length, "source") + " answered. Found " + plural(trail.posts, "post") + ", " + trail.new + " of them new." });
+    spine({ who: "Ranker", role: "rank", say: "Compared " + plural(trail.ranked, "post") + " and picked the " + plural(stories.length, "story", "stories") + " most worth your time." });
+
+    fan(true);
+    var lanes = el("div", "lanes"), columns = stories.map(function (it, i) {
+      var steps = [{ who: "Page", mark: it.words ? plural(it.words, "word") : "no page", say: it.words ? "Opened the post and read " + plural(it.words, "word") + "." : (it.note || "The page could not be read.") }]
+        .concat(drafts(it.checks, { who: "Writer", role: "write", say: "Wrote a short summary and why it matters." }, "check",
+          { who: "Fallback", mark: "source text", say: "No draft passed, so the page shows the source’s own words." }));
+      var col = el("div", "lane-col"); col.appendChild(el("span", "num", String(i + 1)));
+      var made = steps.map(function (step) { step.story = i + 1; var b = node(step, col, true); col.appendChild(el("div", "wire")); return { step: step, b: b }; });
+      lanes.appendChild(col); return made;
+    });
+    path.appendChild(lanes);
+    function opened() {
+      var n = stories.filter(function (it) { return it.words; }).length;
+      return "Opened and read " + n + " of " + stories.length + " posts." + (n < stories.length ? " The rest rely on the source’s own description." : "");
+    }
+    for (var row = 0; columns.some(function (c) { return c[row]; }); row++) {
+      var cells = columns.map(function (c) { return c[row]; }).filter(Boolean);
+      var news = cells.filter(function (c) { return c.step.back || c.step.who === "Fallback"; });
+      var first = cells[0].step, many = cells.length > 1, same = cells.every(function (c) { return c.step.who === first.who; });
+      frames.push({
+        nodes: cells.map(function (c) { return c.b; }),
+        title: (same ? first.who : "Finishing the last stories") + (many ? ", " + cells.length + " stories side by side" : ", story " + first.story),
+        say: !many ? first.say : row === 0 ? opened() : !news.length ? first.say
+          : news.map(function (c) { return "Story " + c.step.story + ": " + c.step.say; }).join(" ")
+      });
+    }
+    fan(false);
+
+    drafts(trail.checks || [], { who: "Editor", role: "edit", say: "Wrote the opening lines and the thing to try, from the finished stories only." }, "proof",
+      { who: "Fallback", say: "No draft passed, so the opening lines are plain wording made by code." }).forEach(spine);
+    spine({ who: "Gate", say: "Checked the links, dates, numbers and repeats. One broken rule would have kept the last good page up." });
+    spine({ who: "Published", say: "✓ " + (data.updated || "") });
+
+    tell("What happened here?", "Press Replay, or tap any step.");
+    var calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+    document.getElementById("replay").addEventListener("click", function () {
+      stop(); path.querySelectorAll(".seen").forEach(function (n) { n.classList.remove("seen"); });
+      path.classList.add("playing");
+      (function next(i) {
+        if (i === frames.length) { stop(); return; }
+        light(frames[i].nodes); tell(frames[i].title, frames[i].say);
+        frames[i].nodes[0].scrollIntoView({ block: "center", behavior: calm ? "auto" : "smooth" });
+        timer = setTimeout(function () { next(i + 1); }, 1700);
+      })(0);
+    });
+
+    var tale = document.getElementById("tale");
+    stories.forEach(function (it, i) {
+      var li = el("li"), box = el("div"), n = it.checks.length, passed = !it.checks[n - 1].length;
+      box.appendChild(link(it.url, it.title));
+      var found = it.checks.filter(function (k) { return k.length; }).map(function (k, d) { return "Draft " + (d + 1) + " failed, because " + reasons(k) + "."; });
+      found.push(passed ? (n === 1 ? "The first draft passed the check." : "Draft " + n + " passed the check.") : "The page shows the source’s own words instead.");
+      box.appendChild(el("p", null, found.join(" ")));
+      li.appendChild(el("span", "num", String(i + 1))); li.appendChild(box); tale.appendChild(li);
+    });
+  }
+  if (data.trail) { document.getElementById("tab-how").hidden = false; drawPath(data.trail); }
+
+  // ---------- Tabs (hash routing: #today, #how, #sources, #runs, #past) ----------
+  var views = ["today", "how", "sources", "runs", "past"], animated = {};
+  if (data.archived) views = ["today", "how"];  // a past page shows its own edition only
+  if (!data.trail) views.splice(1, 1);
   function show(name) {
     if (views.indexOf(name) < 0) name = "today";
     views.forEach(function (v) {
@@ -647,15 +821,14 @@ footer strong{color:var(--ink)}
   Array.prototype.forEach.call(document.querySelectorAll(".tabs button"), function (b) {
     b.addEventListener("click", function () { var v = b.getAttribute("data-view"); if (location.hash !== "#" + v) location.hash = v; else show(v); });
   });
-  if (data.archived) {  // a past page shows its own edition only
-    document.querySelector(".tabs").hidden = true;
+  if (data.archived) {
+    ["sources", "runs", "past"].forEach(function (v) { document.getElementById("tab-" + v).hidden = true; });
+    document.querySelector(".tabs").hidden = !data.trail;
     document.getElementById("healthpill").hidden = true;
     document.getElementById("latest").hidden = false;
-    show("today");
-  } else {
-    window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
-    show(location.hash.slice(1));
   }
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1)); });
+  show(location.hash.slice(1));
 
   // Footer, code link, saving ratings and add-source
   var repo = typeof cfg.repo_url === "string" && cfg.repo_url.indexOf("https://github.com/") === 0 ? cfg.repo_url : "";
