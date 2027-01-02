@@ -1,5 +1,23 @@
 [
  {
+  "at": "02 Jan 2027, 12:25 IST",
+  "status": "published",
+  "models": "free",
+  "feeds_ok": 33,
+  "feeds_total": 33,
+  "feeds_fresh": 27,
+  "posts": 16,
+  "seconds": 65,
+  "tokens": 13126,
+  "rewrites": 1,
+  "thin": 0,
+  "faults": {
+   "attribution": 1
+  },
+  "lessons": [],
+  "failures": []
+ },
+ {
   "at": "01 Jan 2027, 12:55 IST",
   "status": "published",
   "models": "free",
